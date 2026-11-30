@@ -22,7 +22,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_VERSION = "20261126g"
+ASSET_VERSION = "20261129b"
 
 # --------------------------------------------------------------------------
 # helpers
@@ -67,6 +67,7 @@ def sprite():
         "i-down",
         "i-dribbble",
         "i-behance",
+        "i-check",
     ]
     symbols = re.findall(r"<symbol .*?</symbol>", block, re.S)
     keep = [s for s in symbols if re.search(r'id="([^"]+)"', s).group(1) in wanted]
@@ -86,7 +87,7 @@ def brand_svg():
     return svg
 
 
-def head(title, description, rel="../", extra_schema=None):
+def head(title, description, rel="../", extra_schema=None, extra_css=""):
     schema = ""
     if extra_schema:
         schema = (
@@ -119,7 +120,7 @@ def head(title, description, rel="../", extra_schema=None):
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{rel}styles.css?v={ASSET_VERSION}" />
 <link rel="stylesheet" href="{rel}assets/case.css?v={ASSET_VERSION}" />
-</head>
+{extra_css}</head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 """
@@ -140,7 +141,7 @@ def header(rel="../", current=""):
       <a href="{rel}index.html#work" class="{cls('work')}">Work</a>
       <a href="{rel}index.html#experience" class="{cls('experience')}">Experience</a>
       <a href="{rel}index.html#skills" class="{cls('skills')}">Skills</a>
-      <a href="{rel}index.html#process" class="{cls('process')}">Process</a>
+      <a href="{rel}ai-first-design.html" class="{cls('ai-first')}">AI-First</a>
       <a href="{rel}logos.html" class="{cls('logos')}">Logos</a>
       <a href="{rel}index.html#contact" class="{cls('contact')}">Contact</a>
     </nav>
@@ -176,6 +177,7 @@ def footer(rel="../"):
     <div class="footer__links">
       <a href="{rel}index.html#work">Work</a>
       <a href="{rel}work/index.html">Case studies</a>
+      <a href="{rel}ai-first-design.html">AI-First</a>
       <a href="{rel}logos.html">Logos</a>
       <a href="{rel}index.html#contact">Contact</a>
       <a href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -491,6 +493,296 @@ def logos_page():
 # --------------------------------------------------------------------------
 
 
+def ai_first_page():
+    trad = [
+        ("Brief &amp; scope", "Workshops, requirements and estimates. The scope is agreed before anything is seen.", "Brief"),
+        ("Research", "Interviews, analytics and competitive review run as a phase of their own.", "Insight deck"),
+        ("Define", "Personas, journeys and task flows turn the insight into structure.", "Flow map"),
+        ("Design", "Wireframes first, then high-fidelity UI produced in a design file.", "Screens"),
+        ("Prototype &amp; test", "A clickable prototype is built once the design is signed off.", "Findings"),
+        ("Handoff &amp; build", "Specs, redlines and dev QA. The build starts after the design ends.", "Release"),
+    ]
+    new = [
+        ("Frame", "One page: the user, the job, the constraint and the success signal. Interviews and tickets summarised into themes.", "Problem frame"),
+        ("Explore", "Many directions at once: flows, copy, layouts and edge states, generated and then cut.", "Options"),
+        ("Curate", "Choose by evidence, brand and feasibility. Record why the rest died.", "Decision log"),
+        ("Make", "A working prototype in code, with real content and real states, not a picture of one.", "Live prototype"),
+        ("Test", "Users react to the real thing, and analytics are wired in from the first session.", "Signal"),
+        ("Ship &amp; tune", "Tokens, components and prompts live with the code. Iterate on usage, not opinion.", "Release + playbook"),
+    ]
+
+    def steps(items, is_new=False):
+        out = []
+        for i, (title, body, deliverable) in enumerate(items, 1):
+            out.append(
+                f'<li class="ai-step"><span class="ai-step__num">{i:02d}</span>'
+                f"<h4>{title}</h4><p>{body}</p>"
+                f'<span class="ai-step__out">{deliverable}</span></li>'
+            )
+        return "".join(out)
+
+    table_rows = [
+        ("Starting point", "A blank canvas and one direction at a time", "A framed problem plus a model that can produce many directions"),
+        ("Time to first artefact", "After research and definition", "Inside the first working session"),
+        ("Exploration", "Limited by the hours available to draw", "Limited by judgement, not production"),
+        ("Designer&rsquo;s role", "Produce screens and specifications", "Frame, curate, decide and protect the bar"),
+        ("Research", "A phase with a start and an end", "Continuous: summarised, re-checked and challenged"),
+        ("Fidelity", "Static screens reviewed in a file", "Working prototypes in the browser and on device"),
+        ("Iteration", "Next round, next meeting", "Same session, next build"),
+        ("Handoff", "Redlines and a specification document", "Tokens, components and prompts live in the repo"),
+        ("Documentation", "Decks, files and tribal knowledge", "Decision logs and a system that stays current"),
+        ("Main risk", "Learning too late", "Trusting output nobody examined"),
+        ("What the team gets", "A design to build", "A tested direction, and the reasoning behind it"),
+    ]
+    rows = "".join(
+        f'<tr><th scope="row">{a}</th><td>{b}</td><td class="ai-table__new">{c}</td></tr>'
+        for a, b, c in table_rows
+    )
+
+    shifts = [
+        ("Sequential &rarr; parallel", "Nothing queues", "Research, exploration and prototyping stop taking turns. The queue was never where the value lived."),
+        ("Canvas &rarr; curation", "Taste becomes the bottleneck", "Production is cheap now, so framing and judgement are the differentiators — and the reason to hire a designer."),
+        ("Mockup &rarr; working prototype", "Review behaviour, not pictures", "Stakeholders react to a thing that actually works, in a browser, on a real device."),
+        ("Phase gate &rarr; continuous signal", "Validation is not a meeting", "Testing runs alongside the work instead of arriving after the budget is spent."),
+        ("Handoff &rarr; shared system", "The system lives with the build", "Design tokens, components and prompts sit in the repository next to the code."),
+        ("Output &rarr; judgement", "The job is deciding what is good", "Anyone can generate a screen. Being able to defend the right screen is the craft."),
+    ]
+    shift_cards = "".join(
+        f'<article class="ai-shift"><span class="ai-shift__label">{a}</span><h3>{b}</h3><p>{c}</p></article>'
+        for a, b, c in shifts
+    )
+
+    return (
+        head(
+            "AI-first product design — Abuzer Ditta",
+            "How AI-first product design compares with the traditional process: parallel exploration, curated judgement, working prototypes and guardrails that travel with the work.",
+            "",
+            extra_css=f'<link rel="stylesheet" href="assets/ai-first.css?v={ASSET_VERSION}" />\n',
+        )
+        + header("", "ai-first")
+        + f"""<main id="main" class="page-main ai-page">
+  <section class="ai-hero">
+    <div class="container">
+      <div class="ai-hero__grid">
+        <div>
+          <p class="cs-kicker">AI-first product design</p>
+          <h1 class="ai-hero__title">AI-first design, without the theatre.</h1>
+          <p class="ai-hero__lede">
+            AI-first is not a tool stack, and it is not &ldquo;prompt a screen into existence&rdquo;. It is a
+            different order of work: models widen the option space, I narrow it with judgement, and the team
+            gets something real to react to while there is still time to change it.
+          </p>
+          <ul class="ai-hero__meta">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>15+ years of product craft</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Human judgement on every decision</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Working prototypes, not pictures of them</li>
+          </ul>
+          <div class="ai-hero__cta">
+            <a class="btn btn--mint" href="#compare">See the comparison <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="index.html#contact">Talk through your process <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <div class="ai-timeline" role="img" aria-label="Illustrative comparison: the traditional process runs in strict sequence from brief to handoff, while the AI-first process overlaps research, exploration and prototyping, then spends the saved time on validation.">
+          <div class="ai-timeline__head">
+            <h2>Process shape</h2>
+            <span>Illustrative</span>
+          </div>
+          <div class="ai-timeline__row ai-timeline__row--old">
+            <p class="ai-timeline__label">Traditional</p>
+            <div class="ai-timeline__bars">
+              <span class="ai-bar ai-bar--w1">Brief</span>
+              <span class="ai-bar ai-bar--w2">Research</span>
+              <span class="ai-bar ai-bar--w3">Define</span>
+              <span class="ai-bar ai-bar--w4">Wireframe</span>
+              <span class="ai-bar ai-bar--w5">UI</span>
+              <span class="ai-bar ai-bar--w4">Test</span>
+              <span class="ai-bar ai-bar--w5">Handoff</span>
+            </div>
+          </div>
+          <div class="ai-timeline__row ai-timeline__row--new">
+            <p class="ai-timeline__label">AI-first</p>
+            <div class="ai-timeline__bars">
+              <span class="ai-bar ai-bar--w1">Frame</span>
+              <span class="ai-bar ai-bar--w2">Research + explore</span>
+              <span class="ai-bar ai-bar--w4">Prototype in code</span>
+              <span class="ai-bar ai-bar--w3">Test &amp; ship</span>
+            </div>
+          </div>
+          <p class="ai-timeline__note">The point is the sequence, not a promised schedule. Same craft bar, shorter route.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ai-section" id="compare">
+    <div class="container">
+      <header class="ai-section__head">
+        <p class="eyebrow">Side by side</p>
+        <h2>Two routes to the same screen.</h2>
+        <p>
+          The traditional process is sequential and artefact-led: each stage waits for the one before it.
+          The AI-first process runs research, exploration and making in parallel, then spends the saved time
+          on the part that cannot be generated &mdash; deciding what is right.
+        </p>
+      </header>
+
+      <article class="ai-lane ai-lane--old">
+        <div class="ai-lane__head">
+          <span class="ai-lane__tag">Traditional</span>
+          <h3>Sequential, artefact-led</h3>
+          <p>Files move forward. Learning arrives at the end, when change is expensive.</p>
+        </div>
+        <ol class="ai-steps">{steps(trad)}</ol>
+      </article>
+
+      <article class="ai-lane ai-lane--new">
+        <div class="ai-lane__head">
+          <span class="ai-lane__tag">AI-first</span>
+          <h3>Parallel, judgement-led</h3>
+          <p>Options are cheap, so the designer's time goes into choosing and proving the right one.</p>
+        </div>
+        <ol class="ai-steps">{steps(new, True)}</ol>
+      </article>
+    </div>
+  </section>
+
+  <section class="ai-section" id="shifts">
+    <div class="container">
+      <header class="ai-section__head">
+        <p class="eyebrow">What actually changes</p>
+        <h2>Six shifts, one craft bar.</h2>
+        <p>
+          The tools are the least interesting part. What changes is where the designer's attention goes,
+          and how early the team can be wrong cheaply.
+        </p>
+      </header>
+      <div class="ai-shifts">{shift_cards}</div>
+    </div>
+  </section>
+
+  <section class="ai-section" id="table">
+    <div class="container">
+      <header class="ai-section__head">
+        <p class="eyebrow">Line by line</p>
+        <h2>The comparison in detail.</h2>
+        <p>Same goal, different mechanics. Read across a row to see what each process actually does differently.</p>
+      </header>
+
+      <div class="ai-table-wrap">
+        <table class="ai-table">
+          <caption class="sr-only">Traditional product design process compared with an AI-first process</caption>
+          <thead>
+            <tr>
+              <th scope="col">Dimension</th>
+              <th scope="col">Traditional process</th>
+              <th scope="col">AI-first process</th>
+            </tr>
+          </thead>
+          <tbody>{rows}</tbody>
+        </table>
+      </div>
+      <p class="ai-timeline__note">The craft bar does not move. Only the route to it gets shorter.</p>
+    </div>
+  </section>
+
+  <section class="ai-section" id="honest">
+    <div class="container">
+      <header class="ai-section__head">
+        <p class="eyebrow">An honest split</p>
+        <h2>Where AI earns its place &mdash; and where it does not.</h2>
+        <p>
+          Most bad AI-first work comes from asking a model to do the part that requires a person.
+          This is the line I hold.
+        </p>
+      </header>
+
+      <div class="ai-split">
+        <article class="ai-split__card ai-split__card--yes">
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Where it earns its place</h3>
+          <ul class="ai-list">
+            <li><strong>Widening the option space.</strong> Flows, layouts, copy and edge states to react to, instead of a blank canvas.</li>
+            <li><strong>Structuring research.</strong> Clustering interviews, support tickets and analytics into themes I can challenge.</li>
+            <li><strong>Prototyping in code.</strong> Real states, real content, real devices &mdash; early enough to be wrong cheaply.</li>
+            <li><strong>System work.</strong> Token sets, component variants, accessibility checks and specification drafts.</li>
+            <li><strong>Documentation.</strong> Decision logs, test scripts and handover notes that stay current with the build.</li>
+          </ul>
+        </article>
+
+        <article class="ai-split__card ai-split__card--no">
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>Where it does not</h3>
+          <ul class="ai-list">
+            <li><strong>Choosing the problem.</strong> A model cannot tell you which problem is worth solving.</li>
+            <li><strong>Taste and hierarchy.</strong> A thousand options still need someone to say &ldquo;this one, for this reason&rdquo;.</li>
+            <li><strong>Reading the room.</strong> Stakeholder tension and organisational constraints rarely make it into a brief.</li>
+            <li><strong>Accountability.</strong> Someone has to own what ships, and be able to defend it.</li>
+            <li><strong>Regulated, high-risk flows.</strong> Health, money and safety get human review, not autopilot.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ai-section" id="guardrails">
+    <div class="container">
+      <header class="ai-section__head">
+        <p class="eyebrow">Guardrails</p>
+        <h2>Speed without the mess.</h2>
+        <p>AI-first only works when the rules are explicit. These travel with every project, not just the ones that ask.</p>
+      </header>
+
+      <div class="ai-guards">
+        <article class="ai-guard">
+          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div>
+            <h3>Human review, every time</h3>
+            <p>Anything that reaches a client or a codebase has been reviewed, edited and owned by a person.</p>
+          </div>
+        </article>
+        <article class="ai-guard">
+          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
+          <div>
+            <h3>Client data stays client data</h3>
+            <p>No confidential material goes into a model without approval. Personal data is stripped before anything is shared.</p>
+          </div>
+        </article>
+        <article class="ai-guard">
+          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div>
+            <h3>Provenance and licensing</h3>
+            <p>Sources are checked. Generated work is directed and disclosed, never passed off as found or original.</p>
+          </div>
+        </article>
+        <article class="ai-guard">
+          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <div>
+            <h3>Accessibility and real devices</h3>
+            <p>Output is tested against WCAG and on real hardware. It does not ship because it looks finished.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="ai-cta">
+      <h2>Want this running on your team?</h2>
+      <p>
+        I can set up the workflow, the guardrails and the review habits &mdash; or simply design the thing
+        with them already in place. Both start with a conversation about the problem.
+      </p>
+      <div class="ai-cta__actions">
+        <a class="btn btn--mint" href="index.html#contact">Start a project <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--ghost" href="index.html#work">See the work <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </div>
+</main>
+"""
+        + footer("")
+    )
+
+
 def main():
     projects = load_projects()
 
@@ -499,8 +791,9 @@ def main():
 
     write("work/index.html", cases_index(projects))
     write("logos.html", logos_page())
+    write("ai-first-design.html", ai_first_page())
 
-    print(f"generated {len(projects)} case studies + index + logo gallery ({len(json.load(open(os.path.join(ROOT, 'tools/logos.json'))))} logos)")
+    print(f"generated {len(projects)} case studies + index + logo gallery ({len(json.load(open(os.path.join(ROOT, 'tools/logos.json'))))} logos) + AI-first page")
 
 
 if __name__ == "__main__":

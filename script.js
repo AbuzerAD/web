@@ -334,6 +334,7 @@
     { group: "Sections", label: "Experience", hint: "11 roles", icon: "i-arrow", type: "section", target: "#experience" },
     { group: "Sections", label: "Skills & toolkit", hint: "Capabilities", icon: "i-arrow", type: "section", target: "#skills" },
     { group: "Sections", label: "Design process", hint: "How I work", icon: "i-arrow", type: "section", target: "#process" },
+    { group: "Sections", label: "AI-first design", hint: "Traditional vs AI-first process", icon: "i-spark", type: "href", href: "ai-first-design.html" },
     { group: "Sections", label: "Contact", hint: "Start a project", icon: "i-arrow", type: "section", target: "#contact" },
     ...PROJECTS.map((project) => ({
       group: "Projects",

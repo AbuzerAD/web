@@ -1,6 +1,7 @@
 # Abuzer Ditta — Portfolio
 
-An interactive one-page portfolio for Abuzer Ditta, a Senior Product / UX-UI Designer.
+An interactive portfolio for Abuzer Ditta, an AI-first product designer with 15+ years of
+product and UX craft.
 The visual language is a HyperOS 3-inspired "liquid glass" system: sapphire accents on a cool
 off-white canvas (near-black ink in dark mode), a dark cosmic hero, IBM Plex Sans typography, pill-shaped
 controls, unified rounded corners and layered depth — all without heavy blur on content.
@@ -17,12 +18,14 @@ dependencies**. The only remote asset is the IBM Plex Sans webfont from Google F
 | `script.js` | Filtering, dialogs, command palette and every index-page interaction |
 | `data/projects.js` | Single source of truth for all fifteen projects |
 | `work/` | One dedicated case-study page per project, plus `work/index.html` |
+| `ai-first-design.html` | Traditional vs AI-first design process comparison page |
 | `logos.html` | Logo and icon gallery, generated from the Dribbble archive |
 | `assets/case.css` | Styles for case-study pages and the logo gallery |
+| `assets/ai-first.css` | Styles for the AI-first design page |
 | `assets/case.js` | Theme, navigation and scroll behaviour for the sub-pages |
 | `assets/work/` | Project artwork downloaded from the Behance portfolio |
 | `assets/logos/` | Logo and icon images downloaded from Dribbble |
-| `tools/build.py` | Optional generator that writes `work/*.html` and `logos.html` |
+| `tools/build.py` | Optional generator that writes `work/*.html`, `logos.html` and `ai-first-design.html` |
 | `tools/icons.py` | Re-fetches the Google Material Symbols paths into the inline SVG sprite |
 
 ## Run it locally
@@ -68,7 +71,11 @@ Before publishing, deploy over HTTPS so the clipboard, fonts and share links all
 - **Experience accordion** — eleven roles expand to show responsibilities, focus areas and a key achievement.
 - **Skills** — filter cards by discipline (research, design, systems).
 - **Toolkit** — animated proficiency meters that fill when scrolled into view.
-- **Process** — five tabbed stages (Discover → Deliver) with deliverables for each.
+- **Process** — five tabbed stages (Discover → Deliver) with deliverables for each, plus a link
+  to the AI-first comparison page.
+- **AI-first design page** — `ai-first-design.html` compares the traditional, sequential process
+  with an AI-first one: side-by-side stages, six shifts, a line-by-line table, where AI helps and
+  where it does not, and the guardrails that travel with the work.
 - **Recommendations** — quote carousel with previous/next controls and auto-advance.
 - **Theme** — light/dark toggle, remembered in `localStorage` and applied before first paint to
   avoid a flash.

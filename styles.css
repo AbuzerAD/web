@@ -289,7 +289,12 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
   color: var(--header-muted);
   text-decoration: none;
   padding: 6px 0;
+  white-space: nowrap;
   transition: color 0.2s var(--ease);
+}
+@media (max-width: 1180px) {
+  .nav { gap: 18px; }
+  .nav__link { font-size: 13.5px; }
 }
 .nav__link::after {
   content: "";
