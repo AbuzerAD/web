@@ -296,6 +296,7 @@
       });
     }
 
+    const grid = $("#work-carousel-track");
     if (grid) {
       grid.addEventListener("click", (event) => {
         const link = event.target.closest("a[data-project]");
@@ -331,11 +332,12 @@
 
   const PALETTE_ITEMS = [
     { group: "Sections", label: "Selected work", hint: "Projects", icon: "i-arrow", type: "section", target: "#work" },
+    { group: "Sections", label: "Work with me", hint: "Hiring or freelance", icon: "i-arrow", type: "section", target: "#hire" },
     { group: "Sections", label: "Experience", hint: "11 roles", icon: "i-arrow", type: "section", target: "#experience" },
     { group: "Sections", label: "Skills & toolkit", hint: "Capabilities", icon: "i-arrow", type: "section", target: "#skills" },
     { group: "Sections", label: "Design process", hint: "How I work", icon: "i-arrow", type: "section", target: "#process" },
     { group: "Sections", label: "AI-first design", hint: "Traditional vs AI-first process", icon: "i-spark", type: "href", href: "ai-first-design.html" },
-    { group: "Sections", label: "Contact", hint: "Start a project", icon: "i-arrow", type: "section", target: "#contact" },
+    { group: "Sections", label: "Contact", hint: "Role or project", icon: "i-arrow", type: "section", target: "#contact" },
     ...PROJECTS.map((project) => ({
       group: "Projects",
       label: project.title,
@@ -345,6 +347,8 @@
       id: project.id,
       keywords: `${project.client} ${project.summary}`,
     })),
+    { group: "Links", label: "Download resume", hint: "PDF", icon: "i-download", type: "href", href: "assets/Abuzer-Ditta-Resume.pdf" },
+    { group: "Links", label: "Logo & icon gallery", hint: "84 marks", icon: "i-arrow", type: "href", href: "logos.html" },
     { group: "Links", label: "Copy email address", hint: EMAIL, icon: "i-copy", type: "copy" },
     { group: "Links", label: "LinkedIn profile", hint: "abuzerad", icon: "i-linkedin", type: "href", href: "https://www.linkedin.com/in/abuzerad" },
     { group: "Links", label: "Behance portfolio", hint: "abuzerad", icon: "i-behance", type: "href", href: "https://www.behance.net/abuzerad" },
@@ -557,7 +561,7 @@
 
     const fillMeter = () => {
       meter.classList.add("is-on");
-      if (!pctEl || reduceMotion) return;
+      if (!pctEl || reduceMotion || pctEl.dataset.label) return;
       const duration = 1100;
       const start = performance.now();
       const tick = (now) => {
@@ -786,7 +790,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerHTML = `Send project brief <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>`;
+          submitBtn.innerHTML = `Send message <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>`;
         }
       }
     });

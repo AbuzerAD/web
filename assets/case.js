@@ -98,3 +98,31 @@
     sections.forEach((section) => observer.observe(section));
   }
 })();
+
+/* ---------- Case study filters (work/index.html) ---------- */
+(function () {
+  "use strict";
+  const filters = document.querySelector(".cases-filters");
+  const grid = document.getElementById("cases-grid");
+  if (!filters || !grid) return;
+  const cards = Array.from(grid.querySelectorAll(".case-card"));
+  const empty = document.getElementById("cases-empty");
+
+  filters.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-case-filter]");
+    if (!chip) return;
+    const key = chip.dataset.caseFilter;
+    filters.querySelectorAll("[data-case-filter]").forEach((item) => {
+      const active = item === chip;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    let shown = 0;
+    cards.forEach((card) => {
+      const match = key === "all" || (card.dataset.cats || "").split(" ").includes(key);
+      card.hidden = !match;
+      if (match) shown += 1;
+    });
+    if (empty) empty.hidden = shown > 0;
+  });
+})();

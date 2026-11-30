@@ -22,7 +22,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_VERSION = "20261129b"
+ASSET_VERSION = "20261129h"
 
 # --------------------------------------------------------------------------
 # helpers
@@ -68,6 +68,9 @@ def sprite():
         "i-dribbble",
         "i-behance",
         "i-check",
+        "i-download",
+        "i-linkedin",
+        "i-mail",
     ]
     symbols = re.findall(r"<symbol .*?</symbol>", block, re.S)
     keep = [s for s in symbols if re.search(r'id="([^"]+)"', s).group(1) in wanted]
@@ -138,11 +141,11 @@ def header(rel="../", current=""):
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="{rel}index.html#work" class="{cls('work')}">Work</a>
+      <a href="{rel}work/index.html" class="{cls('work')}">Work</a>
+      <a href="{rel}index.html#hire" class="{cls('hire')}">Work with me</a>
       <a href="{rel}index.html#experience" class="{cls('experience')}">Experience</a>
       <a href="{rel}index.html#skills" class="{cls('skills')}">Skills</a>
-      <a href="{rel}ai-first-design.html" class="{cls('ai-first')}">AI-First</a>
-      <a href="{rel}logos.html" class="{cls('logos')}">Logos</a>
+      <a href="{rel}ai-first-design.html" class="{cls('process')}">Process</a>
       <a href="{rel}index.html#contact" class="{cls('contact')}">Contact</a>
     </nav>
 
@@ -151,6 +154,9 @@ def header(rel="../", current=""):
         <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
         <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
       </button>
+      <a class="btn btn--sm btn--ghost btn--resume" href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>
+        <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume
+      </a>
       <a class="btn btn--sm btn--header" href="{rel}index.html#contact">Let's talk <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -161,24 +167,45 @@ def header(rel="../", current=""):
 """
 
 
-def footer(rel="../"):
-    return f"""<footer class="site-footer">
+def cta_band(rel="../"):
+    """Closing call to action shared by every sub-page."""
+    return f"""<section class="cta-band" aria-labelledby="cta-band-title">
+  <div class="container cta-band__inner">
+    <div>
+      <p class="cta-band__kicker">Abuzer Ditta · Senior Product Designer</p>
+      <h2 id="cta-band-title">Hiring, or building something?</h2>
+      <p class="cta-band__lede">Open to senior and lead product design roles, and to freelance projects.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--mint" href="{rel}index.html#contact">Start a conversation <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="{rel}assets/Abuzer-Ditta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)</a>
+      <a class="btn btn--ghost" href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+"""
+
+
+def footer(rel="../", band=True):
+    return (cta_band(rel) if band else "") + f"""<footer class="site-footer">
   <div class="container footer__inner">
     <div class="footer__brand">
       {brand_svg()}
       <div>
         <p class="footer__name">Abuzer Ditta</p>
-        <p class="footer__copy">© <span id="year">2026</span> · Designed and built by me.</p>
+        <p class="footer__copy">© <span id="year">2026</span> · Designed and built by Abuzer Ditta.</p>
       </div>
     </div>
 
     <p class="footer__hobbies">Off the clock: guitar, badminton, films, sketching, swimming, motion, photography, travel.</p>
 
     <div class="footer__links">
-      <a href="{rel}index.html#work">Work</a>
       <a href="{rel}work/index.html">Case studies</a>
-      <a href="{rel}ai-first-design.html">AI-First</a>
       <a href="{rel}logos.html">Logos</a>
+      <a href="{rel}ai-first-design.html">AI-first process</a>
+      <a href="{rel}index.html#experience">Experience</a>
+      <a href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>Resume</a>
       <a href="{rel}index.html#contact">Contact</a>
       <a href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
@@ -234,7 +261,7 @@ def case_page(project, index, projects):
 
     toc = ['<a href="#overview">Overview</a>']
     if scope:
-        toc.append('<a href="#scope">Scope</a>')
+        toc.append('<a href="#scope">What I did</a>')
     if project.get("sections"):
         toc.append('<a href="#detail">Project detail</a>')
     if project.get("gallery"):
@@ -245,19 +272,20 @@ def case_page(project, index, projects):
         f"<h2>Overview</h2><p>{esc(overview)}</p></section>"
     ]
 
+    outcome = ""
     if achievement:
-        body.append(
-            '<div class="achievement">'
+        outcome = (
+            '<div class="cs-outcome">'
             '<span class="achievement__icon" aria-hidden="true">'
             '<svg class="ico"><use href="#i-spark"/></svg></span>'
-            "<p><span class=\"achievement__label\">Key achievement</span>"
+            '<p><span class="cs-outcome__label">Outcome</span>'
             f"{esc(achievement)}</p></div>"
         )
 
     if scope:
         items = "".join(f"<li>{esc(item)}</li>" for item in scope)
         body.append(
-            f'<section class="cs-section" id="scope"><h2>Scope &amp; responsibilities</h2>'
+            f'<section class="cs-section" id="scope"><h2>What I did</h2>'
             f'<ul class="cs-list">{items}</ul></section>'
         )
 
@@ -346,9 +374,10 @@ def case_page(project, index, projects):
         <p class="cs-kicker">{esc(client)} · {esc(cat_label)}</p>
         <h1 class="cs-title">{esc(title)}</h1>
         <p class="cs-lede">{esc(summary)}</p>
+        {outcome}
         <dl class="cs-facts">
           <div><dt>Client</dt><dd>{esc(client)}</dd></div>
-          <div><dt>Role</dt><dd>{esc(project.get("role", ""))}</dd></div>
+          <div><dt>My role</dt><dd>{esc(project.get("role", ""))}</dd></div>
           <div><dt>Tools</dt><dd>{esc(project.get("tools", ""))}</dd></div>
           <div><dt>Discipline</dt><dd>{esc(cat_label)}</dd></div>
         </dl>
@@ -403,33 +432,48 @@ def case_page(project, index, projects):
 def cases_index(projects):
     rel = "../"
     cards = []
+    counts = {"all": len(projects)}
     for project in projects:
+        for cat in project.get("cats", []):
+            counts[cat] = counts.get(cat, 0) + 1
+    labels = [("all", "All"), ("product", "Product"), ("mobile", "Mobile"), ("web", "Web"), ("brand", "Brand")]
+    chips = "".join(
+        f'<button class="chip{" is-active" if key == "all" else ""}" type="button" data-case-filter="{key}" '
+        f'aria-pressed="{"true" if key == "all" else "false"}">{label} <span class="chip__count">{counts.get(key, 0)}</span></button>'
+        for key, label in labels
+        if counts.get(key)
+    )
+    for project in projects:
+        role = project.get("role", "").split(" — ")[0]
         cards.append(
-            f'<a class="case-card" href="{project["id"]}.html">'
+            f'<a class="case-card" href="{project["id"]}.html" data-cats="{esc(" ".join(project.get("cats", [])))}">'
             + media(project, rel)
             + f'<p class="case-card__kicker">{esc(project["client"])} · {esc(project["catLabel"])}</p>'
             + f'<h2 class="case-card__title">{esc(project["title"])}</h2>'
             + f'<p class="case-card__summary">{esc(project["summary"])}</p>'
+            + (f'<p class="case-card__role">{esc(role)}</p>' if role else "")
             + '<span class="case-card__cta">Read case study <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>'
             + "</a>"
         )
 
     return (
         head(
-            "Case studies — Abuzer Ditta",
-            "In-depth case studies across product design, platforms, mobile apps and brand identity work.",
+            "Case studies — Abuzer Ditta, Senior Product Designer",
+            "Fifteen product, mobile, web and brand projects: the problem, my role, what I did and the outcome.",
             rel,
         )
         + header(rel, "work")
         + f"""<main id="main" class="page-main">
   <section class="cases-hero container">
-    <p class="cs-kicker">The work</p>
-    <h1>Case studies, in depth.</h1>
-    <p>Long-form write-ups of selected projects — the problem, the decisions and what changed. Open any card for the full story.</p>
+    <p class="cs-kicker">Case studies</p>
+    <h1>Fifteen projects, from dashboards to brands.</h1>
+    <p>Each case study covers the problem, my role, what I did and the outcome. Filter by discipline, or start with the dashboards if you're hiring for complex B2B products.</p>
+    <div class="chips cases-filters" role="group" aria-label="Filter case studies">{chips}</div>
   </section>
 
   <section class="container">
-    <div class="cases-grid">
+    <p class="cases-empty" id="cases-empty" hidden>No projects in this category yet.</p>
+    <div class="cases-grid" id="cases-grid">
       {"".join(cards)}
     </div>
   </section>
@@ -468,12 +512,12 @@ def logos_page():
             "Logo, icon and calligraphy work from the Dribbble archive.",
             "",
         )
-        + header("", "logos")
+        + header("", "work")
         + f"""<main id="main" class="page-main">
   <section class="logos-hero container">
     <p class="cs-kicker">Logos &amp; marks</p>
     <h1>Marks, icons and letterforms.</h1>
-    <p>Logo design, app icons and calligraphy from the studio archive. Click any mark to open it on Dribbble.</p>
+    <p>Logos, app icons and Arabic and English letterforms from my Dribbble archive. Select any mark to see it on Dribbble.</p>
     <span class="logos-count">{len(shots)} marks · Dribbble</span>
   </section>
 
@@ -494,289 +538,189 @@ def logos_page():
 
 
 def ai_first_page():
-    trad = [
-        ("Brief &amp; scope", "Workshops, requirements and estimates. The scope is agreed before anything is seen.", "Brief"),
-        ("Research", "Interviews, analytics and competitive review run as a phase of their own.", "Insight deck"),
-        ("Define", "Personas, journeys and task flows turn the insight into structure.", "Flow map"),
-        ("Design", "Wireframes first, then high-fidelity UI produced in a design file.", "Screens"),
-        ("Prototype &amp; test", "A clickable prototype is built once the design is signed off.", "Findings"),
-        ("Handoff &amp; build", "Specs, redlines and dev QA. The build starts after the design ends.", "Release"),
+    stages = [
+        ("01", "Discover", "Interview users and stakeholders, review analytics and support tickets.",
+         "Clusters notes and tickets into themes I can challenge.", "Problem statement"),
+        ("02", "Define", "Map journeys, task flows and IA; agree scope and success measures.",
+         "Drafts edge cases and alternative flows to stress-test the map.", "Flow map &amp; success measures"),
+        ("03", "Design", "Wireframe the flow, then high-fidelity UI and reusable components.",
+         "Generates layout and copy options so I curate instead of starting blank.", "UI &amp; component library"),
+        ("04", "Validate", "Put a working prototype in front of real users and stakeholders.",
+         "Builds prototypes with real content and states; summarises sessions.", "Tested prototype &amp; findings"),
+        ("05", "Deliver", "Write specs, pair with engineers and QA the build.",
+         "Drafts specs, component docs and decision logs that stay current.", "Dev-ready specs &amp; QA"),
     ]
-    new = [
-        ("Frame", "One page: the user, the job, the constraint and the success signal. Interviews and tickets summarised into themes.", "Problem frame"),
-        ("Explore", "Many directions at once: flows, copy, layouts and edge states, generated and then cut.", "Options"),
-        ("Curate", "Choose by evidence, brand and feasibility. Record why the rest died.", "Decision log"),
-        ("Make", "A working prototype in code, with real content and real states, not a picture of one.", "Live prototype"),
-        ("Test", "Users react to the real thing, and analytics are wired in from the first session.", "Signal"),
-        ("Ship &amp; tune", "Tokens, components and prompts live with the code. Iterate on usage, not opinion.", "Release + playbook"),
-    ]
-
-    def steps(items, is_new=False):
-        out = []
-        for i, (title, body, deliverable) in enumerate(items, 1):
-            out.append(
-                f'<li class="ai-step"><span class="ai-step__num">{i:02d}</span>'
-                f"<h4>{title}</h4><p>{body}</p>"
-                f'<span class="ai-step__out">{deliverable}</span></li>'
-            )
-        return "".join(out)
-
-    table_rows = [
-        ("Starting point", "A blank canvas and one direction at a time", "A framed problem plus a model that can produce many directions"),
-        ("Time to first artefact", "After research and definition", "Inside the first working session"),
-        ("Exploration", "Limited by the hours available to draw", "Limited by judgement, not production"),
-        ("Designer&rsquo;s role", "Produce screens and specifications", "Frame, curate, decide and protect the bar"),
-        ("Research", "A phase with a start and an end", "Continuous: summarised, re-checked and challenged"),
-        ("Fidelity", "Static screens reviewed in a file", "Working prototypes in the browser and on device"),
-        ("Iteration", "Next round, next meeting", "Same session, next build"),
-        ("Handoff", "Redlines and a specification document", "Tokens, components and prompts live in the repo"),
-        ("Documentation", "Decks, files and tribal knowledge", "Decision logs and a system that stays current"),
-        ("Main risk", "Learning too late", "Trusting output nobody examined"),
-        ("What the team gets", "A design to build", "A tested direction, and the reasoning behind it"),
-    ]
-    rows = "".join(
-        f'<tr><th scope="row">{a}</th><td>{b}</td><td class="ai-table__new">{c}</td></tr>'
-        for a, b, c in table_rows
+    stage_rows = "".join(
+        f'<li class="af-stage">'
+        f'<div class="af-stage__name"><span class="af-stage__num">{n}</span><h3>{t}</h3></div>'
+        f'<div class="af-stage__cell"><span class="af-cell-label">I do</span><p>{do}</p></div>'
+        f'<div class="af-stage__cell af-stage__cell--ai"><span class="af-cell-label"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AI helps</span><p>{ai}</p></div>'
+        f'<div class="af-stage__cell"><span class="af-cell-label">You get</span><p class="af-stage__out">{out}</p></div>'
+        f"</li>"
+        for n, t, do, ai, out in stages
     )
 
     shifts = [
-        ("Sequential &rarr; parallel", "Nothing queues", "Research, exploration and prototyping stop taking turns. The queue was never where the value lived."),
-        ("Canvas &rarr; curation", "Taste becomes the bottleneck", "Production is cheap now, so framing and judgement are the differentiators — and the reason to hire a designer."),
-        ("Mockup &rarr; working prototype", "Review behaviour, not pictures", "Stakeholders react to a thing that actually works, in a browser, on a real device."),
-        ("Phase gate &rarr; continuous signal", "Validation is not a meeting", "Testing runs alongside the work instead of arriving after the budget is spent."),
-        ("Handoff &rarr; shared system", "The system lives with the build", "Design tokens, components and prompts sit in the repository next to the code."),
-        ("Output &rarr; judgement", "The job is deciding what is good", "Anyone can generate a screen. Being able to defend the right screen is the craft."),
+        ("Exploration", "One or two directions, limited by drawing time.",
+         "Many directions explored early, then cut down by evidence and judgement."),
+        ("Prototypes", "Static screens reviewed in a design file.",
+         "Working prototypes with real content and states, on real devices."),
+        ("Research", "A phase at the start that ends before design begins.",
+         "Continuous synthesis — summarised, re-checked and challenged throughout."),
+        ("Handoff", "Redlines and a spec document at the end.",
+         "Tokens, components and decisions that live alongside the code."),
     ]
     shift_cards = "".join(
-        f'<article class="ai-shift"><span class="ai-shift__label">{a}</span><h3>{b}</h3><p>{c}</p></article>'
-        for a, b, c in shifts
+        f'<article class="af-shift"><h3>{name}</h3>'
+        f'<div class="af-shift__row af-shift__row--old"><span>Before</span><p>{old}</p></div>'
+        f'<div class="af-shift__row af-shift__row--new"><span>AI-first</span><p>{new}</p></div>'
+        f"</article>"
+        for name, old, new in shifts
     )
 
     return (
         head(
-            "AI-first product design — Abuzer Ditta",
-            "How AI-first product design compares with the traditional process: parallel exploration, curated judgement, working prototypes and guardrails that travel with the work.",
+            "How I work: AI-first product design — Abuzer Ditta",
+            "How Abuzer Ditta uses AI in product design: faster exploration and research, working prototypes, and human judgement on every decision.",
             "",
             extra_css=f'<link rel="stylesheet" href="assets/ai-first.css?v={ASSET_VERSION}" />\n',
         )
-        + header("", "ai-first")
-        + f"""<main id="main" class="page-main ai-page">
-  <section class="ai-hero">
-    <div class="container">
-      <div class="ai-hero__grid">
-        <div>
-          <p class="cs-kicker">AI-first product design</p>
-          <h1 class="ai-hero__title">AI-first design, without the theatre.</h1>
-          <p class="ai-hero__lede">
-            AI-first is not a tool stack, and it is not &ldquo;prompt a screen into existence&rdquo;. It is a
-            different order of work: models widen the option space, I narrow it with judgement, and the team
-            gets something real to react to while there is still time to change it.
-          </p>
-          <ul class="ai-hero__meta">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>15+ years of product craft</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Human judgement on every decision</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Working prototypes, not pictures of them</li>
-          </ul>
-          <div class="ai-hero__cta">
-            <a class="btn btn--mint" href="#compare">See the comparison <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn--ghost" href="index.html#contact">Talk through your process <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
+        + header("", "process")
+        + f"""<main id="main" class="page-main af">
+  <section class="af-hero">
+    <div class="container af-hero__grid">
+      <div>
+        <p class="af-badge"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg> How I work · AI-first</p>
+        <h1 class="af-hero__title">Faster to a <span>tested</span> answer.</h1>
+        <p class="af-hero__lede">
+          Same design craft, different order of work. I use AI to explore more options and make sense of
+          research faster, then spend the time saved on what AI can't do: choosing the right problem,
+          making the call, and testing with real people.
+        </p>
+        <div class="af-hero__cta">
+          <a class="btn btn--mint" href="#stages">See how a project runs <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="index.html#contact">Start a project</a>
         </div>
-
-        <div class="ai-timeline" role="img" aria-label="Illustrative comparison: the traditional process runs in strict sequence from brief to handoff, while the AI-first process overlaps research, exploration and prototyping, then spends the saved time on validation.">
-          <div class="ai-timeline__head">
-            <h2>Process shape</h2>
-            <span>Illustrative</span>
-          </div>
-          <div class="ai-timeline__row ai-timeline__row--old">
-            <p class="ai-timeline__label">Traditional</p>
-            <div class="ai-timeline__bars">
-              <span class="ai-bar ai-bar--w1">Brief</span>
-              <span class="ai-bar ai-bar--w2">Research</span>
-              <span class="ai-bar ai-bar--w3">Define</span>
-              <span class="ai-bar ai-bar--w4">Wireframe</span>
-              <span class="ai-bar ai-bar--w5">UI</span>
-              <span class="ai-bar ai-bar--w4">Test</span>
-              <span class="ai-bar ai-bar--w5">Handoff</span>
-            </div>
-          </div>
-          <div class="ai-timeline__row ai-timeline__row--new">
-            <p class="ai-timeline__label">AI-first</p>
-            <div class="ai-timeline__bars">
-              <span class="ai-bar ai-bar--w1">Frame</span>
-              <span class="ai-bar ai-bar--w2">Research + explore</span>
-              <span class="ai-bar ai-bar--w4">Prototype in code</span>
-              <span class="ai-bar ai-bar--w3">Test &amp; ship</span>
-            </div>
-          </div>
-          <p class="ai-timeline__note">The point is the sequence, not a promised schedule. Same craft bar, shorter route.</p>
-        </div>
+        <ul class="af-proof">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Human review on every decision</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Working prototypes, not pictures</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Your data stays yours</li>
+        </ul>
       </div>
-    </div>
-  </section>
 
-  <section class="ai-section" id="compare">
-    <div class="container">
-      <header class="ai-section__head">
-        <p class="eyebrow">Side by side</p>
-        <h2>Two routes to the same screen.</h2>
-        <p>
-          The traditional process is sequential and artefact-led: each stage waits for the one before it.
-          The AI-first process runs research, exploration and making in parallel, then spends the saved time
-          on the part that cannot be generated &mdash; deciding what is right.
-        </p>
-      </header>
-
-      <article class="ai-lane ai-lane--old">
-        <div class="ai-lane__head">
-          <span class="ai-lane__tag">Traditional</span>
-          <h3>Sequential, artefact-led</h3>
-          <p>Files move forward. Learning arrives at the end, when change is expensive.</p>
+      <figure class="af-shape" aria-label="Illustration: the traditional process runs in strict sequence; the AI-first process overlaps research, exploration and prototyping, leaving more time for testing.">
+        <figcaption class="af-shape__head"><span class="af-shape__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Process shape</span><small>Illustrative</small></figcaption>
+        <div class="af-shape__row">
+          <p>Traditional</p>
+          <div class="af-track">
+            <span style="--s:0;--w:12">Brief</span>
+            <span style="--s:12;--w:16">Research</span>
+            <span style="--s:28;--w:14">Define</span>
+            <span style="--s:42;--w:18">Design</span>
+            <span style="--s:60;--w:14">Test</span>
+            <span style="--s:74;--w:16">Handoff</span>
+          </div>
         </div>
-        <ol class="ai-steps">{steps(trad)}</ol>
-      </article>
-
-      <article class="ai-lane ai-lane--new">
-        <div class="ai-lane__head">
-          <span class="ai-lane__tag">AI-first</span>
-          <h3>Parallel, judgement-led</h3>
-          <p>Options are cheap, so the designer's time goes into choosing and proving the right one.</p>
+        <div class="af-shape__row af-shape__row--new">
+          <p>AI-first</p>
+          <div class="af-track">
+            <span style="--s:0;--w:11">Frame</span>
+            <span style="--s:11;--w:24">Research + explore</span>
+            <span style="--s:27;--w:22;--row:1">Prototype</span>
+            <span class="is-test" style="--s:49;--w:30">Test with users</span>
+            <span style="--s:79;--w:11">Ship</span>
+          </div>
         </div>
-        <ol class="ai-steps">{steps(new, True)}</ol>
-      </article>
+        <p class="af-shape__note">More of the timeline goes to testing, while change is still cheap.</p>
+      </figure>
     </div>
   </section>
 
-  <section class="ai-section" id="shifts">
+  <section class="af-section">
     <div class="container">
-      <header class="ai-section__head">
-        <p class="eyebrow">What actually changes</p>
-        <h2>Six shifts, one craft bar.</h2>
-        <p>
-          The tools are the least interesting part. What changes is where the designer's attention goes,
-          and how early the team can be wrong cheaply.
-        </p>
+      <header class="af-head">
+        <p class="eyebrow">What changes</p>
+        <h2>Four things that work differently.</h2>
+        <p>The quality bar stays the same. What changes is how quickly the team gets something real to react to.</p>
       </header>
-      <div class="ai-shifts">{shift_cards}</div>
+      <div class="af-shifts">{shift_cards}</div>
     </div>
   </section>
 
-  <section class="ai-section" id="table">
+  <section class="af-section af-section--tint" id="stages">
     <div class="container">
-      <header class="ai-section__head">
-        <p class="eyebrow">Line by line</p>
-        <h2>The comparison in detail.</h2>
-        <p>Same goal, different mechanics. Read across a row to see what each process actually does differently.</p>
+      <header class="af-head">
+        <p class="eyebrow">Stage by stage</p>
+        <h2>How a project runs.</h2>
+        <p>The same five stages as any solid product process — with AI doing the groundwork at each one, and me making every decision.</p>
       </header>
-
-      <div class="ai-table-wrap">
-        <table class="ai-table">
-          <caption class="sr-only">Traditional product design process compared with an AI-first process</caption>
-          <thead>
-            <tr>
-              <th scope="col">Dimension</th>
-              <th scope="col">Traditional process</th>
-              <th scope="col">AI-first process</th>
-            </tr>
-          </thead>
-          <tbody>{rows}</tbody>
-        </table>
-      </div>
-      <p class="ai-timeline__note">The craft bar does not move. Only the route to it gets shorter.</p>
+      <ol class="af-stages">{stage_rows}</ol>
     </div>
   </section>
 
-  <section class="ai-section" id="honest">
+  <section class="af-section">
     <div class="container">
-      <header class="ai-section__head">
-        <p class="eyebrow">An honest split</p>
-        <h2>Where AI earns its place &mdash; and where it does not.</h2>
-        <p>
-          Most bad AI-first work comes from asking a model to do the part that requires a person.
-          This is the line I hold.
-        </p>
+      <header class="af-head">
+        <p class="eyebrow">Where I draw the line</p>
+        <h2>What AI does, and what stays with me.</h2>
       </header>
-
-      <div class="ai-split">
-        <article class="ai-split__card ai-split__card--yes">
-          <h3><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Where it earns its place</h3>
-          <ul class="ai-list">
-            <li><strong>Widening the option space.</strong> Flows, layouts, copy and edge states to react to, instead of a blank canvas.</li>
-            <li><strong>Structuring research.</strong> Clustering interviews, support tickets and analytics into themes I can challenge.</li>
-            <li><strong>Prototyping in code.</strong> Real states, real content, real devices &mdash; early enough to be wrong cheaply.</li>
-            <li><strong>System work.</strong> Token sets, component variants, accessibility checks and specification drafts.</li>
-            <li><strong>Documentation.</strong> Decision logs, test scripts and handover notes that stay current with the build.</li>
+      <div class="af-split">
+        <article class="af-split__card af-split__card--ai">
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AI does the groundwork</h3>
+          <ul>
+            <li>Generates flows, layouts, copy and edge states to react to</li>
+            <li>Clusters interviews, tickets and analytics into themes</li>
+            <li>Builds working prototypes with real content and states</li>
+            <li>Drafts token sets, component variants and specs</li>
+            <li>Keeps decision logs and handover notes current</li>
           </ul>
         </article>
-
-        <article class="ai-split__card ai-split__card--no">
-          <h3><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>Where it does not</h3>
-          <ul class="ai-list">
-            <li><strong>Choosing the problem.</strong> A model cannot tell you which problem is worth solving.</li>
-            <li><strong>Taste and hierarchy.</strong> A thousand options still need someone to say &ldquo;this one, for this reason&rdquo;.</li>
-            <li><strong>Reading the room.</strong> Stakeholder tension and organisational constraints rarely make it into a brief.</li>
-            <li><strong>Accountability.</strong> Someone has to own what ships, and be able to defend it.</li>
-            <li><strong>Regulated, high-risk flows.</strong> Health, money and safety get human review, not autopilot.</li>
+        <article class="af-split__card af-split__card--me">
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>I make the calls</h3>
+          <ul>
+            <li>Which problem is worth solving</li>
+            <li>Which option is right, and why</li>
+            <li>Reading stakeholders and organisational constraints</li>
+            <li>Owning and defending what ships</li>
+            <li>Human review on health, money and safety flows</li>
           </ul>
         </article>
       </div>
+
+      <div class="af-guards">
+        <p class="af-guards__title">Guardrails on every project</p>
+        <ul>
+          <li><strong>Human review</strong> Everything that reaches a client or codebase is reviewed and owned by me.</li>
+          <li><strong>Your data stays yours</strong> No confidential material goes into a model without your approval.</li>
+          <li><strong>Honest provenance</strong> Generated work is directed and disclosed, never passed off as found.</li>
+          <li><strong>Accessibility</strong> Tested against WCAG and on real devices before it ships.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="ai-section" id="guardrails">
+  <section class="af-section af-section--tint">
     <div class="container">
-      <header class="ai-section__head">
-        <p class="eyebrow">Guardrails</p>
-        <h2>Speed without the mess.</h2>
-        <p>AI-first only works when the rules are explicit. These travel with every project, not just the ones that ask.</p>
+      <header class="af-head">
+        <p class="eyebrow">What it means for you</p>
+        <h2>Why it matters.</h2>
       </header>
-
-      <div class="ai-guards">
-        <article class="ai-guard">
-          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
-          <div>
-            <h3>Human review, every time</h3>
-            <p>Anything that reaches a client or a codebase has been reviewed, edited and owned by a person.</p>
-          </div>
+      <div class="af-benefits">
+        <article class="af-benefit">
+          <p class="af-benefit__kicker">If you're hiring</p>
+          <h3>A senior designer who's already working this way</h3>
+          <p>15+ years of product craft plus a working AI workflow — so I can help your team adopt AI in design without lowering the bar.</p>
+          <a class="btn btn--ghost" href="assets/Abuzer-Ditta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)</a>
         </article>
-        <article class="ai-guard">
-          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg></span>
-          <div>
-            <h3>Client data stays client data</h3>
-            <p>No confidential material goes into a model without approval. Personal data is stripped before anything is shared.</p>
-          </div>
-        </article>
-        <article class="ai-guard">
-          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
-          <div>
-            <h3>Provenance and licensing</h3>
-            <p>Sources are checked. Generated work is directed and disclosed, never passed off as found or original.</p>
-          </div>
-        </article>
-        <article class="ai-guard">
-          <span class="ai-guard__mark"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span>
-          <div>
-            <h3>Accessibility and real devices</h3>
-            <p>Output is tested against WCAG and on real hardware. It does not ship because it looks finished.</p>
-          </div>
+        <article class="af-benefit">
+          <p class="af-benefit__kicker">If you have a project</p>
+          <h3>Something real to react to, early</h3>
+          <p>You see working prototypes sooner, review real behaviour instead of static pictures, and change direction while it's still cheap.</p>
+          <a class="btn btn--ghost" href="work/index.html">See case studies <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
     </div>
   </section>
-
-  <div class="container">
-    <section class="ai-cta">
-      <h2>Want this running on your team?</h2>
-      <p>
-        I can set up the workflow, the guardrails and the review habits &mdash; or simply design the thing
-        with them already in place. Both start with a conversation about the problem.
-      </p>
-      <div class="ai-cta__actions">
-        <a class="btn btn--mint" href="index.html#contact">Start a project <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--ghost" href="index.html#work">See the work <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </section>
-  </div>
 </main>
 """
         + footer("")

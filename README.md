@@ -1,13 +1,27 @@
 # Abuzer Ditta — Portfolio
 
-An interactive portfolio for Abuzer Ditta, an AI-first product designer with 15+ years of
-product and UX craft.
+An interactive portfolio and online resume for Abuzer Ditta, a senior product designer with 15+ years of
+product and UX craft. It speaks to two audiences: hiring teams (resume, experience, results) and
+clients looking for freelance design help (services and a contact form).
 The visual language is a HyperOS 3-inspired "liquid glass" system: sapphire accents on a cool
 off-white canvas (near-black ink in dark mode), a dark cosmic hero, IBM Plex Sans typography, pill-shaped
 controls, unified rounded corners and layered depth — all without heavy blur on content.
 
 The site is fully static — plain HTML, CSS and vanilla JavaScript, with **no build step and no
 dependencies**. The only remote asset is the IBM Plex Sans webfont from Google Fonts.
+
+## Page structure (home)
+
+1. **Hero** — positioning, availability badge, “At a glance” card (current role, what I'm looking for,
+   freelance services, location, domains) and four proof stats.
+2. **Selected work** — five featured projects (the first five entries in `data/projects.js`).
+3. **Work with me** (`#hire`) — two paths: hiring a senior product designer, or bringing me in on a project.
+4. **Experience** — recent roles first, then an “Earlier career” group (`.exp--early`), plus education.
+5. **Skills & toolkit** — filterable capability cards; tools use word levels (`data-label`) instead of percentages.
+6. **Process**, **Recommendations**, **Contact** (one form for roles and projects).
+
+Every sub-page (case studies, library, logos) ends with the shared “Hiring, or building something?” band
+from `cta_band()` in `tools/build.py`. The case-study library has discipline filters (`assets/case.js`).
 
 ## Structure
 
@@ -70,7 +84,7 @@ Before publishing, deploy over HTTPS so the clipboard, fonts and share links all
   skills and social links from the keyboard.
 - **Experience accordion** — eleven roles expand to show responsibilities, focus areas and a key achievement.
 - **Skills** — filter cards by discipline (research, design, systems).
-- **Toolkit** — animated proficiency meters that fill when scrolled into view.
+- **Toolkit** — meters with Expert / Advanced / Proficient labels that fill when scrolled into view.
 - **Process** — five tabbed stages (Discover → Deliver) with deliverables for each, plus a link
   to the AI-first comparison page.
 - **AI-first design page** — `ai-first-design.html` compares the traditional, sequential process
@@ -80,7 +94,7 @@ Before publishing, deploy over HTTPS so the clipboard, fonts and share links all
 - **Theme** — light/dark toggle, remembered in `localStorage` and applied before first paint to
   avoid a flash.
 - **Contact** — click-to-copy email, phone link, local Dearborn, MI time, social links and a project
-  brief form that composes a `mailto:` message in the visitor’s email app.
+  message form (roles or projects) that posts to FormSubmit without leaving the page.
 - **Chrome** — sticky header with scroll progress, active-section highlighting, scroll reveal,
   animated hero stats, back-to-top and a reduced-motion fallback.
 - **Hero background** — two clean, license-safe abstract images (dark iridescent glass and a
@@ -157,7 +171,7 @@ image path for each mark. Add a shot by appending an entry and dropping its imag
   count-up target.
 - **Experience** — the accordion items in `index.html` under `#experience`.
 - **Skills** — the cards in `#skills`; each has a `data-skill-cat` used by the filters.
-- **Toolkit meters** — change `data-pct` on the percentage label; the bar reads the same value.
+- **Toolkit meters** — `data-pct` sets the bar length and `data-label` the word shown (Expert, Advanced, Proficient).
 - **Process** — the tabs and panels in `#process`.
 - **Recommendations** — the quote slides in `#recommendations`.
 - **Contact details** — the email/phone links and `EMAIL` constant in `script.js`.

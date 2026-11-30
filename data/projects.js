@@ -244,8 +244,8 @@ window.PROJECTS = [
       "#00b85c",
       "#013a22"
     ],
-    "summary": "Merchant dashboard design for Careem NOW — case study in progress.",
-    "overview": "This case study is in progress. The project covers the merchant-facing dashboard for Careem NOW; the full write-up will be added shortly.",
+    "summary": "The merchant-facing dashboard for Careem NOW, the delivery platform that grew out of RoundMenu.",
+    "overview": "After Careem acquired RoundMenu, the platform became Careem NOW. This project covers the dashboard merchants use on Careem NOW. A longer write-up is on the way; the screens are on my Behance profile.",
     "role": "Product designer",
     "tools": "Figma, Sketch",
     "scope": [
@@ -271,8 +271,8 @@ window.PROJECTS = [
       "#00b85c",
       "#013a22"
     ],
-    "summary": "Account management design for Careem NOW — case study in progress.",
-    "overview": "This case study is in progress. The project covers account management for Careem NOW; the full write-up will be added shortly.",
+    "summary": "Account management for Careem NOW, the delivery platform that grew out of RoundMenu.",
+    "overview": "After Careem acquired RoundMenu, the platform became Careem NOW. This project covers the account management experience. A longer write-up is on the way; the screens are on my Behance profile.",
     "role": "Product designer",
     "tools": "Figma, Sketch",
     "scope": [
