@@ -126,3 +126,59 @@
     if (empty) empty.hidden = shown > 0;
   });
 })();
+
+/* ---------------------------------------------------------
+   Forms: send in place via FormSubmit, show an inline result
+   --------------------------------------------------------- */
+(function () {
+  var PUBLIC_EMAIL = "abuzer@me.com";
+  document.querySelectorAll("form[data-ajax-form]").forEach(function (form) {
+    var button = form.querySelector('button[type="submit"]');
+    var status = form.querySelector(".form-status");
+    var label = button ? button.innerHTML : "";
+    var setStatus = function (kind, html) {
+      if (!status) return;
+      status.className = "form-status" + (kind ? " is-" + kind : "");
+      status.innerHTML = html || "";
+    };
+    var fields = form.querySelectorAll("input:not([type=hidden]), textarea, select");
+    form.addEventListener("focusout", function (event) {
+      if (event.target.matches && event.target.matches("input, textarea, select")) event.target.classList.add("is-touched");
+    });
+    form.addEventListener("reset", function () {
+      fields.forEach(function (el) { el.classList.remove("is-touched"); });
+    });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      setStatus("", "");
+      if (!form.checkValidity()) {
+        fields.forEach(function (el) { el.classList.add("is-touched"); });
+        form.reportValidity();
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = "Sending…"; }
+      var endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+      fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (result) {
+            if (!response.ok || result.success === false || result.success === "false") {
+              if (String(result.message || "").toLowerCase().indexOf("activat") !== -1) {
+                console.info("FormSubmit: confirm the activation email in the inbox this form sends to.");
+              }
+              throw new Error(result.message || "failed");
+            }
+          });
+        })
+        .then(function () {
+          form.reset();
+          setStatus("success", "Thanks, your message was sent. I’ll reply soon.");
+        })
+        .catch(function () {
+          setStatus("error", 'Couldn’t send just now. Please email <a href="mailto:' + PUBLIC_EMAIL + '">' + PUBLIC_EMAIL + "</a> instead.");
+        })
+        .then(function () {
+          if (button) { button.disabled = false; button.innerHTML = label; }
+        });
+    });
+  });
+})();

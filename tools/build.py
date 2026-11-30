@@ -22,7 +22,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_VERSION = "20261129h"
+ASSET_VERSION = "20261130b"
 
 # --------------------------------------------------------------------------
 # helpers
@@ -63,6 +63,7 @@ def sprite():
         "i-moon",
         "i-up",
         "i-spark",
+        "i-trophy",
         "i-close",
         "i-down",
         "i-dribbble",
@@ -129,7 +130,7 @@ def head(title, description, rel="../", extra_schema=None, extra_css=""):
 """
 
 
-def header(rel="../", current=""):
+def header(rel="../", current="", cta_href=None):
     def cls(name):
         return "nav__link is-current" if name == current else "nav__link"
 
@@ -141,9 +142,9 @@ def header(rel="../", current=""):
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="{rel}work/index.html" class="{cls('work')}">Work</a>
-      <a href="{rel}index.html#hire" class="{cls('hire')}">Work with me</a>
+      <a href="{rel}index.html#hire" class="{cls('hire')}">Why hire me</a>
       <a href="{rel}index.html#experience" class="{cls('experience')}">Experience</a>
+      <a href="{rel}work/index.html" class="{cls('work')}">Work</a>
       <a href="{rel}index.html#skills" class="{cls('skills')}">Skills</a>
       <a href="{rel}ai-first-design.html" class="{cls('process')}">Process</a>
       <a href="{rel}index.html#contact" class="{cls('contact')}">Contact</a>
@@ -157,7 +158,7 @@ def header(rel="../", current=""):
       <a class="btn btn--sm btn--ghost btn--resume" href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>
         <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume
       </a>
-      <a class="btn btn--sm btn--header" href="{rel}index.html#contact">Let's talk <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--sm btn--header" href="{cta_href or rel + 'index.html#contact'}">Let's talk <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -173,8 +174,8 @@ def cta_band(rel="../"):
   <div class="container cta-band__inner">
     <div>
       <p class="cta-band__kicker">Abuzer Ditta · Senior Product Designer</p>
-      <h2 id="cta-band-title">Hiring, or building something?</h2>
-      <p class="cta-band__lede">Open to senior and lead product design roles, and to freelance projects.</p>
+      <h2 id="cta-band-title">Hiring a product designer?</h2>
+      <p class="cta-band__lede">Open to Senior and Lead Product Designer roles: full-time, contract or contract-to-hire.</p>
     </div>
     <div class="cta-band__actions">
       <a class="btn btn--mint" href="{rel}index.html#contact">Start a conversation <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -207,6 +208,7 @@ def footer(rel="../", band=True):
       <a href="{rel}index.html#experience">Experience</a>
       <a href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>Resume</a>
       <a href="{rel}index.html#contact">Contact</a>
+      <a href="{rel}project.html">Freelance projects</a>
       <a href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </div>
@@ -277,7 +279,7 @@ def case_page(project, index, projects):
         outcome = (
             '<div class="cs-outcome">'
             '<span class="achievement__icon" aria-hidden="true">'
-            '<svg class="ico"><use href="#i-spark"/></svg></span>'
+            '<svg class="ico"><use href="#i-trophy"/></svg></span>'
             '<p><span class="cs-outcome__label">Outcome</span>'
             f"{esc(achievement)}</p></div>"
         )
@@ -555,7 +557,7 @@ def ai_first_page():
         f'<div class="af-stage__name"><span class="af-stage__num">{n}</span><h3>{t}</h3></div>'
         f'<div class="af-stage__cell"><span class="af-cell-label">I do</span><p>{do}</p></div>'
         f'<div class="af-stage__cell af-stage__cell--ai"><span class="af-cell-label"><svg class="ico" aria-hidden="true"><use href="#i-spark"/></svg>AI helps</span><p>{ai}</p></div>'
-        f'<div class="af-stage__cell"><span class="af-cell-label">You get</span><p class="af-stage__out">{out}</p></div>'
+        f'<div class="af-stage__cell"><span class="af-cell-label">Output</span><p class="af-stage__out">{out}</p></div>'
         f"</li>"
         for n, t, do, ai, out in stages
     )
@@ -599,12 +601,12 @@ def ai_first_page():
         </p>
         <div class="af-hero__cta">
           <a class="btn btn--mint" href="#stages">See how a project runs <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--ghost" href="index.html#contact">Start a project</a>
+          <a class="btn btn--ghost" href="assets/Abuzer-Ditta-Resume.pdf" download>Download resume</a>
         </div>
         <ul class="af-proof">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Human review on every decision</li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Working prototypes, not pictures</li>
-          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Your data stays yours</li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Company data stays private</li>
         </ul>
       </div>
 
@@ -690,8 +692,8 @@ def ai_first_page():
       <div class="af-guards">
         <p class="af-guards__title">Guardrails on every project</p>
         <ul>
-          <li><strong>Human review</strong> Everything that reaches a client or codebase is reviewed and owned by me.</li>
-          <li><strong>Your data stays yours</strong> No confidential material goes into a model without your approval.</li>
+          <li><strong>Human review</strong> Everything that reaches the team or the codebase is reviewed and owned by me.</li>
+          <li><strong>Company data stays private</strong> No confidential material goes into a model without the team's approval.</li>
           <li><strong>Honest provenance</strong> Generated work is directed and disclosed, never passed off as found.</li>
           <li><strong>Accessibility</strong> Tested against WCAG and on real devices before it ships.</li>
         </ul>
@@ -713,9 +715,9 @@ def ai_first_page():
           <a class="btn btn--ghost" href="assets/Abuzer-Ditta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)</a>
         </article>
         <article class="af-benefit">
-          <p class="af-benefit__kicker">If you have a project</p>
+          <p class="af-benefit__kicker">If you lead a product team</p>
           <h3>Something real to react to, early</h3>
-          <p>You see working prototypes sooner, review real behaviour instead of static pictures, and change direction while it's still cheap.</p>
+          <p>Your team sees working prototypes sooner, reviews real behaviour instead of static pictures, and changes direction while it's still cheap.</p>
           <a class="btn btn--ghost" href="work/index.html">See case studies <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </article>
       </div>
@@ -724,6 +726,120 @@ def ai_first_page():
 </main>
 """
         + footer("")
+    )
+
+
+def project_page():
+    """The one page that offers freelance design work."""
+    services = [
+        ("UX audit &amp; redesign plan", "Find where users struggle and what to fix first."),
+        ("Product design, idea to launch", "Flows, UI and prototypes your developers can build from."),
+        ("Dashboards &amp; data-heavy tools", "Make dense data scannable and actionable."),
+        ("Design system setup", "Components, tokens and docs for consistent UI."),
+        ("Mobile app design", "iOS and Android, including English and Arabic layouts."),
+    ]
+    steps = [
+        ("Intro call", "You share the product, the problem and what success looks like."),
+        ("Written scope", "Deliverables, timeline and cost agreed in writing before work starts."),
+        ("Design in short cycles", "Regular work-in-progress reviews and prototypes your team can react to."),
+        ("Handoff &amp; build support", "Dev-ready files and specs, plus QA while your engineers build."),
+    ]
+    proof = [
+        ("hyke-distributor", "HYKE · Distributor dashboard", "Data-heavy B2B tool"),
+        ("roundmenu-ios", "RoundMenu · iOS app", "Consumer mobile, acquired by Careem"),
+        ("elgrocer", "elGrocer · Grocery app", "Brand and mobile product"),
+    ]
+    service_html = "".join(
+        f'<li class="pj-service"><h3>{t}</h3><p>{d}</p></li>' for t, d in services
+    )
+    step_html = "".join(
+        f'<li class="pj-step"><span class="pj-step__num">{i:02d}</span><h3>{t}</h3><p>{d}</p></li>'
+        for i, (t, d) in enumerate(steps, 1)
+    )
+    proof_html = "".join(
+        f'<a class="pj-proof" href="work/{slug}.html"><img src="assets/hero/{slug}.jpg" alt="" loading="lazy" decoding="async" />'
+        f'<span><strong>{title}</strong><small>{note}</small></span></a>'
+        for slug, title, note in proof
+    )
+    options = "".join(f"<option>{t.replace('&amp;', '&amp;')}</option>" for t, _ in services) + "<option>Something else</option>"
+
+    return (
+        head(
+            "Hire me for a project — Abuzer Ditta",
+            "Freelance product design: UX audits, dashboards, design systems and mobile apps, with a senior designer who works directly with your engineers.",
+            "",
+        )
+        + header("", "", cta_href="#project-brief")
+        + f"""<main id="main" class="page-main pj">
+  <section class="pj-hero container">
+    <p class="cs-kicker">Freelance projects</p>
+    <h1>Hire me for a project.</h1>
+    <p class="pj-lede">Focused engagements with a clear outcome. You work directly with me, a senior product designer with 15+ years
+      on enterprise tools, data products and mobile apps, alongside your engineers.</p>
+    <div class="pj-cta">
+      <a class="btn btn--mint" href="#project-brief">Tell me about your project <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--ghost" href="work/index.html">See case studies</a>
+    </div>
+  </section>
+
+  <section class="container pj-section">
+    <h2 class="pj-title">What I can help with</h2>
+    <ul class="pj-services">{service_html}</ul>
+  </section>
+
+  <section class="container pj-section">
+    <h2 class="pj-title">How a project works</h2>
+    <ol class="pj-steps">{step_html}</ol>
+  </section>
+
+  <section class="container pj-section">
+    <h2 class="pj-title">Recent work</h2>
+    <div class="pj-proofs">{proof_html}</div>
+  </section>
+
+  <section class="container pj-section" id="project-brief">
+    <div class="pj-form-wrap">
+      <div>
+        <h2 class="pj-form-title">Tell me about your project</h2>
+        <p class="pj-form-lede">A few details help me reply with something useful: what you're building, where it's stuck and when you need it.</p>
+        <p class="pj-form-alt">Prefer email? <a href="mailto:abuzer@me.com">abuzer@me.com</a></p>
+      </div>
+      <form class="brief pj-form" action="https://formsubmit.co/abuzer.ad@gmail.com" method="POST" data-ajax-form>
+        <input type="hidden" name="_subject" value="New project enquiry from portfolio" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+        <div class="field">
+          <label for="pj-name">Your name</label>
+          <input id="pj-name" name="name" type="text" autocomplete="name" required placeholder="Jane Smith" />
+        </div>
+        <div class="field">
+          <label for="pj-email">Email</label>
+          <input id="pj-email" name="email" type="email" autocomplete="email" required placeholder="jane@company.com" />
+        </div>
+        <div class="field">
+          <label for="pj-company">Company <span class="pj-optional">(optional)</span></label>
+          <input id="pj-company" name="company" type="text" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="pj-type">What do you need?</label>
+          <select id="pj-type" name="type">{options}</select>
+        </div>
+        <div class="field">
+          <label for="pj-message">Project details</label>
+          <textarea id="pj-message" name="message" rows="5" required placeholder="What you're building, what's not working, and your timeline."></textarea>
+        </div>
+        <div class="field field--trap" aria-hidden="true">
+          <label for="pj-website">Leave this empty</label>
+          <input id="pj-website" name="_honey" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <button class="btn btn--mint btn--full" type="submit">Send project details <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+"""
+        + footer("", band=False)
     )
 
 
@@ -736,8 +852,9 @@ def main():
     write("work/index.html", cases_index(projects))
     write("logos.html", logos_page())
     write("ai-first-design.html", ai_first_page())
+    write("project.html", project_page())
 
-    print(f"generated {len(projects)} case studies + index + logo gallery ({len(json.load(open(os.path.join(ROOT, 'tools/logos.json'))))} logos) + AI-first page")
+    print(f"generated {len(projects)} case studies + index + logo gallery ({len(json.load(open(os.path.join(ROOT, 'tools/logos.json'))))} logos) + AI-first page + project page")
 
 
 if __name__ == "__main__":

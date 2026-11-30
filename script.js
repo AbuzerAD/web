@@ -331,13 +331,13 @@
   let paletteIndex = 0;
 
   const PALETTE_ITEMS = [
-    { group: "Sections", label: "Selected work", hint: "Projects", icon: "i-arrow", type: "section", target: "#work" },
-    { group: "Sections", label: "Work with me", hint: "Hiring or freelance", icon: "i-arrow", type: "section", target: "#hire" },
+    { group: "Sections", label: "Why hire me", hint: "For recruiters", icon: "i-arrow", type: "section", target: "#hire" },
     { group: "Sections", label: "Experience", hint: "11 roles", icon: "i-arrow", type: "section", target: "#experience" },
+    { group: "Sections", label: "Selected work", hint: "Projects", icon: "i-arrow", type: "section", target: "#work" },
     { group: "Sections", label: "Skills & toolkit", hint: "Capabilities", icon: "i-arrow", type: "section", target: "#skills" },
     { group: "Sections", label: "Design process", hint: "How I work", icon: "i-arrow", type: "section", target: "#process" },
     { group: "Sections", label: "AI-first design", hint: "Traditional vs AI-first process", icon: "i-spark", type: "href", href: "ai-first-design.html" },
-    { group: "Sections", label: "Contact", hint: "Role or project", icon: "i-arrow", type: "section", target: "#contact" },
+    { group: "Sections", label: "Contact", hint: "Roles", icon: "i-arrow", type: "section", target: "#contact" },
     ...PROJECTS.map((project) => ({
       group: "Projects",
       label: project.title,
@@ -609,6 +609,19 @@
     });
   });
 
+  // Keep the current role's duration up to date (e.g. "4 yrs 1 mo").
+  document.querySelectorAll(".exp__dur[data-start]").forEach((el) => {
+    const [y, m] = el.dataset.start.split("-").map(Number);
+    const now = new Date();
+    const total = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) + 1;
+    const yrs = Math.floor(total / 12);
+    const mos = total % 12;
+    const parts = [];
+    if (yrs) parts.push(yrs + (yrs > 1 ? " yrs" : " yr"));
+    if (mos) parts.push(mos + (mos > 1 ? " mos" : " mo"));
+    if (parts.length) el.textContent = parts.join(" ");
+  });
+
   /* ---------------------------------------------------------
      Skills filter
      --------------------------------------------------------- */
@@ -756,47 +769,6 @@
   });
 
   /* ---------------------------------------------------------
-     Project brief form
-     --------------------------------------------------------- */
-  const brief = $("#brief");
-  if (brief) {
-    brief.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      if (!brief.reportValidity()) return;
-      const submitBtn = brief.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
-      }
-      try {
-        const response = await fetch("https://formsubmit.co/ajax/abuzer.ad@gmail.com", {
-          method: "POST",
-          body: new FormData(brief),
-          headers: { Accept: "application/json" },
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result.success === "false" || result.success === false) {
-          if (String(result.message || "").toLowerCase().includes("activat")) {
-            showToast("Activation email sent — click the link in your Gmail inbox, then try again.");
-          } else {
-            throw new Error(result.message || "failed");
-          }
-          return;
-        }
-        showToast("Thanks — your brief was sent. I’ll reply soon.");
-        brief.reset();
-      } catch (error) {
-        showToast("Couldn’t send just now — please email abuzer.ad@gmail.com directly.");
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = `Send message <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg>`;
-        }
-      }
-    });
-  }
-
-  /* ---------------------------------------------------------
      Local time, hero rotator and pointer glow
      --------------------------------------------------------- */
   const localTime = $("#local-time");
@@ -881,4 +853,60 @@
      --------------------------------------------------------- */
   const year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
+})();
+
+/* ---------------------------------------------------------
+   Forms: send in place via FormSubmit, show an inline result
+   --------------------------------------------------------- */
+(function () {
+  var PUBLIC_EMAIL = "abuzer@me.com";
+  document.querySelectorAll("form[data-ajax-form]").forEach(function (form) {
+    var button = form.querySelector('button[type="submit"]');
+    var status = form.querySelector(".form-status");
+    var label = button ? button.innerHTML : "";
+    var setStatus = function (kind, html) {
+      if (!status) return;
+      status.className = "form-status" + (kind ? " is-" + kind : "");
+      status.innerHTML = html || "";
+    };
+    var fields = form.querySelectorAll("input:not([type=hidden]), textarea, select");
+    form.addEventListener("focusout", function (event) {
+      if (event.target.matches && event.target.matches("input, textarea, select")) event.target.classList.add("is-touched");
+    });
+    form.addEventListener("reset", function () {
+      fields.forEach(function (el) { el.classList.remove("is-touched"); });
+    });
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      setStatus("", "");
+      if (!form.checkValidity()) {
+        fields.forEach(function (el) { el.classList.add("is-touched"); });
+        form.reportValidity();
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = "Sending…"; }
+      var endpoint = form.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+      fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (result) {
+            if (!response.ok || result.success === false || result.success === "false") {
+              if (String(result.message || "").toLowerCase().indexOf("activat") !== -1) {
+                console.info("FormSubmit: confirm the activation email in the inbox this form sends to.");
+              }
+              throw new Error(result.message || "failed");
+            }
+          });
+        })
+        .then(function () {
+          form.reset();
+          setStatus("success", "Thanks, your message was sent. I’ll reply soon.");
+        })
+        .catch(function () {
+          setStatus("error", 'Couldn’t send just now. Please email <a href="mailto:' + PUBLIC_EMAIL + '">' + PUBLIC_EMAIL + "</a> instead.");
+        })
+        .then(function () {
+          if (button) { button.disabled = false; button.innerHTML = label; }
+        });
+    });
+  });
 })();
