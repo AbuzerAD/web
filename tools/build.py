@@ -22,7 +22,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_VERSION = "20261130b"
+ASSET_VERSION = "20261130g"
 
 # --------------------------------------------------------------------------
 # helpers
@@ -110,18 +110,11 @@ def head(title, description, rel="../", extra_schema=None, extra_css=""):
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(description)}" />
 <meta property="og:type" content="article" />
-<script>
-  (function () {{
-    try {{
-      var saved = localStorage.getItem("ad-theme");
-      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
-    }} catch (e) {{}}
-  }})();
-</script>
+<script>try {{ localStorage.removeItem("ad-theme"); }} catch (e) {{}}</script>
 {schema}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E %3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%23050c18%27/%3E %3Cg transform=%27translate(7,3) scale(1.35)%27 fill=%27%23d62828%27%3E %3Cpath d=%27M4.46,12.98c-.64-.21-.91-.57-.91-1.21v-3.07c0-.6.27-.76.9-.56l3.76,1.22v-2.84l-3.76-1.22c-2.45-.79-3.75.08-3.75,2.51v3c0,2.48,1.29,4.22,3.72,5l6.4,2.07v-2.83l-6.38-2.06Z%27/%3E %3Cpath d=%27M2.15,.73v2.84l6.38,2.06c.64.21.91.57.91,1.21v3.07c0,.6-.27.76-.9.56l-3.76-1.22v2.84l3.76,1.22c2.45.79,3.74-.08,3.74-2.51v-3c0-2.48-1.29-4.21-3.72-5L2.15,.73Z%27/%3E %3C/g%3E %3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{rel}styles.css?v={ASSET_VERSION}" />
 <link rel="stylesheet" href="{rel}assets/case.css?v={ASSET_VERSION}" />
 {extra_css}</head>
@@ -142,23 +135,19 @@ def header(rel="../", current="", cta_href=None):
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="{rel}index.html#hire" class="{cls('hire')}">Why hire me</a>
-      <a href="{rel}index.html#experience" class="{cls('experience')}">Experience</a>
       <a href="{rel}work/index.html" class="{cls('work')}">Work</a>
-      <a href="{rel}index.html#skills" class="{cls('skills')}">Skills</a>
-      <a href="{rel}ai-first-design.html" class="{cls('process')}">Process</a>
+      <a href="{rel}index.html#hire" class="{cls('hire')}">About</a>
+      <a href="{rel}logos.html" class="{cls('logos')}">Craft</a>
+      <a href="{rel}index.html#experience" class="{cls('experience')}">Experience</a>
+      <a href="{rel}ai-first-design.html" class="{cls('process')}">Approach</a>
       <a href="{rel}index.html#contact" class="{cls('contact')}">Contact</a>
     </nav>
 
     <div class="header__actions">
-      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg class="ico ico--sun" aria-hidden="true"><use href="#i-sun"/></svg>
-        <svg class="ico ico--moon" aria-hidden="true"><use href="#i-moon"/></svg>
-      </button>
       <a class="btn btn--sm btn--ghost btn--resume" href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>
         <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume
       </a>
-      <a class="btn btn--sm btn--header" href="{cta_href or rel + 'index.html#contact'}">Let's talk <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--sm btn--header" href="{cta_href or rel + 'index.html#contact'}">Get in touch <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -174,7 +163,7 @@ def cta_band(rel="../"):
   <div class="container cta-band__inner">
     <div>
       <p class="cta-band__kicker">Abuzer Ditta · Senior Product Designer</p>
-      <h2 id="cta-band-title">Hiring a product designer?</h2>
+      <h2 id="cta-band-title">Let's build what's <em>next</em>.</h2>
       <p class="cta-band__lede">Open to Senior and Lead Product Designer roles: full-time, contract or contract-to-hire.</p>
     </div>
     <div class="cta-band__actions">
@@ -711,7 +700,7 @@ def ai_first_page():
         <article class="af-benefit">
           <p class="af-benefit__kicker">If you're hiring</p>
           <h3>A senior designer who's already working this way</h3>
-          <p>15+ years of product craft plus a working AI workflow — so I can help your team adopt AI in design without lowering the bar.</p>
+          <p>20 years of design craft plus a working AI workflow — so I can help your team adopt AI in design without lowering the bar.</p>
           <a class="btn btn--ghost" href="assets/Abuzer-Ditta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)</a>
         </article>
         <article class="af-benefit">
@@ -774,7 +763,7 @@ def project_page():
   <section class="pj-hero container">
     <p class="cs-kicker">Freelance projects</p>
     <h1>Hire me for a project.</h1>
-    <p class="pj-lede">Focused engagements with a clear outcome. You work directly with me, a senior product designer with 15+ years
+    <p class="pj-lede">Focused engagements with a clear outcome. You work directly with me, a senior product designer with 20 years
       on enterprise tools, data products and mobile apps, alongside your engineers.</p>
     <div class="pj-cta">
       <a class="btn btn--mint" href="#project-brief">Tell me about your project <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>

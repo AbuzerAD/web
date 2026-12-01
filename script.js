@@ -331,11 +331,11 @@
   let paletteIndex = 0;
 
   const PALETTE_ITEMS = [
-    { group: "Sections", label: "Why hire me", hint: "For recruiters", icon: "i-arrow", type: "section", target: "#hire" },
+    { group: "Sections", label: "About", hint: "Roles & strengths", icon: "i-arrow", type: "section", target: "#hire" },
     { group: "Sections", label: "Experience", hint: "11 roles", icon: "i-arrow", type: "section", target: "#experience" },
     { group: "Sections", label: "Selected work", hint: "Projects", icon: "i-arrow", type: "section", target: "#work" },
-    { group: "Sections", label: "Skills & toolkit", hint: "Capabilities", icon: "i-arrow", type: "section", target: "#skills" },
-    { group: "Sections", label: "Design process", hint: "How I work", icon: "i-arrow", type: "section", target: "#process" },
+    { group: "Sections", label: "Capabilities", hint: "Skills & toolkit", icon: "i-arrow", type: "section", target: "#skills" },
+    { group: "Sections", label: "Approach", hint: "How I work", icon: "i-arrow", type: "section", target: "#process" },
     { group: "Sections", label: "AI-first design", hint: "Traditional vs AI-first process", icon: "i-spark", type: "href", href: "ai-first-design.html" },
     { group: "Sections", label: "Contact", hint: "Roles", icon: "i-arrow", type: "section", target: "#contact" },
     ...PROJECTS.map((project) => ({
@@ -909,4 +909,19 @@
         });
     });
   });
+})();
+
+/* ---------------------------------------------------------
+   Masthead turns dark while the dark hero is underneath it
+   --------------------------------------------------------- */
+(function () {
+  var header = document.querySelector(".site-header");
+  var hero = document.querySelector(".hero");
+  if (!header || !hero) return;
+  var update = function () {
+    header.classList.toggle("is-on-dark", hero.getBoundingClientRect().bottom > header.offsetHeight);
+  };
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
 })();

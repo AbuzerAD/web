@@ -15,7 +15,7 @@
   left: 12px;
   z-index: 200;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--ink);
   color: var(--on-ink);
   font-size: 13px;
@@ -363,7 +363,7 @@
   gap: 8px;
   margin-top: 20px;
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: 8px;
   border: 1px solid var(--line);
   background: var(--surface-2);
   font-size: 12px;
@@ -440,7 +440,7 @@
 .cs-back {
   padding: 7px 14px;
   border: 1px solid var(--hairline);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--glass);
   box-shadow: var(--sheen);
   transition: color 0.25s var(--ease), transform 0.4s var(--ease-spring),
@@ -468,7 +468,7 @@
 
 /* ---------- Table of contents ---------- */
 .cs-aside .btn {
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--glass);
 }
 
@@ -477,7 +477,7 @@
   .cs-toc a {
     padding: 7px 12px;
     border: 1px solid transparent;
-    border-radius: 999px;
+    border-radius: 8px;
     transition: background 0.25s var(--ease), color 0.25s var(--ease),
       border-color 0.25s var(--ease);
   }
@@ -629,7 +629,7 @@
   margin-top: 26px;
   padding: 16px 20px;
   border: 1px solid color-mix(in srgb, var(--mint) 30%, var(--line));
-  border-radius: 14px;
+  border-radius: 8px;
   background: color-mix(in srgb, var(--mint-soft) 70%, var(--surface));
 }
 .cs-outcome p { font-size: 15px; line-height: 1.6; }

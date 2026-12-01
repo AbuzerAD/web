@@ -1,6 +1,6 @@
 # Abuzer Ditta — Portfolio
 
-An interactive portfolio and online resume for Abuzer Ditta, a senior product designer with 15+ years of
+An interactive portfolio and online resume for Abuzer Ditta, a senior product designer with 20 years of
 product and UX craft. The homepage and every other page speak only to tech-company recruiters and hiring
 managers (resume, experience, results). Freelance design services live on one page only,
 `project.html`, linked quietly from the footer — keep service offers off every other page.
