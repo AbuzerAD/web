@@ -5399,3 +5399,19 @@ h1 em,
 .flag__media--type { aspect-ratio: auto; min-height: 340px; gap: 40px; }
 @media (min-width: 901px) { .flag__media--type { aspect-ratio: 16 / 11; } }
 .hero__kicker { text-transform: none; letter-spacing: -0.005em; }
+
+/* AI skills: same list style, marked with an accent rule */
+#skills .skill--ai { border-top-color: var(--mint); }
+#skills .skill--ai h3::after {
+  content: "AI";
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--mint-soft);
+  color: var(--mint-deep);
+  font-family: var(--font);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}

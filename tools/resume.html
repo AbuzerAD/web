@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Abuzer Ditta — Senior Product Designer — Resume</title>
+<!-- Source for assets/Abuzer-Ditta-Resume.pdf. Rebuild with: python3 tools/resume.py -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<style>
+  @page { size: Letter; margin: 0.55in 0.6in 0.55in; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.45;
+    color: #16171a;
+    letter-spacing: -0.003em;
+  }
+  h1, h2, h3 { font-family: "Inter Tight", "Inter", sans-serif; margin: 0; }
+  p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  em { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; }
+
+  /* Header */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 14px; border-bottom: 1.5px solid #16171a; }
+  h1 { font-size: 27pt; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+  .role { margin-top: 6px; font-size: 11.5pt; color: #2d5bff; font-weight: 500; letter-spacing: -0.01em; }
+  .contact { text-align: right; font-size: 8.6pt; line-height: 1.6; color: #55585f; }
+  .contact strong { color: #16171a; font-weight: 500; }
+
+  /* Sections */
+  section { margin-top: 16px; }
+  h2 {
+    display: flex; align-items: center; gap: 10px;
+    font-family: "Inter", sans-serif;
+    font-size: 7.8pt; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #55585f;
+    margin-bottom: 8px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: #e3e3e0; }
+
+  .summary { font-size: 10.4pt; line-height: 1.5; }
+  .summary strong { font-weight: 600; }
+
+  .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 12px; border-top: 1px solid #e3e3e0; }
+  .highlights div { padding: 8px 10px 0 0; }
+  .highlights div + div { padding-left: 10px; border-left: 1px solid #e3e3e0; }
+  .highlights b { display: block; font-family: "Inter Tight", sans-serif; font-size: 13pt; font-weight: 600; letter-spacing: -0.03em; }
+  .highlights span { font-size: 8pt; color: #55585f; line-height: 1.35; display: block; margin-top: 2px; }
+
+  /* Jobs */
+  .job { margin-top: 11px; break-inside: avoid; }
+  .job:first-of-type { margin-top: 0; }
+  .job__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .job h3 { font-size: 10.6pt; font-weight: 600; letter-spacing: -0.015em; }
+  .job h3 span { font-family: "Inter", sans-serif; font-weight: 400; color: #55585f; font-size: 9.4pt; }
+  .job__when { font-size: 8.6pt; color: #55585f; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job__role { font-size: 9pt; color: #2d5bff; font-weight: 500; margin-top: 1px; }
+  .job ul { margin-top: 4px; }
+  .job ul { padding-left: 12px; list-style: disc; }
+  .job li { margin-top: 2px; padding-left: 2px; }
+  .job li::marker { font-size: 0.8em; color: #55585f; }
+  .job li strong { font-weight: 600; }
+
+  .early { display: grid; grid-template-columns: 92px 1fr; gap: 3px 12px; font-size: 9pt; }
+  .early dt { color: #55585f; font-variant-numeric: tabular-nums; }
+  .early dd { margin: 0; }
+  .early dd b { font-weight: 600; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 112px 1fr; gap: 6px 14px; }
+  .skills dt { font-size: 8.6pt; font-weight: 600; padding-top: 2px; }
+  .skills dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { padding: 1.5px 7px; border: 1px solid #e3e3e0; border-radius: 4px; font-size: 8.4pt; white-space: nowrap; }
+  .tag--ai { border-color: #c9d5ff; background: #eef2ff; color: #1f47d6; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+  .edu li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid #efefec; font-size: 9pt; }
+  .edu li span { color: #55585f; white-space: nowrap; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <h1>Abuzer Ditta</h1>
+    <p class="role">Senior Product Designer</p>
+  </div>
+  <div class="contact">
+    <strong>Dearborn, MI, USA</strong> · <a href="mailto:abuzer@me.com">abuzer@me.com</a><br />
+    <a href="https://abuzerad.github.io/web/">abuzerad.github.io/web</a> · <a href="https://www.linkedin.com/in/abuzerad">linkedin.com/in/abuzerad</a><br />
+    <a href="https://www.behance.net/abuzerad">behance.net/abuzerad</a> · <a href="https://dribbble.com/abuzerad">dribbble.com/abuzerad</a>
+  </div>
+</header>
+
+<section>
+  <h2>Profile</h2>
+  <p class="summary">
+    Senior Product Designer with <strong>20 years in design</strong>, trusted by <strong>Ford</strong> and <strong>Careem</strong>.
+    I started with logos, print and websites, grew into mobile and product, and today lead research-driven design for
+    supply-chain analytics at Ford Motor Company. I own products end to end, from discovery with analysts and
+    stakeholders through high-fidelity UI and engineering handoff, and I build AI into how I research, prototype and
+    design.
+  </p>
+  <div class="highlights">
+    <div><b>20 years</b><span>Brand, web, mobile and enterprise product</span></div>
+    <div><b>200%</b><span>Faster task completion, Ford pricing tool</span></div>
+    <div><b>Careem</b><span>Product carried into Careem NOW; Uber acquired Careem in 2020</span></div>
+    <div><b>AI-native</b><span>AI in research synthesis, prototyping and design</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="job">
+    <div class="job__head">
+      <h3>Ford Motor Company <span>· via Dechen Consulting · Dearborn, MI (hybrid)</span></h3>
+      <span class="job__when">Nov 2022 – Present</span>
+    </div>
+    <p class="job__role">Senior Product Designer · Freight Analytics, Material Planning &amp; Logistics</p>
+    <ul>
+      <li>Lead designer on decision-support tools for container management, parts follow-up, inventory and packaging optimization.</li>
+      <li>Run discovery with analysts and stakeholders to map how pricing, freight and compliance decisions really get made, then own the work through UI and engineering handoff.</li>
+      <li><strong>Automated strategy platform in four months:</strong> turned a manual modular catalog migration plan into a vehicle engineering strategy platform. Stakeholders align in one place, and reports run on demand instead of after weeks of requirement-gathering and slide-building.</li>
+      <li><strong>200% faster task completion:</strong> redesigned the Supplier Price Texturing app with better filtering, sorting and part-by-part plus bulk edits.</li>
+      <li>Shape USMCA study tools that help teams model trade and compliance scenarios.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job__head">
+      <h3>Axiom Telecom <span>· Dubai, UAE</span></h3>
+      <span class="job__when">Jul 2019 – Feb 2021</span>
+    </div>
+    <p class="job__role">Senior UI/UX Designer</p>
+    <ul>
+      <li>Replaced a patchwork of web touchpoints with one UI language across the sales, service and account journeys of a major regional mobile retailer.</li>
+      <li>Mapped customer journeys to find where handoffs broke; introduced reusable patterns across responsive portals.</li>
+      <li>Ran stakeholder design reviews and supported engineering through handoff and build.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job__head">
+      <h3>Upstack.co <span>· Dubai, UAE · distributed team</span></h3>
+      <span class="job__when">Jan 2018 – Feb 2019</span>
+    </div>
+    <p class="job__role">Senior UI/UX Designer</p>
+    <ul>
+      <li>Owned the design process from problem framing and research through final UI, specs and handoff across concurrent workstreams.</li>
+      <li>Documented decisions asynchronously so remote engineers could keep building without waiting on a review.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job__head">
+      <h3>RoundMenu <span>· acquired by Careem · Dubai Media City, UAE</span></h3>
+      <span class="job__when">Sep 2014 – Dec 2017</span>
+    </div>
+    <p class="job__role">Senior UI/UX Designer</p>
+    <ul>
+      <li>Designed the iOS and Android apps and the reservation website end to end: discovery, restaurant pages, menus, booking and ordering for 1,500+ restaurants.</li>
+      <li><strong>Careem acquired the business</strong> and carried the experience into Careem NOW; designed the Careem NOW merchant dashboard and account management. Uber acquired Careem in 2020.</li>
+      <li>Worked with the founding team on product direction and built the pattern library the team reused as features shipped.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job__head">
+      <h3>Lateston LLC <span>· UAE</span></h3>
+      <span class="job__when">Apr 2013 – Jun 2014</span>
+    </div>
+    <p class="job__role">Creative UI/UX Designer</p>
+    <ul>
+      <li>Creative direction for the UAE Green Festival: one visual language across campaign, event, digital and print.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job__head">
+      <h3>XYZ Communication <span>· Sharjah, UAE</span></h3>
+      <span class="job__when">Mar 2011 – Apr 2013</span>
+    </div>
+    <p class="job__role">Web / Graphic Designer</p>
+    <ul>
+      <li>Designed the company website, online ordering and account flows, and brand and campaign graphics; handed off in HTML and CSS.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Earlier career · Karachi, Pakistan</h2>
+  <dl class="early">
+    <dt>2010 – 2011</dt><dd><b>Senior Designer</b>, Centric Source. Client website UI and WordPress themes; mentored and reviewed junior designers.</dd>
+    <dt>2010</dt><dd><b>Senior Web Designer</b>, Moneyping. Money-transfer portal: transaction flows, status, error states and trust signals.</dd>
+    <dt>2008 – 2010</dt><dd><b>Creative Designer</b>, ITSec Pvt Ltd. Website, logo, identity and marketing collateral for a security services firm.</dd>
+    <dt>2006 – 2008</dt><dd><b>Web / Graphic Designer</b>, Centric Source. Website templates built into CMS platforms.</dd>
+    <dt>Start</dt><dd><b>Internship &amp; freelance</b>. HTML/CSS sites, Flash animation and logos for local businesses.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>AI product design</dt>
+    <dd>
+      <span class="tag tag--ai">AI product design</span>
+      <span class="tag tag--ai">Human-in-the-loop design</span>
+      <span class="tag tag--ai">AI-assisted decision tools</span>
+      <span class="tag tag--ai">AI research synthesis</span>
+      <span class="tag tag--ai">AI-native design workflow</span>
+    </dd>
+    <dt>Research</dt>
+    <dd>
+      <span class="tag">Mixed-methods user research</span>
+      <span class="tag">Discovery &amp; problem framing</span>
+      <span class="tag">Stakeholder workshops</span>
+      <span class="tag">Usability testing</span>
+      <span class="tag">Journey mapping</span>
+    </dd>
+    <dt>Product &amp; strategy</dt>
+    <dd>
+      <span class="tag">Product strategy</span>
+      <span class="tag">End-to-end product design</span>
+      <span class="tag">Enterprise UX &amp; complex workflows</span>
+      <span class="tag">Cross-functional leadership</span>
+    </dd>
+    <dt>Design</dt>
+    <dd>
+      <span class="tag">Interaction design</span>
+      <span class="tag">Dashboards &amp; data visualization</span>
+      <span class="tag">iOS &amp; Android</span>
+      <span class="tag">Responsive web</span>
+      <span class="tag">Bilingual EN/AR &amp; RTL</span>
+    </dd>
+    <dt>Systems &amp; delivery</dt>
+    <dd>
+      <span class="tag">Design systems</span>
+      <span class="tag">Handoff &amp; design QA</span>
+      <span class="tag">Motion &amp; micro-interactions</span>
+    </dd>
+    <dt>Brand craft</dt>
+    <dd>
+      <span class="tag">Brand &amp; visual identity</span>
+      <span class="tag">Logo design</span>
+      <span class="tag">Campaign &amp; print design</span>
+    </dd>
+    <dt>Tools</dt>
+    <dd>
+      <span class="tag">Figma</span>
+      <span class="tag">Claude &amp; AI tools</span>
+      <span class="tag">Miro</span>
+      <span class="tag">Jira</span>
+      <span class="tag">Illustrator</span>
+      <span class="tag">Photoshop</span>
+      <span class="tag">Sketch</span>
+    </dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Education &amp; certifications</h2>
+  <ul class="edu two">
+    <li>Bachelor of Commerce, University of Karachi <span>2005</span></li>
+    <li>Figma Advanced UI/UX Essentials, Udemy <span>2018</span></li>
+    <li>Figma Essential Training, LinkedIn Learning <span>2017</span></li>
+    <li>Sketch Essential &amp; Advanced, Sketch <span>2014</span></li>
+  </ul>
+</section>
+
+</body>
+</html>
