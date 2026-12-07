@@ -22,7 +22,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSET_VERSION = "20261205a"
+ASSET_VERSION = "20261206a"
 
 # --------------------------------------------------------------------------
 # helpers
@@ -229,6 +229,50 @@ def media(project, rel, klass="case-card__media"):
     return f'<div class="{klass}">{tile(project, rel)}</div>'
 
 
+def flow_diagram(flow):
+    """Workflow diagram for long-form case studies: a numbered rail of stages."""
+
+    def nodes(items):
+        return '<ul class="flow__nodes">' + "".join(f"<li>{esc(n)}</li>" for n in items) + "</ul>"
+
+    stages = []
+    for n, stage in enumerate(flow.get("stages") or [], 1):
+        inner = [
+            f'<p class="flow__label"><span>{n:02d}</span> {esc(stage["label"])}</p>',
+            f'<h3 class="flow__title">{esc(stage["title"])}</h3>',
+        ]
+        if stage.get("nodes"):
+            inner.append(nodes(stage["nodes"]))
+        if stage.get("paths"):
+            inner.append(
+                '<div class="flow__paths">'
+                + "".join(
+                    f'<div class="flow__path flow__path--{esc(p.get("tone", "yes"))}">'
+                    f'<p class="flow__path-title">{esc(p["title"])}</p>{nodes(p.get("nodes") or [])}</div>'
+                    for p in stage["paths"]
+                )
+                + "</div>"
+            )
+        if stage.get("exception"):
+            ex = stage["exception"]
+            inner.append(
+                '<div class="flow__exception"><p class="flow__path-title">'
+                f'<span>If</span> {esc(ex["title"])}</p>{nodes(ex.get("nodes") or [])}</div>'
+            )
+        cls = "flow__stage flow__stage--decision" if stage.get("paths") else "flow__stage"
+        stages.append(f'<li class="{cls}">' + "".join(inner) + "</li>")
+
+    anytime = ""
+    if flow.get("anytime"):
+        a = flow["anytime"]
+        anytime = (
+            f'<div class="flow__anytime"><p class="flow__path-title">{esc(a["title"])}</p>'
+            + nodes(a.get("nodes") or [])
+            + "</div>"
+        )
+    return f'<figure class="flow" aria-label="Workflow diagram"><ol class="flow__rail">{"".join(stages)}</ol>{anytime}</figure>'
+
+
 # --------------------------------------------------------------------------
 # case study page
 # --------------------------------------------------------------------------
@@ -253,8 +297,10 @@ def case_page(project, index, projects):
     toc = ['<a href="#overview">Overview</a>']
     if scope:
         toc.append('<a href="#scope">What I did</a>')
-    if project.get("sections"):
-        toc.append('<a href="#detail">Project detail</a>')
+    for n, section in enumerate(project.get("sections") or []):
+        if section.get("title"):
+            sid = section.get("id") or f"detail-{n + 1}"
+            toc.append(f'<a href="#{sid}">{esc(section.get("toc") or section["title"])}</a>')
     if project.get("gallery"):
         toc.append('<a href="#gallery">Gallery</a>')
 
@@ -280,12 +326,118 @@ def case_page(project, index, projects):
             f'<ul class="cs-list">{items}</ul></section>'
         )
 
-    for section in project.get("sections") or []:
-        parts = [f'<section class="cs-section" id="detail">']
+    for n, section in enumerate(project.get("sections") or []):
+        sid = section.get("id") or f"detail-{n + 1}"
+        parts = [f'<section class="cs-section" id="{sid}">']
+        if section.get("kicker"):
+            parts.append(f'<p class="cs-section__kicker">{esc(section["kicker"])}</p>')
         if section.get("title"):
             parts.append(f"<h2>{esc(section['title'])}</h2>")
         for paragraph in section.get("body") or []:
             parts.append(f"<p>{esc(paragraph)}</p>")
+        if section.get("cards"):
+            parts.append(
+                ('<ul class="cs-cards cs-cards--2">' if len(section["cards"]) % 2 == 0 else '<ul class="cs-cards">')
+                + "".join(
+                    f'<li><p class="cs-cards__label">{esc(c["label"])}</p>'
+                    f"<h3>{esc(c['title'])}</h3><p>{esc(c['text'])}</p></li>"
+                    for c in section["cards"]
+                )
+                + "</ul>"
+            )
+        if section.get("stats"):
+            parts.append(
+                '<dl class="cs-stats">'
+                + "".join(
+                    f'<div><dt>{esc(s["label"])}</dt><dd>{esc(s["value"])}</dd></div>'
+                    for s in section["stats"]
+                )
+                + "</dl>"
+            )
+        if section.get("compare"):
+            cmp_ = section["compare"]
+            rows = "".join(
+                (f'<li class="is-main">' if r.get("main") else "<li>")
+                + f'<div class="cs-compare__pain"><span class="cs-compare__tag">{esc(cmp_["from"])}</span>'
+                + ('<span class="cs-compare__badge">Main finding</span>' if r.get("main") else "")
+                + f'<h3>{esc(r["pain"])}</h3>'
+                + (f"<p>{esc(r['detail'])}</p>" if r.get("detail") else "")
+                + f'</div><div class="cs-compare__answer"><span class="cs-compare__tag">{esc(cmp_["to"])}</span><p>{esc(r["answer"])}</p></div></li>'
+                for r in cmp_["rows"]
+            )
+            parts.append(
+                '<div class="cs-compare">'
+                f'<div class="cs-compare__head" aria-hidden="true"><span>{esc(cmp_["from"])}</span>'
+                f'<span>{esc(cmp_["to"])}</span></div>'
+                f'<ol class="cs-compare__rows">{rows}</ol></div>'
+            )
+        if section.get("lanes"):
+            parts.append(
+                '<div class="cs-lanes">'
+                + "".join(
+                    f'<div class="cs-lane"><p class="cs-lane__title">{esc(lane["title"])}</p>'
+                    + (f'<p class="cs-lane__note">{esc(lane["note"])}</p>' if lane.get("note") else "")
+                    + '<ol class="cs-lane__steps">'
+                    + "".join(
+                        "<li>" + (
+                            '<span class="cs-lane__group">' + "".join(f"<span>{esc(x)}</span>" for x in step) + "</span>"
+                            if isinstance(step, list) else esc(step)
+                        ) + "</li>"
+                        for step in lane["steps"]
+                    )
+                    + "</ol></div>"
+                    for lane in section["lanes"]
+                )
+                + "</div>"
+            )
+        if section.get("swatches"):
+            parts.append(
+                '<ul class="cs-swatches">'
+                + "".join(
+                    f'<li><span class="cs-swatch" style="background:{esc(sw["hex"])}"></span>'
+                    f'<span class="cs-swatch__name">{esc(sw["name"])}</span>'
+                    f'<code>{esc(sw["hex"].upper())}</code></li>'
+                    for sw in section["swatches"]
+                )
+                + "</ul>"
+            )
+        if section.get("type"):
+            parts.append(
+                '<ul class="cs-type">'
+                + "".join(
+                    f'<li><span class="cs-type__sample" style="font-size:{int(t["size"])}px;font-weight:{int(t.get("weight", 600))}">{esc(t["name"])}</span>'
+                    f'<span class="cs-type__spec">{esc(t["spec"])}</span></li>'
+                    for t in section["type"]
+                )
+                + "</ul>"
+            )
+        if section.get("figure"):
+            fig = section["figure"]
+            parts.append(
+                f'<figure class="cs-figure"><img src="{rel}{esc(fig["image"])}" alt="{esc(fig.get("alt", ""))}" '
+                f'loading="lazy" decoding="async" />'
+                + (f"<figcaption>{esc(fig['caption'])}</figcaption>" if fig.get("caption") else "")
+                + "</figure>"
+            )
+        if section.get("flow"):
+            parts.append(flow_diagram(section["flow"]))
+        if section.get("pointsTitle"):
+            parts.append(f'<h3 class="cs-subhead">{esc(section["pointsTitle"])}</h3>')
+        if section.get("points"):
+            parts.append(
+                '<ol class="cs-points">'
+                + "".join(
+                    f"<li><h3>{esc(pt['title'])}</h3><p>{esc(pt['text'])}</p></li>"
+                    for pt in section["points"]
+                )
+                + "</ol>"
+            )
+        if section.get("link"):
+            lk = section["link"]
+            parts.append(
+                f'<p><a class="cs-inline-link" href="{esc(lk["href"])}">{esc(lk["label"])} '
+                f'<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>'
+            )
         if section.get("items"):
             parts.append(
                 '<ul class="cs-list">'
@@ -317,7 +469,14 @@ def case_page(project, index, projects):
         )
 
     cover = ""
-    if project.get("image"):
+    if project.get("coverHtml"):
+        with open(os.path.join(ROOT, project["coverHtml"]), encoding="utf-8") as fh:
+            snippet = fh.read().strip()
+        cover = (
+            f'<figure class="cs-cover cs-cover--html container" role="img" '
+            f'aria-label="{esc(project.get("alt", title))}">{snippet}</figure>'
+        )
+    elif project.get("image"):
         cover = (
             f'<figure class="cs-cover container">'
             f'<img src="{rel}{esc(project["image"])}" alt="{esc(project.get("alt", title))}" '

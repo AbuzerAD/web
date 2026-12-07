@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Careem NOW — Account Management — Case study · Abuzer Ditta</title>
-<meta name="description" content="Account management for Careem NOW, the delivery platform that grew out of RoundMenu." />
+<meta name="description" content="The operations dashboard Careem NOW’s team uses to find, manage and switch merchants on and off, built to stay fast at marketplace scale." />
 <meta name="theme-color" content="#f4f7fd" />
 <meta property="og:title" content="Careem NOW — Account Management — Case study · Abuzer Ditta" />
-<meta property="og:description" content="Account management for Careem NOW, the delivery platform that grew out of RoundMenu." />
+<meta property="og:description" content="The operations dashboard Careem NOW’s team uses to find, manage and switch merchants on and off, built to stay fast at marketplace scale." />
 <meta property="og:type" content="article" />
 <script>try { localStorage.removeItem("ad-theme"); } catch (e) {}</script>
 <script type="application/ld+json">
@@ -16,7 +16,7 @@
   "@type": "CreativeWork",
   "name": "Careem NOW — Account Management",
   "about": "Careem",
-  "description": "Account management for Careem NOW, the delivery platform that grew out of RoundMenu.",
+  "description": "The operations dashboard Careem NOW’s team uses to find, manage and switch merchants on and off, built to stay fast at marketplace scale.",
   "creator": {
     "@type": "Person",
     "name": "Abuzer Ditta"
@@ -27,8 +27,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Inter+Tight:wght@500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../styles.css?v=20261205a" />
-<link rel="stylesheet" href="../assets/case.css?v=20261205a" />
+<link rel="stylesheet" href="../styles.css?v=20261206a" />
+<link rel="stylesheet" href="../assets/case.css?v=20261206a" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -80,11 +80,11 @@
         </a>
         <p class="cs-kicker">Careem · Product · Web</p>
         <h1 class="cs-title">Careem NOW — Account Management</h1>
-        <p class="cs-lede">Account management for Careem NOW, the delivery platform that grew out of RoundMenu.</p>
-        
+        <p class="cs-lede">The operations dashboard Careem NOW’s team uses to find, manage and switch merchants on and off, built to stay fast at marketplace scale.</p>
+        <div class="cs-outcome"><span class="achievement__icon" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span><p><span class="cs-outcome__label">Outcome</span>Designed the ops dashboard behind Careem NOW’s merchant network: any restaurant findable in seconds, switchable on or off in one click, with every change traceable.</p></div>
         <dl class="cs-facts">
           <div><dt>Client</dt><dd>Careem</dd></div>
-          <div><dt>My role</dt><dd>Product designer</dd></div>
+          <div><dt>My role</dt><dd>UI designer</dd></div>
           <div><dt>Tools</dt><dd>Figma, Sketch</dd></div>
           <div><dt>Discipline</dt><dd>Product · Web</dd></div>
         </dl>
@@ -97,13 +97,13 @@
       <aside class="cs-aside">
         <h2>On this page</h2>
         <nav class="cs-toc" aria-label="On this page">
-          <a href="#overview">Overview</a><a href="#scope">What I did</a>
+          <a href="#overview">Overview</a><a href="#scope">What I did</a><a href="#problem">The problem</a><a href="#decisions">Design decisions</a><a href="#system">One system</a>
         </nav>
         <a class="btn btn--ghost" href="https://www.behance.net/abuzerad" target="_blank" rel="noopener">View on Behance <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
       </aside>
 
       <div class="cs-body">
-        <section class="cs-section" id="overview"><h2>Overview</h2><p>After Careem acquired RoundMenu, the platform became Careem NOW. This project covers the account management experience. A longer write-up is on the way; the screens are on my Behance profile.</p></section><section class="cs-section" id="scope"><h2>What I did</h2><ul class="cs-list"><li>Account management design</li></ul></section>
+        <section class="cs-section" id="overview"><h2>Overview</h2><p>Careem NOW grew out of RoundMenu after Careem acquired the business. As the number of restaurants grew, Careem’s operations team needed one place to onboard merchants, find any account in seconds, keep menus and profiles up to date, and take a restaurant offline the moment it couldn’t accept orders. I designed that dashboard as the companion to the restaurant order screen.</p></section><section class="cs-section" id="scope"><h2>What I did</h2><ul class="cs-list"><li>Merchant list, search and advanced search</li><li>Online and offline status controls</li><li>Bulk actions for large account sets</li><li>Record history: who changed what, and when</li><li>Quick paths to each merchant’s menu and profile</li></ul></section><section class="cs-section" id="problem"><p class="cs-section__kicker">The problem</p><h2>Thousands of merchants, one ops team</h2><p>A delivery platform’s operations team handles a constant stream of small, urgent tasks: a restaurant has closed early, a menu price is wrong, a new branch needs to go live. Each one starts with finding the right merchant, and each one needs to be done without breaking anything else.</p></section><section class="cs-section" id="decisions"><p class="cs-section__kicker">Design decisions</p><h2>Built around the most common jobs</h2><ol class="cs-points"><li><h3>Search comes first</h3><p>Search by merchant ID or name sits at the top of the page, with advanced search one click away for filtering by area, city or type. Finding an account is the start of almost every task.</p></li><li><h3>The health of the network at a glance</h3><p>Total, online and offline counts sit above the list, so the team can see straight away how much of the network is live.</p></li><li><h3>Status you can change in place</h3><p>Each merchant has an on/off toggle right in the row. A tooltip explains what an offline state means, so switching a restaurant off is fast but never ambiguous.</p></li><li><h3>Every change has an owner</h3><p>The last-edited column shows when a record changed, and hovering shows who changed it. In a shared tool, that history answers the question “who did this?” before it becomes a support ticket.</p></li><li><h3>Actions where the eye already is</h3><p>Hovering a row reveals Menu and Profile shortcuts, so the two most common edits are one click from the list without cluttering every row.</p></li><li><h3>Built for volume</h3><p>Bulk actions and checkbox selection let the team update many merchants at once, and pagination keeps a very long list fast.</p></li></ol></section><section class="cs-section" id="system"><p class="cs-section__kicker">One system</p><h2>Designed alongside the restaurant screen</h2><p>This dashboard and the restaurant order screen are two views of the same marketplace. Status, search and record history work the same way in both, so a change the ops team makes shows up in a way restaurants understand.</p><figure class="cs-figure"><img src="../assets/work/careem-now-merchant.jpg" alt="Careem NOW merchant order screen: a queue of new orders with countdown rings, and the selected order showing a nut-allergy note, items, modifiers and an Accept order button" loading="lazy" decoding="async" /><figcaption>The companion restaurant order screen, where merchants accept and prepare Careem NOW orders.</figcaption></figure><p><a class="cs-inline-link" href="careem-now-merchant.html">Companion case study: Careem NOW — Merchant Dashboard <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p></section>
       </div>
     </div>
   </article>
@@ -177,6 +177,6 @@
   </div>
 </footer>
 
-<script src="../assets/case.js?v=20261205a"></script>
+<script src="../assets/case.js?v=20261206a"></script>
 </body>
 </html>

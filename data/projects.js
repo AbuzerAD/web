@@ -50,7 +50,7 @@ window.PROJECTS = [
   },
   {
     "id": "roundmenu-ios",
-    "title": "RoundMenu — iOS App",
+    "title": "RoundMenu — Delivery and Dine Out App",
     "client": "RoundMenu",
     "cats": [
       "mobile",
@@ -58,28 +58,345 @@ window.PROJECTS = [
     ],
     "catLabel": "Mobile · Product",
     "image": "assets/work/roundmenu-ios.png",
-    "alt": "RoundMenu iOS app screens for restaurant discovery and ordering",
-    "summary": "Food discovery, table booking and ordering for 1,500+ restaurants across the UAE.",
-    "overview": "RoundMenu helped people find restaurants, book tables and order food. I designed the iOS experience end to end — discovery, restaurant pages, menus, booking and account — and later helped the platform evolve into Careem NOW after Careem acquired the business.",
-    "role": "Senior Product Designer",
+    "alt": "RoundMenu app: discover delicious food. Order online from 1,500 restaurants, a social discovery platform, a table and promotion booking engine, and a marketing platform for restaurants.",
+    "summary": "Adding food delivery to the UAE’s restaurant discovery and booking app after Careem acquired RoundMenu, without losing what made it good for dining out.",
+    "overview": "RoundMenu began as a restaurant platform in the UAE: a social discovery app for 1,500 restaurants, a table and promotion booking engine, and a marketing platform for restaurants’ campaigns. In September 2017 Careem acquired RoundMenu to start its food delivery business, which gave us the chance to add delivery to the app: order food online, as well as book a table or a set menu. I led UX and UI design for RoundMenu from 2014 and shaped this redesign with the team, working through the five planes of UX: strategy, scope, structure, skeleton and surface.",
+    "role": "Lead UX/UI designer",
     "tools": "Sketch, Figma",
     "scope": [
-      "Discovery and recommendation flows",
-      "Restaurant and menu browsing",
-      "Booking and order flows",
-      "iOS design language and reusable components"
+      "Business objective, personas and market research",
+      "Technical and content requirements, scenarios and MoSCoW priorities",
+      "Information architecture for onboarding, delivery and dine out",
+      "Wireframes for the delivery journey, from home to order tracking",
+      "Design system: colour, type, buttons and components",
+      "High-fidelity iOS screens"
     ],
-    "achievement": "Designed the end-to-end iOS experience for a platform serving 1,500+ restaurants — the product that Careem acquired and carried into Careem NOW.",
+    "achievement": "Added food delivery to RoundMenu’s dining-out app after Careem’s acquisition: one app to order in, book a table or buy a set menu, with delivery and dine out each kept on a clear path.",
     "link": "https://www.behance.net/gallery/97281015/RoundMenu-iOS-App",
     "linkLabel": "Behance",
-    "gallery": [
-      { "image": "assets/work/roundmenu-ios-gallery-1.webp", "alt": "RoundMenu iOS app — screen 1" },
-      { "image": "assets/work/roundmenu-ios-gallery-2.webp", "alt": "RoundMenu iOS app — screen 2" },
-      { "image": "assets/work/roundmenu-ios-gallery-3.webp", "alt": "RoundMenu iOS app — screen 3" },
-      { "image": "assets/work/roundmenu-ios-gallery-4.webp", "alt": "RoundMenu iOS app — screen 4" },
-      { "image": "assets/work/roundmenu-ios-gallery-5.webp", "alt": "RoundMenu iOS app — screen 5" },
-      { "image": "assets/work/roundmenu-ios-gallery-6.webp", "alt": "RoundMenu iOS app — screen 6" },
-      { "image": "assets/work/roundmenu-ios-gallery-7.webp", "alt": "RoundMenu iOS app — screen 7" }
+    "coverHtml": "assets/covers/roundmenu-ios.html",
+    "sections": [
+      {
+        "id": "context",
+        "toc": "Context",
+        "kicker": "Context",
+        "title": "From booking a table to ordering in",
+        "body": [
+          "For three years RoundMenu had been about going out: finding a restaurant, reading reviews, booking a table or a set menu, and catching a promotion. Careem’s acquisition changed the brief overnight. Careem wanted to start a food delivery business, and RoundMenu’s restaurants, content and users were the place to start.",
+          "The challenge was to add delivery without burying dine out, the part of the product people already used. That business later became Careem NOW, where I went on to design the merchant tools."
+        ],
+        "stats": [
+          {
+            "label": "Restaurants",
+            "value": "1,500+"
+          },
+          {
+            "label": "Market",
+            "value": "UAE"
+          },
+          {
+            "label": "Platforms",
+            "value": "iOS and Android"
+          },
+          {
+            "label": "Designed",
+            "value": "2017 to 2018"
+          }
+        ],
+        "link": {
+          "href": "careem-now-merchant.html",
+          "label": "What came next: Careem NOW — Merchant Dashboard"
+        }
+      },
+      {
+        "id": "strategy",
+        "toc": "Strategy",
+        "kicker": "Strategy",
+        "title": "Understanding the business",
+        "body": [
+          "To make a product succeed, you have to give people the best possible answer to their need and keep their loyalty. We started by agreeing on four things."
+        ],
+        "cards": [
+          {
+            "label": "Objective",
+            "title": "A delivery section in the current app",
+            "text": "Start a delivery section inside the app people already had, with a seamless ordering experience and live tracking of every order."
+          },
+          {
+            "label": "Project needs",
+            "title": "Win against strong competition",
+            "text": "Delivery apps already had a good hold on the market, so the experience had to be both cost-effective to build and genuinely better to use."
+          },
+          {
+            "label": "Persona",
+            "title": "Customers from everywhere",
+            "text": "We created several personas, because the UAE’s customers come from around the world, with different food choices and mindsets."
+          },
+          {
+            "label": "Research",
+            "title": "Taste, cost and competition",
+            "text": "We studied customers’ tastes, budgets and preferences, and what competitors and the wider industry were doing."
+          }
+        ],
+        "points": [
+          {
+            "title": "A strategy restaurants can act on",
+            "text": "RoundMenu also served restaurants, so the app had to help their business grow: define the right strategy for each restaurant and deliver on the goals it set."
+          },
+          {
+            "title": "Rewards that bring people back",
+            "text": "Points, achievements and rewards keep customers coming back to the app, happier and more likely to stay."
+          },
+          {
+            "title": "Value that spreads",
+            "text": "The more value a customer gets from a restaurant, the more likely they are to recommend it to others, which keeps the platform growing."
+          }
+        ],
+        "pointsTitle": "How can the RoundMenu app help a restaurant’s business grow?"
+      },
+      {
+        "id": "project-scope",
+        "toc": "Scope",
+        "kicker": "Scope",
+        "title": "What we would build, and in what order",
+        "body": [
+          "In this phase we gathered why and what we were going to build, and how, then prioritised the work."
+        ],
+        "points": [
+          {
+            "title": "Technical requirements",
+            "text": "Which technology the team would work with, and which platform came first: iOS or Android."
+          },
+          {
+            "title": "Content requirements",
+            "text": "What content the design depended on: restaurant and food photography, ratings and loyalty."
+          },
+          {
+            "title": "Scenarios",
+            "text": "Running through real scenarios, from a quick lunch order to a Valentine’s set menu, to find what we were missing before designing anything."
+          },
+          {
+            "title": "Priorities",
+            "text": "Ranking every feature with MoSCoW, must, should, could and won’t, based on requirements and needs."
+          }
+        ]
+      },
+      {
+        "id": "structure",
+        "toc": "Structure",
+        "kicker": "Structure",
+        "title": "Three journeys in one app",
+        "body": [
+          "Grouping the requirements gave us the information architecture: a short onboarding, then two parallel journeys, one for ordering in and one for going out. Each has its own home, search and history, and the two only share sign-in and payment."
+        ],
+        "lanes": [
+          {
+            "title": "Onboarding",
+            "note": "First launch",
+            "steps": [
+              "Splash screen",
+              "Introduction",
+              "Location permission",
+              "App landing"
+            ]
+          },
+          {
+            "title": "Delivery",
+            "note": "Order in",
+            "steps": [
+              [
+                "Delivery home",
+                "Brand listing",
+                "Delivery search",
+                "Cuisines"
+              ],
+              "Delivery menu",
+              "Basket",
+              "Login",
+              "Checkout",
+              "Order tracking",
+              "Order history"
+            ]
+          },
+          {
+            "title": "Dine out",
+            "note": "Go out",
+            "steps": [
+              [
+                "Set menus",
+                "Popular cuisine",
+                "Categories",
+                "Dine out search"
+              ],
+              [
+                "Set menu details",
+                "Restaurant details"
+              ],
+              "Restaurant menu",
+              "Booking table",
+              "Dinner information",
+              "Login",
+              "Payment and confirmation",
+              "Booking successful",
+              "Booking history"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skeleton",
+        "toc": "Skeleton",
+        "kicker": "Skeleton",
+        "title": "Wireframing the delivery journey",
+        "body": [
+          "Wireframes set where information goes and how the flow feels before any visual design. For delivery that meant a home screen with recent orders and collections, restaurant listings, a menu with item details, the basket, sign-in, an address picked on a map, and an order tracker that follows the rider step by step."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-ios-wireframes.webp",
+          "alt": "Wireframes of the RoundMenu delivery journey: home, restaurants, menu, item, basket, sign-in, checkout, address on a map, order tracking and sign-up",
+          "caption": "Delivery wireframes, from the home screen to order tracking."
+        }
+      },
+      {
+        "id": "decisions",
+        "toc": "Design decisions",
+        "kicker": "Design decisions",
+        "title": "Delivery that feels like RoundMenu",
+        "points": [
+          {
+            "title": "Two tabs, two intentions",
+            "text": "Delivery and Dine out sit side by side in the tab bar. Each opens its own home, so someone ordering lunch never wades through set menus, and the other way round."
+          },
+          {
+            "title": "Offers first",
+            "text": "Both homes lead with promotions and recommendations, such as 50% off burgers, recommended orders and Dubai Food Festival set menus, because deals were what brought RoundMenu’s users in."
+          },
+          {
+            "title": "Sign in only at the basket",
+            "text": "Browsing needs no account. Sign-in appears at checkout with three clear options: log in with Careem, create a new account, or continue as a guest, so the acquisition worked for the user too."
+          },
+          {
+            "title": "A basket that’s always in reach",
+            "text": "A green View Basket bar shows the item count and total on every menu screen, so people can keep browsing without losing track of their order."
+          },
+          {
+            "title": "Tracking with a real person",
+            "text": "Order tracking shows the Careem captain’s name, a call button, the order status and minutes to arrival on a live map."
+          },
+          {
+            "title": "Set menus you can book like a ticket",
+            "text": "Dine out set menus show the price per person, options and a Book Now button, and end with a booking voucher that has the restaurant, time and booking number."
+          }
+        ]
+      },
+      {
+        "id": "surface",
+        "toc": "Surface",
+        "kicker": "Surface",
+        "title": "A design system to build on",
+        "body": [
+          "High-fidelity design came with a small system the developers could start coding from: RoundMenu orange for brand and action, green for confirming, a neutral scale for text and surfaces, a type scale from 32px headings to 10px tags, and reusable components for restaurant cards, set menus, offers and filters."
+        ],
+        "swatches": [
+          {
+            "hex": "#ff6339",
+            "name": "Orange"
+          },
+          {
+            "hex": "#39b54e",
+            "name": "Green"
+          },
+          {
+            "hex": "#fbb02a",
+            "name": "Amber"
+          },
+          {
+            "hex": "#d3b3a0",
+            "name": "Sand"
+          },
+          {
+            "hex": "#ffedbf",
+            "name": "Cream"
+          },
+          {
+            "hex": "#ffe6e0",
+            "name": "Blush"
+          },
+          {
+            "hex": "#0e1c2b",
+            "name": "Ink"
+          }
+        ],
+        "type": [
+          {
+            "name": "H1",
+            "size": 32,
+            "weight": 700,
+            "spec": "32px · Bold"
+          },
+          {
+            "name": "H2",
+            "size": 20,
+            "weight": 700,
+            "spec": "20px · Bold"
+          },
+          {
+            "name": "H3",
+            "size": 17,
+            "weight": 700,
+            "spec": "17px · Bold"
+          },
+          {
+            "name": "Title",
+            "size": 14,
+            "weight": 700,
+            "spec": "14px · Bold"
+          },
+          {
+            "name": "Paragraph",
+            "size": 12,
+            "weight": 400,
+            "spec": "12px · Bold or Normal"
+          },
+          {
+            "name": "Description",
+            "size": 11,
+            "weight": 400,
+            "spec": "11px · Bold or Normal"
+          },
+          {
+            "name": "Tags",
+            "size": 10,
+            "weight": 400,
+            "spec": "10px · Bold or Normal"
+          }
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-ios-components.webp",
+          "alt": "RoundMenu components: navigation bar, restaurant cards, set menu cards, offers, ratings and a filter panel",
+          "caption": "Components: restaurant and set menu cards, offers, ratings, filters and the tab bar."
+        }
+      },
+      {
+        "id": "final",
+        "toc": "Final design",
+        "kicker": "Final design",
+        "title": "The finished app",
+        "figure": {
+          "image": "assets/work/roundmenu-ios-designs.webp",
+          "alt": "Final RoundMenu iOS screens: order tracking with the Careem captain, sign-in with Careem, a restaurant menu with basket, the delivery home, set menu details and a booking voucher",
+          "caption": "Order tracking, sign-in with Careem, menu and basket, delivery home, set menu booking and the booking voucher."
+        }
+      },
+      {
+        "id": "reflection",
+        "toc": "Reflection",
+        "kicker": "Reflection",
+        "title": "What it taught me",
+        "body": [
+          "Working through strategy, scope, structure, skeleton and surface in order kept a big change calm. By the time we drew screens, the hard decisions, what delivery needed and where it lived next to dine out, were already made. The same platform went on to become Careem NOW."
+        ]
+      }
     ]
   },
   {
@@ -214,19 +531,290 @@ window.PROJECTS = [
     ],
     "catLabel": "Mobile · Product",
     "image": "assets/work/you-got-a-gift.png",
-    "alt": "You Got a Gift eGift card marketplace on mobile",
-    "summary": "A marketplace for sending digital gift cards in a few taps.",
-    "overview": "The product lets people send eGift cards to friends, family and employees without leaving home. I designed the browse experience, brand card grid and the send flow, keeping the moment of gifting warm and simple.",
-    "role": "Product designer",
+    "alt": "You Got a Gift: send eGift cards to family, friends and employees without leaving home. Two app screens show popular brand gift cards and the Happy Card.",
+    "summary": "A mobile app that replaces the plastic gift card: pick, personalise and send an eGift card in a few taps, then spend it in store from a phone.",
+    "overview": "YouGotaGift.com is a leading digital gift card company in the Middle East. In 2015 digital gift cards were still new to most people: gifts were printed vouchers or cards sent by post, so the company built an online gift registry and gift card website. I was part of the mobile app team that took it to the phone. We started with an early design study: user interviews and a competitive review, personas, the app structure, prototypes tested with users, and then the high-fidelity UI.",
+    "role": "Product designer, mobile app team",
     "tools": "Sketch, Photoshop",
     "scope": [
-      "Browse and category experience",
-      "Brand card presentation",
-      "Send, personalise and checkout flow"
+      "User interviews and a competitive review",
+      "Personas and audience definition",
+      "App structure for senders and receivers",
+      "Prototype testing before high-fidelity design",
+      "Browse, personalise, delivery and checkout",
+      "Gift wallet, notifications and in-store redemption"
     ],
-    "achievement": "Designed a gifting flow that carries the warmth of the moment from browsing to checkout without adding steps to the send.",
+    "achievement": "Turned research into why physical gift cards fail people into a mobile app that lets families, friends and companies send an eGift card in a few steps, from anywhere, without an address or postage.",
     "link": "https://www.behance.net/gallery/97409761/You-Got-a-Gift-UX-Design",
-    "linkLabel": "Behance"
+    "linkLabel": "Behance",
+    "sections": [
+      {
+        "id": "goal",
+        "toc": "Business goal",
+        "kicker": "Business goal",
+        "title": "Send eGift Cards to family, friends & employees, without leaving home",
+        "body": [
+          "That line was the purpose of the whole business, and the brief for the app.",
+          "In 2015 digital gift cards were not well known in the region. Most people gave printed vouchers or physical cards, and a card often had to be sent by post. YouGotaGift had already built an online gift registry and gift card website. The mobile app was the next step: a gift card you could buy, send, keep and spend from your phone, for a small service fee instead of postage.",
+          "The UAE made the need obvious. Most of its residents come from somewhere else, single people and families alike, and their parents and relatives abroad want to mark birthdays, Eid and other occasions from thousands of kilometres away. A gift that travels as a message, not a parcel, fits that life."
+        ],
+        "cards": [
+          {
+            "label": "Grow",
+            "title": "Bring new people to digital gifting",
+            "text": "Reach the people who need it most: families abroad sending gifts to children and relatives in the UAE, friends marking each other’s occasions, and companies rewarding staff."
+          },
+          {
+            "label": "Simplify",
+            "title": "Buy and redeem in a few steps",
+            "text": "Make sending a card quicker and cheaper than posting one, with only a nominal service fee, and spending it as easy as showing your phone at the till."
+          },
+          {
+            "label": "Retain",
+            "title": "Keep people coming back",
+            "text": "Give existing customers reasons to return: a wallet of cards to spend, and reminders for the next birthday."
+          }
+        ],
+        "stats": [
+          {
+            "label": "Age group",
+            "value": "18 to 60"
+          },
+          {
+            "label": "Typical gift",
+            "value": "AED 100 to 1,000"
+          },
+          {
+            "label": "Who gives",
+            "value": "Families abroad, friends and companies"
+          },
+          {
+            "label": "Occasions",
+            "value": "Birthdays, weddings, anniversaries"
+          }
+        ]
+      },
+      {
+        "id": "pain-points",
+        "toc": "Pain points",
+        "kicker": "The problem",
+        "title": "What’s wrong with a plastic gift card",
+        "body": [
+          "As the mobile app team, we interviewed eight people about the challenges they had with physical gift cards. The biggest one by far was simply keeping hold of the card: a printed voucher or a plastic card is easy to leave at home or forget you have. Six problems came up in total, and each one became a requirement for the app."
+        ],
+        "compare": {
+          "from": "With a physical gift card",
+          "to": "In the app",
+          "rows": [
+            {
+              "pain": "It’s hard to carry, and easy to forget",
+              "detail": "People had to print the voucher or keep the card safe, then remember to bring it to the till. It was easy to leave it at home, or forget you had it at all.",
+              "answer": "Cards live in a gift wallet on the phone you always carry, with reminders before a card expires. Show the redemption screen in store and spend part of the balance if you want.",
+              "main": true
+            },
+            {
+              "pain": "Physical cards are hard to get, and costly to send",
+              "detail": "Physical gift cards weren’t widely available. To send one, you needed the person’s full postal address, which few people remember, and you paid postage on top, more again from abroad.",
+              "answer": "Send a card from anywhere to an email address, a phone number or Facebook, now or on a scheduled date. No address, no postage: just a nominal service fee."
+            },
+            {
+              "pain": "Redeeming it is a maze of terms",
+              "detail": "Vouchers came with so many terms and conditions that people weren’t sure how or where to use them.",
+              "answer": "Validity, redemption rules and store locations sit on the card itself, before you buy and when you spend."
+            },
+            {
+              "pain": "Only a few brands to choose from",
+              "detail": "Each card was tied to one brand or one mall, often with a short expiry date.",
+              "answer": "One marketplace of brand cards, plus the Happy Card: one card that works across brands."
+            },
+            {
+              "pain": "Shop staff don’t know how to accept it",
+              "detail": "Outlet staff weren’t well trained on gift cards, which made paying with one awkward.",
+              "answer": "A clear redemption screen with the card, amount, validity and terms in one place, easy to show at the counter."
+            },
+            {
+              "pain": "You can’t gift as a group",
+              "detail": "Friends or colleagues who wanted to chip in together had no way to do it.",
+              "answer": "Not part of the first version. The research flagged it as an opportunity for a later release."
+            }
+          ]
+        }
+      },
+      {
+        "id": "research",
+        "toc": "Research",
+        "kicker": "Research",
+        "title": "Who I was designing for",
+        "body": [
+          "The competitive review confirmed the gap: plenty of companies dealt in gift cards and vouchers, but almost none were digital, and mall cards only worked for that mall’s brands, with short expiry dates.",
+          "Personas kept the design tied to real people. One of them, Nina, is 21, from Thailand and studying marketing in Dubai while interning in social media. Like many people in the UAE she lives far from her family, and her biggest frustration is staying close to them. Gifts flow both ways for her: her parents want to send her something on her birthday, and she wants to show up for occasions back home. Sending a card had to feel personal and take a minute, not a trip to the post office."
+        ]
+      },
+      {
+        "id": "sending",
+        "toc": "Sending a gift",
+        "kicker": "App structure",
+        "title": "Journey one: sending a gift",
+        "body": [
+          "I mapped the app as two journeys that meet at the gift card: the person sending it, and the person receiving it. Sign-in comes late, only once someone has chosen a gift worth sending."
+        ],
+        "flow": {
+          "stages": [
+            {
+              "label": "Browse",
+              "title": "Find a gift",
+              "nodes": [
+                "Popular eGift cards for every occasion",
+                "Brand cards shown the way they look in store"
+              ]
+            },
+            {
+              "label": "Choose",
+              "title": "Pick a card and an amount",
+              "nodes": [
+                "Set the amount in AED with a simple stepper",
+                "Validity, redemption details and store locations on the card"
+              ]
+            },
+            {
+              "label": "Personalise",
+              "title": "Make it personal",
+              "nodes": [
+                "Greeting designs for birthdays, thank yous and congratulations",
+                "Add a personal message and a photo"
+              ]
+            },
+            {
+              "label": "Deliver",
+              "title": "Choose how it arrives",
+              "nodes": [
+                "Email, SMS or Facebook",
+                "Send immediately or schedule it for the day"
+              ]
+            },
+            {
+              "label": "Pay",
+              "title": "Sign in and check out",
+              "nodes": [
+                "Log in or sign up with Google or Facebook",
+                "Pay by Visa, Mastercard or PayPal",
+                "Review the confirmation details"
+              ]
+            },
+            {
+              "label": "Sent",
+              "title": "The gift is on its way",
+              "nodes": [
+                "Notifications when the gift is delivered, opened and redeemed"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "receiving",
+        "toc": "Receiving a gift",
+        "kicker": "App structure",
+        "title": "Journey two: receiving and spending it",
+        "flow": {
+          "stages": [
+            {
+              "label": "Receive",
+              "title": "A greeting arrives first",
+              "nodes": [
+                "“Ready to open your gift?” with the sender’s name",
+                "The greeting design and personal message"
+              ]
+            },
+            {
+              "label": "Open",
+              "title": "Unwrap the card",
+              "nodes": [
+                "A gift box opens to reveal the brand card"
+              ]
+            },
+            {
+              "label": "Keep",
+              "title": "Save it to the wallet",
+              "nodes": [
+                "Every card received, with its balance and expiry",
+                "Reminders when a card is close to expiring"
+              ]
+            },
+            {
+              "label": "Redeem",
+              "title": "Spend it in store",
+              "nodes": [
+                "Show the redemption screen at the counter",
+                "Find nearby store locations",
+                "Use part of the balance and keep the rest"
+              ]
+            }
+          ],
+          "anytime": {
+            "title": "Any time, from the menu",
+            "nodes": [
+              "Gifts sent",
+              "Notifications",
+              "Call support",
+              "Feedback"
+            ]
+          }
+        }
+      },
+      {
+        "id": "testing",
+        "toc": "Testing",
+        "kicker": "Testing",
+        "title": "Tested before it was polished",
+        "body": [
+          "Before any high-fidelity design, I put clickable prototypes in front of users. Feedback and scenario tests showed where people hesitated, which loopholes the flows had and where interactions needed work. Where two ideas competed, A/B tests settled it.",
+          "The prototypes covered the small details as well as the main flows, such as choosing an amount, checking redemption details and spending only part of a card’s balance."
+        ]
+      },
+      {
+        "id": "decisions",
+        "toc": "Design decisions",
+        "kicker": "Design decisions",
+        "title": "Warm moments, few steps",
+        "points": [
+          {
+            "title": "Cards that look like the real thing",
+            "text": "Brand cards are shown as the physical card would look, so people recognise Nike, Virgin Megastore or VOX at a glance and trust that the gift is real."
+          },
+          {
+            "title": "The greeting is part of the gift",
+            "text": "Occasion designs, a personal message and a photo come before payment, because for most people the message matters as much as the amount."
+          },
+          {
+            "title": "Delivery the way people already talk",
+            "text": "Email, SMS and Facebook cover how people reach friends and family, and scheduling means a gift can land on the birthday itself."
+          },
+          {
+            "title": "Sign in only when it’s worth it",
+            "text": "Browsing and personalising need no account. Sign-in, with Google or Facebook, comes just before payment."
+          },
+          {
+            "title": "A wallet, not a printout",
+            "text": "Received cards live in a wallet with their balance, terms and nearest stores. It answers the biggest complaint from research, carrying and remembering the card, and the confusion over the rules."
+          },
+          {
+            "title": "Notifications that bring people back",
+            "text": "Senders hear when a gift is delivered, opened and redeemed. Receivers get a nudge before a card expires, and birthday reminders invite the next gift."
+          }
+        ]
+      },
+      {
+        "id": "reflection",
+        "toc": "Reflection",
+        "kicker": "Reflection",
+        "title": "What it taught me",
+        "body": [
+          "This was an early design study, at a time when most people had never sent a digital gift card. Starting from what people disliked about physical cards made every design decision easier to explain: the main pain point, carrying and remembering the card, is why the wallet sits at the centre of the app. Beginning with the problem, not the screens, is still how I start a project today."
+        ]
+      }
+    ],
+    "coverHtml": "assets/covers/you-got-a-gift.html"
   },
   {
     "id": "careem-now-merchant",
@@ -244,16 +832,205 @@ window.PROJECTS = [
       "#00b85c",
       "#013a22"
     ],
-    "summary": "The merchant-facing dashboard for Careem NOW, the delivery platform that grew out of RoundMenu.",
-    "overview": "After Careem acquired RoundMenu, the platform became Careem NOW. This project covers the dashboard merchants use on Careem NOW. A longer write-up is on the way; the screens are on my Behance profile.",
-    "role": "Product designer",
+    "summary": "The restaurant-side order screen for Careem NOW: the moment where a customer’s order becomes a kitchen’s job, designed to be read in seconds under pressure.",
+    "overview": "Careem, the Middle East’s first tech unicorn, acquired RoundMenu and carried its restaurant platform into Careem NOW, its food delivery service. A delivery marketplace only works if restaurants accept orders quickly and prepare them correctly. I designed the Careem NOW Partner Experience for merchants: the order dashboard restaurants use to receive, check and accept orders, across a web dashboard, a counter tablet app and a call-centre view, in English and Arabic.",
+    "role": "UI designer",
     "tools": "Figma, Sketch",
     "scope": [
-      "Merchant dashboard design"
+      "Order intake: new-order alerts, timed queue, order detail and accept or decline",
+      "Self delivery: choosing who delivers, requesting a Careem rider, and the no-rider fallback",
+      "Active orders with live captain status, and orders accepted by Careem marked apart",
+      "Outlet controls: going inactive, menu item availability and past orders",
+      "Tablet app, call-centre view and a full Arabic right-to-left version",
+      "Printed kitchen tickets and in-product training videos"
     ],
-    "achievement": "",
+    "achievement": "Designed the screens where Careem NOW orders become kitchen work, on web, tablet and in Arabic: urgency, allergies and rider status readable at a glance, and accepting an order one clear tap away.",
     "link": "https://www.behance.net/abuzerad",
-    "linkLabel": "Behance"
+    "linkLabel": "Behance",
+    "sections": [
+      {
+        "id": "context",
+        "toc": "Context",
+        "kicker": "Context",
+        "title": "From a start-up platform to a Careem product",
+        "body": [
+          "RoundMenu began as a restaurant discovery and booking platform in the UAE. When Careem acquired the business, the platform became the foundation of Careem NOW, and the product suddenly had to meet the expectations of a regional super app. Uber acquired Careem in 2020.",
+          "Delivery changes what a restaurant needs from software. Booking a table can wait a few minutes; a delivery order can’t. Every minute an order sits unaccepted is a minute the customer waits and a rider stands idle, so the merchant side of the product mattered as much as the customer app."
+        ]
+      },
+      {
+        "id": "problem",
+        "toc": "The problem",
+        "kicker": "The problem",
+        "title": "A busy kitchen, a tablet and a ticking clock",
+        "body": [
+          "The people using this screen are not sitting at a desk. They are cashiers and kitchen staff glancing at a tablet between other tasks, often with several orders arriving at once. The design had to answer three questions faster than they could be asked: which order needs me now, what exactly is in it, and is there anything I must not get wrong?"
+        ]
+      },
+      {
+        "id": "workflow",
+        "toc": "Workflow",
+        "kicker": "Workflow",
+        "title": "How an order moves through a restaurant",
+        "body": [
+          "Mapped from the Partner Experience design files. The same flow runs on the web dashboard, the counter tablet and the call-centre view, in English and Arabic."
+        ],
+        "flow": {
+          "stages": [
+            {
+              "label": "Set up",
+              "title": "Set how the outlet works",
+              "nodes": [
+                "Settings per city: areas, operating hours and who delivers",
+                "Careem delivery or self delivery",
+                "Open for orders"
+              ]
+            },
+            {
+              "label": "Arrive",
+              "title": "A new order arrives",
+              "nodes": [
+                "Full-screen alert on the tablet: “5 new orders, tap anywhere to view”",
+                "A banner when orders have been accepted by Careem"
+              ]
+            },
+            {
+              "label": "Review",
+              "title": "Check the order",
+              "nodes": [
+                "Timed queue, most urgent first",
+                "Allergies and customer notes above the items",
+                "Modifiers, promotions, cash or prepaid"
+              ]
+            },
+            {
+              "label": "Decide",
+              "title": "Accept or decline",
+              "paths": [
+                {
+                  "title": "Accept order",
+                  "tone": "yes",
+                  "nodes": [
+                    "Self-delivery outlets can request a Careem rider if their own riders are busy"
+                  ]
+                },
+                {
+                  "title": "Unable to accept",
+                  "tone": "no",
+                  "nodes": [
+                    "Partner support is shown to handle the cancellation"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Prepare",
+              "title": "Prepare and hand over",
+              "nodes": [
+                "Print the kitchen ticket (KOT)",
+                "Active orders show the captain: waiting, nearby or minutes away",
+                "Orders Careem delivers are marked and can be filtered"
+              ],
+              "exception": {
+                "title": "No riders available",
+                "nodes": [
+                  "Alert: Careem can’t deliver these orders",
+                  "The merchant chooses to deliver it themselves or cancel"
+                ]
+              }
+            },
+            {
+              "label": "Close",
+              "title": "Look back",
+              "nodes": [
+                "Search past orders by ID",
+                "Filter by status and date",
+                "Delivered, cancelled by Careem NOW or cancelled by the merchant"
+              ]
+            }
+          ],
+          "anytime": {
+            "title": "Any time, from the side menu",
+            "nodes": [
+              "Go inactive for 15 minutes up to 6 hours",
+              "Turn menu categories and items on or off",
+              "Training videos and the support line"
+            ]
+          }
+        }
+      },
+      {
+        "id": "decisions",
+        "toc": "Design decisions",
+        "kicker": "Design decisions",
+        "title": "Designed for a glance, not a read",
+        "points": [
+          {
+            "title": "Two queues, one decision",
+            "text": "New and active orders are split into two large tabs with live counts, so staff always know whether there is something waiting to be accepted or something already in progress."
+          },
+          {
+            "title": "Time made visible",
+            "text": "Each order in the queue carries a countdown ring. It fills as time passes and turns red as the acceptance window runs out, so the most urgent order stands out without anyone reading a timestamp."
+          },
+          {
+            "title": "Allergies before items",
+            "text": "Customer notes sit in a tinted band above the item list. A note like “no nuts, I have an allergy” is the first thing staff see, not something buried under the order lines."
+          },
+          {
+            "title": "Orders that read like a kitchen ticket",
+            "text": "Items are grouped by menu category, with toppings, size and their price differences listed under each item. Staff can prepare the order straight from the screen without decoding it."
+          },
+          {
+            "title": "A clear yes, a careful no",
+            "text": "Accept order is the one large, filled button. Unable to accept is a quieter text action, so a rushed tap lands on the right outcome and declining is always a deliberate choice."
+          },
+          {
+            "title": "A fallback when riders run out",
+            "text": "When Careem can’t find riders, the merchant sees which orders are affected and gets a direct choice: deliver it themselves, or cancel. Self-delivery outlets can do the reverse and request a Careem rider from the order itself."
+          },
+          {
+            "title": "Pause, don’t disappear",
+            "text": "Going inactive asks how long, from 15 minutes up to 6 hours, so a busy kitchen can take a break without quietly dropping off the platform. The whole screen changes colour while the outlet is offline."
+          },
+          {
+            "title": "Arabic as a first-class layout",
+            "text": "Every key screen was designed in Arabic with the layout fully mirrored right to left, not just translated."
+          },
+          {
+            "title": "Training built into the product",
+            "text": "First-time users get short videos on accepting orders, getting ready for pickup, printing receipts and managing menu availability, available again any time from Help."
+          }
+        ]
+      },
+      {
+        "id": "system",
+        "toc": "One system",
+        "kicker": "One system",
+        "title": "Two sides of the same marketplace",
+        "body": [
+          "The restaurant screen is half of the merchant experience. Behind it, Careem’s operations team needed to onboard, find and manage thousands of merchant accounts, and switch a restaurant offline when it couldn’t take orders. I designed that dashboard too, using the same patterns for status, search and record history so the two tools speak the same language."
+        ],
+        "link": {
+          "href": "careem-now-account.html",
+          "label": "Companion case study: Careem NOW — Account Management"
+        },
+        "figure": {
+          "image": "assets/work/careem-now-account.jpg",
+          "alt": "Careem NOW operations dashboard: a searchable list of merchants with area, city, service type badges, online status toggles and last edited dates",
+          "caption": "The companion ops dashboard, where Careem’s team manages merchant accounts and status."
+        }
+      },
+      {
+        "id": "reflection",
+        "toc": "Reflection",
+        "kicker": "Reflection",
+        "title": "What it taught me",
+        "body": [
+          "Seeing a product I helped build become part of Careem, and later part of Uber, showed me how much design decisions are worth when a product changes hands. The parts that survived were the ones grounded in how people actually work: the cashier with three orders and a ringing phone, the ops lead with a restaurant that needs to go offline now. That has shaped how I work ever since, including the research-led work I do at Ford today."
+        ]
+      }
+    ]
   },
   {
     "id": "careem-now-account",
@@ -271,16 +1048,81 @@ window.PROJECTS = [
       "#00b85c",
       "#013a22"
     ],
-    "summary": "Account management for Careem NOW, the delivery platform that grew out of RoundMenu.",
-    "overview": "After Careem acquired RoundMenu, the platform became Careem NOW. This project covers the account management experience. A longer write-up is on the way; the screens are on my Behance profile.",
-    "role": "Product designer",
+    "summary": "The operations dashboard Careem NOW’s team uses to find, manage and switch merchants on and off, built to stay fast at marketplace scale.",
+    "overview": "Careem NOW grew out of RoundMenu after Careem acquired the business. As the number of restaurants grew, Careem’s operations team needed one place to onboard merchants, find any account in seconds, keep menus and profiles up to date, and take a restaurant offline the moment it couldn’t accept orders. I designed that dashboard as the companion to the restaurant order screen.",
+    "role": "UI designer",
     "tools": "Figma, Sketch",
     "scope": [
-      "Account management design"
+      "Merchant list, search and advanced search",
+      "Online and offline status controls",
+      "Bulk actions for large account sets",
+      "Record history: who changed what, and when",
+      "Quick paths to each merchant’s menu and profile"
     ],
-    "achievement": "",
+    "achievement": "Designed the ops dashboard behind Careem NOW’s merchant network: any restaurant findable in seconds, switchable on or off in one click, with every change traceable.",
     "link": "https://www.behance.net/abuzerad",
-    "linkLabel": "Behance"
+    "linkLabel": "Behance",
+    "sections": [
+      {
+        "id": "problem",
+        "toc": "The problem",
+        "kicker": "The problem",
+        "title": "Thousands of merchants, one ops team",
+        "body": [
+          "A delivery platform’s operations team handles a constant stream of small, urgent tasks: a restaurant has closed early, a menu price is wrong, a new branch needs to go live. Each one starts with finding the right merchant, and each one needs to be done without breaking anything else."
+        ]
+      },
+      {
+        "id": "decisions",
+        "toc": "Design decisions",
+        "kicker": "Design decisions",
+        "title": "Built around the most common jobs",
+        "points": [
+          {
+            "title": "Search comes first",
+            "text": "Search by merchant ID or name sits at the top of the page, with advanced search one click away for filtering by area, city or type. Finding an account is the start of almost every task."
+          },
+          {
+            "title": "The health of the network at a glance",
+            "text": "Total, online and offline counts sit above the list, so the team can see straight away how much of the network is live."
+          },
+          {
+            "title": "Status you can change in place",
+            "text": "Each merchant has an on/off toggle right in the row. A tooltip explains what an offline state means, so switching a restaurant off is fast but never ambiguous."
+          },
+          {
+            "title": "Every change has an owner",
+            "text": "The last-edited column shows when a record changed, and hovering shows who changed it. In a shared tool, that history answers the question “who did this?” before it becomes a support ticket."
+          },
+          {
+            "title": "Actions where the eye already is",
+            "text": "Hovering a row reveals Menu and Profile shortcuts, so the two most common edits are one click from the list without cluttering every row."
+          },
+          {
+            "title": "Built for volume",
+            "text": "Bulk actions and checkbox selection let the team update many merchants at once, and pagination keeps a very long list fast."
+          }
+        ]
+      },
+      {
+        "id": "system",
+        "toc": "One system",
+        "kicker": "One system",
+        "title": "Designed alongside the restaurant screen",
+        "body": [
+          "This dashboard and the restaurant order screen are two views of the same marketplace. Status, search and record history work the same way in both, so a change the ops team makes shows up in a way restaurants understand."
+        ],
+        "link": {
+          "href": "careem-now-merchant.html",
+          "label": "Companion case study: Careem NOW — Merchant Dashboard"
+        },
+        "figure": {
+          "image": "assets/work/careem-now-merchant.jpg",
+          "alt": "Careem NOW merchant order screen: a queue of new orders with countdown rings, and the selected order showing a nut-allergy note, items, modifiers and an Accept order button",
+          "caption": "The companion restaurant order screen, where merchants accept and prepare Careem NOW orders."
+        }
+      }
+    ]
   },
   {
     "id": "laimoon",
