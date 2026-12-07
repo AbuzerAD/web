@@ -415,7 +415,8 @@ def case_page(project, index, projects):
             fig = section["figure"]
             parts.append(
                 f'<figure class="cs-figure"><img src="{rel}{esc(fig["image"])}" alt="{esc(fig.get("alt", ""))}" '
-                f'loading="lazy" decoding="async" />'
+                + (f'style="max-width:{int(fig["maxWidth"])}px" ' if fig.get("maxWidth") else "")
+                + 'loading="lazy" decoding="async" />'
                 + (f"<figcaption>{esc(fig['caption'])}</figcaption>" if fig.get("caption") else "")
                 + "</figure>"
             )

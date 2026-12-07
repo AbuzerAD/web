@@ -409,19 +409,254 @@ window.PROJECTS = [
     ],
     "catLabel": "Web · Product",
     "image": "assets/work/roundmenu-order.png",
-    "alt": "RoundMenu online ordering flow on desktop and mobile",
-    "summary": "A web ordering flow that made menus, offers and checkout feel effortless.",
-    "overview": "Ordering online had to work as well on a phone in a restaurant as on a laptop at home. I mapped the ordering journey, designed the menu and offer modules, and simplified checkout to reduce drop-off.",
-    "role": "Senior Product Designer",
+    "alt": "RoundMenu Food Delivery: desktop and mobile website, user experience design. Isometric screens of cuisines, offers and the Discover Delicious Food home page.",
+    "summary": "The desktop and mobile website for ordering food on RoundMenu: discover, customise, sign in with Careem, check out and track the rider in real time.",
+    "overview": "RoundMenu’s app already let people discover restaurants and order food. The website had to offer the same thing to people searching online, with an experience as close to the mobile app as possible, on a laptop and on a phone. I designed the ordering journey end to end: discovery, restaurant menus and the shopping cart, sign-in with a Careem account, checkout and real-time order tracking.",
+    "role": "Lead UX/UI designer",
     "tools": "Sketch, Figma",
     "scope": [
-      "Ordering journey and task flows",
-      "Menu, offer and cart modules",
-      "Responsive checkout and confirmation"
+      "Discovery: location, cuisines, editors’ picks and exclusive deals",
+      "Restaurant menu, item options and the shopping cart",
+      "Sign-in with a Careem account, sign-up or guest checkout",
+      "Checkout: payment, saved cards, promo codes and addresses",
+      "Real-time order tracking on a map",
+      "One responsive layout for desktop and mobile"
     ],
-    "achievement": "Simplified the ordering journey from menu to confirmation, removing the friction that causes drop-off at checkout on both phone and desktop.",
+    "achievement": "Brought RoundMenu’s app ordering experience to the web: one responsive journey from discovery to a tracked delivery, with Careem sign-in and guest checkout so nobody had to create an account to order.",
     "link": "https://www.behance.net/gallery/97282739/RoundMenu-Order-Online",
-    "linkLabel": "Behance"
+    "linkLabel": "Behance",
+    "coverHtml": "assets/covers/roundmenu-order.html",
+    "sections": [
+      {
+        "id": "context",
+        "toc": "Context",
+        "kicker": "Context",
+        "title": "A website that orders like the app",
+        "body": [
+          "People were already searching online for food delivery. The goal was a platform that engaged them with the same experience as the mobile app, so ordering on the web felt as easy as ordering on the phone.",
+          "It was built alongside Careem: RoundMenu teamed up with Careem to deliver orders, and customers who already had a Careem account could sign in with it."
+        ],
+        "stats": [
+          {
+            "label": "Platforms",
+            "value": "Desktop and mobile web"
+          },
+          {
+            "label": "Sign-in",
+            "value": "Careem account or guest"
+          },
+          {
+            "label": "Payment",
+            "value": "Card or cash on delivery"
+          },
+          {
+            "label": "Year",
+            "value": "2017"
+          }
+        ],
+        "link": {
+          "href": "roundmenu-ios.html",
+          "label": "Companion case study: RoundMenu — Delivery and Dine Out App"
+        }
+      },
+      {
+        "id": "journey",
+        "toc": "The journey",
+        "kicker": "The journey",
+        "title": "From craving to doorstep",
+        "body": [
+          "The design files follow one order through five steps. Each step has a single job, and the cart stays visible from the moment the first item is added."
+        ],
+        "flow": {
+          "stages": [
+            {
+              "label": "Discover",
+              "title": "Find something to eat",
+              "nodes": [
+                "Enter a location",
+                "Editors’ picks by cuisine, with restaurant counts",
+                "Exclusive deals: Lunchbox, Snack Time, Dinner Special"
+              ]
+            },
+            {
+              "label": "Choose",
+              "title": "Build the order",
+              "nodes": [
+                "Restaurant page: delivery time, minimum order, delivery charge and offers",
+                "Item options: bread, extra dips and special instructions",
+                "Add to basket"
+              ]
+            },
+            {
+              "label": "Sign in",
+              "title": "Only when it’s time to pay",
+              "paths": [
+                {
+                  "title": "Has a Careem account",
+                  "tone": "yes",
+                  "nodes": [
+                    "Log in with Careem"
+                  ]
+                },
+                {
+                  "title": "New customer",
+                  "tone": "no",
+                  "nodes": [
+                    "Create a new account",
+                    "Or continue as a guest"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Check out",
+              "title": "Review and pay",
+              "nodes": [
+                "Review the order",
+                "Cash on delivery or a saved card",
+                "Promo code and delivery address"
+              ]
+            },
+            {
+              "label": "Track",
+              "title": "Follow it to the door",
+              "nodes": [
+                "Live map with estimated time of arrival",
+                "Placed, being prepared, on the way, delivered"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "discover",
+        "toc": "Discover",
+        "kicker": "Discover",
+        "title": "One layout, two screens",
+        "body": [
+          "The home page opens with one question: where should the food go? Then it gets straight to food: editors’ picks by cuisine, each showing how many restaurants serve it, and exclusive deals you can only get on RoundMenu.",
+          "The challenge was to keep the layout and give people an identical experience on both platforms. The desktop page and the mobile web page share the same order of content, the same cards and the same calls to action, so nothing has to be relearned."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-order-responsive.webp",
+          "alt": "RoundMenu home page on desktop and mobile: Discover Delicious Food, a location field and cuisine cards for Arabic, Fast Food and Chinese",
+          "caption": "The home page on desktop and mobile web."
+        }
+      },
+      {
+        "id": "menu",
+        "toc": "Menu and cart",
+        "kicker": "Menu and cart",
+        "title": "A playful cart, a streamlined flow",
+        "body": [
+          "The restaurant page puts the decision-making facts at the top: cuisine, minimum order, delivery time, delivery charge and any running offer. Tapping a dish opens its options in place, with required choices flagged, so customising never means leaving the menu.",
+          "The cart sits beside the menu on desktop. Every item shows its options, can be edited or removed, and the totals and promo code are always in view."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-order-menu.webp",
+          "alt": "RoundMenu restaurant page for Just Salad on desktop with the Tempting Sujuk Burger options dialog and the order cart",
+          "caption": "Restaurant menu, item options and the cart on desktop."
+        }
+      },
+      {
+        "id": "mobile",
+        "toc": "On mobile",
+        "kicker": "On mobile",
+        "title": "The same cart on a phone",
+        "body": [
+          "On a phone the same three views stack into steps: the restaurant, the item options with an Add to Basket bar, and Your Order with a full-width Go to Checkout button."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-order-mobile.webp",
+          "alt": "RoundMenu mobile web: restaurant page, item options and the order summary",
+          "caption": "Restaurant, item options and order summary on mobile web."
+        }
+      },
+      {
+        "id": "sign-in",
+        "toc": "Sign in",
+        "kicker": "Sign in",
+        "title": "Log in with your Careem account",
+        "body": [
+          "Many customers already had a Careem account from riding, so they could sign in with those credentials instead of creating another account. New customers could register, or skip it entirely and continue as a guest. The message is plain: RoundMenu has teamed up with Careem to deliver your order."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-order-login.webp",
+          "alt": "Sign-in dialog: RoundMenu powered by Careem, with Login with Careem, Create a new account and Continue as guest",
+          "caption": "Sign-in, powered by Careem.",
+          "maxWidth": 430
+        }
+      },
+      {
+        "id": "checkout",
+        "toc": "Checkout",
+        "kicker": "Checkout",
+        "title": "Review, pay and you’re good to go",
+        "body": [
+          "Checkout brings everything onto one screen: the order summary, the payment method, the promo code and the delivery address. Saved cards and saved addresses such as Home and Office turn a repeat order into a few clicks, and an applied voucher shows exactly what it does."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-order-checkout.webp",
+          "alt": "Checkout: order summary, payment by cash or saved credit card, a weekend promo code and Home and Office delivery addresses",
+          "caption": "Order summary, payment, promo code and delivery address."
+        }
+      },
+      {
+        "id": "tracking",
+        "toc": "Tracking",
+        "kicker": "Tracking",
+        "title": "Track your order in real time",
+        "body": [
+          "Once the order is placed, the customer follows it on a map with an estimated delivery time, alongside four plain steps: placed, being prepared, on the way and delivered. Knowing where your food is, and when it will arrive, is a big part of being satisfied with it."
+        ],
+        "figure": {
+          "image": "assets/work/roundmenu-order-tracking.webp",
+          "alt": "Order tracking: a map of Dubai with a 45-minute estimate, order status steps and the order summary",
+          "caption": "Live tracking with an estimated time of arrival."
+        }
+      },
+      {
+        "id": "decisions",
+        "toc": "Design decisions",
+        "kicker": "Design decisions",
+        "title": "What made it feel like the app",
+        "points": [
+          {
+            "title": "Location first",
+            "text": "Everything depends on where the food is going, so the home page asks for a location before anything else and every result after it is relevant."
+          },
+          {
+            "title": "Numbers that help you choose",
+            "text": "Cuisine cards show how many restaurants serve them, and restaurant pages show delivery time, minimum order and delivery charge before you open the menu."
+          },
+          {
+            "title": "Customise without leaving the menu",
+            "text": "Item options open in place, with required choices flagged and extras priced, so building an order is quick and mistakes are caught early."
+          },
+          {
+            "title": "Sign-in at the last moment",
+            "text": "Browsing and filling a cart need no account. Careem sign-in, sign-up and guest checkout appear only when it is time to pay."
+          },
+          {
+            "title": "Everything for checkout on one screen",
+            "text": "Order, payment, voucher and address sit together, with saved cards and addresses ready, so a repeat order takes a few clicks."
+          },
+          {
+            "title": "Reassurance after the order",
+            "text": "A live map, an estimated time and four simple status steps answer the only question left: when will my food arrive?"
+          }
+        ]
+      },
+      {
+        "id": "reflection",
+        "toc": "Reflection",
+        "kicker": "Reflection",
+        "title": "What it taught me",
+        "body": [
+          "Designing the web and the mobile layout as one system, rather than one after the other, kept the experience identical without doubling the work. It also showed how much a partner can lower friction: letting people sign in with an account they already had removes a whole step from a first order."
+        ]
+      }
+    ]
   },
   {
     "id": "roundmenu-green",
