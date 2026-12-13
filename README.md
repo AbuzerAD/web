@@ -34,7 +34,7 @@ from `cta_band()` in `tools/build.py`. The case-study library has discipline fil
 | `index.html` | Page markup, copy, section content and inline SVG icon sprite |
 | `styles.css` | Design tokens, themes, layout, components, responsive/print rules |
 | `script.js` | Filtering, dialogs, command palette and every index-page interaction |
-| `data/projects.js` | Single source of truth for all fifteen projects |
+| `data/projects.js` | Single source of truth for all sixteen projects |
 | `work/` | One dedicated case-study page per project, plus `work/index.html` |
 | `ai-first-design.html` | Traditional vs AI-first design process comparison page |
 | `logos.html` | Logo and icon gallery, generated from the Dribbble archive |
@@ -77,7 +77,7 @@ Before publishing, deploy over HTTPS so the clipboard, fonts and share links all
 ## What is interactive
 
 - **Selected work carousel** — top 5 projects in a scroll-snap carousel with prev/next
-  controls and dots, plus a “Browse all 15 case studies” link to `work/index.html`.
+  controls and dots, plus a “Browse all 16 case studies” link to `work/index.html`.
 - **Case-study dialog** — every card opens a quick-view with role, tools, overview and scope,
   plus a **Read full case study** link to that project's dedicated page. Deep links (`#p-<id>`)
   open a project directly, and the dialog supports **Next project**.
@@ -113,7 +113,7 @@ The page is deliberately split so content stays easy to change.
 
 ### Projects
 
-All fifteen projects live in `window.PROJECTS` in `data/projects.js`, which both the work grid
+All sixteen projects live in `window.PROJECTS` in `data/projects.js`, which both the work grid
 and the case-study pages read. Each entry supports:
 
 ```js

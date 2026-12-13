@@ -733,6 +733,383 @@ window.PROJECTS = [
     "linkLabel": "Behance"
   },
   {
+    "id": "guitary",
+    "title": "Guitary — Learn Guitar Theory",
+    "client": "Personal project",
+    "cats": [
+      "product",
+      "web"
+    ],
+    "catLabel": "Product · Web",
+    "image": "assets/work/guitary.png",
+    "alt": "Guitary on desktop and mobile: a song lesson in sheet music beside a lessons sidebar with progress, and a phone lesson asking to find A on the thickest string.",
+    "summary": "A guitar theory course for people who play by ear: short lessons, songs in real notation and an app that listens to your guitar and checks each note.",
+    "overview": "I have played guitar by ear for three years without knowing the theory behind it or being able to read music. Online courses didn’t stick, so I designed and built my own. Guitary teaches one small idea per screen, then asks you to play it on a real guitar and listens through the microphone to check. I took it from a first prototype to a branded product with Google sign-in, working AI-first with Claude Code as my engineering partner.",
+    "role": "Product designer and builder — research, UX, UI, brand and front-end",
+    "tools": "Claude Code, HTML/CSS/JavaScript, Web Audio API, Shopify Polaris, Firebase",
+    "scope": [
+      "Learning model: 21 lessons in six units, one idea per screen",
+      "Pitch detection in the browser to check notes played on a real guitar",
+      "Reading music: the staff, note positions, rhythm and four songs in notation",
+      "Practice tools: fretboard, note quiz, scales, chords, ear training, tuner and metronome",
+      "Visual design on the Shopify Polaris design system, plus the Guitary logo",
+      "Navigation with a progress sidebar, and Google sign-in to save progress"
+    ],
+    "achievement": "Turned a dense theory tool I wasn’t learning from into a step-by-step course that checks every note you play, built AI-first from the first prototype to a branded product.",
+    "link": "https://abuzerad.github.io/guitary/",
+    "linkLabel": "GitHub Pages",
+    "sections": [
+      {
+        "id": "context",
+        "toc": "Context",
+        "kicker": "Context",
+        "title": "A player who can’t read the music",
+        "body": [
+          "I play guitar by ear. After three years I could play chords and songs, but I didn’t know why they worked, and I couldn’t read the notes on a page.",
+          "I tried online courses, and none of them stuck. So I set out to design the course I needed, and to build it myself with AI as my engineering partner."
+        ],
+        "stats": [
+          {
+            "label": "Platform",
+            "value": "Responsive web app"
+          },
+          {
+            "label": "Course",
+            "value": "21 lessons in six units"
+          },
+          {
+            "label": "Built with",
+            "value": "Claude Code, AI-first"
+          },
+          {
+            "label": "Year",
+            "value": "2026"
+          }
+        ]
+      },
+      {
+        "id": "pivot",
+        "toc": "First version",
+        "kicker": "First version",
+        "title": "The first version taught me nothing",
+        "body": [
+          "The first build was a theory trainer: a clickable fretboard with seven tools around it. It was accurate and complete, and I still wasn’t learning anything. So I started again from how a learner actually moves through the material."
+        ],
+        "compare": {
+          "from": "First version",
+          "to": "What changed",
+          "rows": [
+            {
+              "pain": "Everything on one screen",
+              "detail": "A fretboard, seven tabs, control panels and a lesson column, all at once.",
+              "answer": "One small idea per screen, in simple English, with a single Next button.",
+              "main": true
+            },
+            {
+              "pain": "No way to know if I got it right",
+              "detail": "Exercises couldn’t tell whether I played the right note.",
+              "answer": "Every play step listens through the microphone and moves on only when it hears the right note."
+            },
+            {
+              "pain": "Theory, but no reading",
+              "detail": "What I wanted most was to read notes while playing.",
+              "answer": "A reading-music unit and four songs played from real notation."
+            },
+            {
+              "pain": "Progress was invisible",
+              "detail": "No sense of where I was or how far was left.",
+              "answer": "A lessons sidebar with counts per unit, step progress bars and a course progress ring."
+            }
+          ]
+        }
+      },
+      {
+        "id": "loop",
+        "toc": "Learning loop",
+        "kicker": "The learning loop",
+        "title": "Read it, play it, hear it checked",
+        "body": [
+          "Every lesson repeats the same short loop, so the app never has to explain itself twice."
+        ],
+        "flow": {
+          "stages": [
+            {
+              "label": "Learn",
+              "title": "One idea",
+              "nodes": [
+                "A short explanation in simple English",
+                "A small fretboard or music staff"
+              ]
+            },
+            {
+              "label": "Play",
+              "title": "On a real guitar",
+              "nodes": [
+                "Find a note, play a scale or read a song",
+                "Hints only when asked: Show me where"
+              ]
+            },
+            {
+              "label": "Check",
+              "title": "The app listens",
+              "paths": [
+                {
+                  "title": "Right note",
+                  "tone": "yes",
+                  "nodes": [
+                    "Green tick, and the next note lights up"
+                  ]
+                },
+                {
+                  "title": "Wrong note",
+                  "tone": "no",
+                  "nodes": [
+                    "Shows what it heard and what to play instead"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Next",
+              "title": "Progress saved",
+              "nodes": [
+                "Step bar fills and the lesson is ticked off",
+                "Saved to your Google account"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "course",
+        "toc": "The course",
+        "kicker": "The course",
+        "title": "Six units, from note names to song keys",
+        "body": [
+          "The order follows what an ear player is missing: first where the notes are, then how to read them, then why scales and chords fit together."
+        ],
+        "cards": [
+          {
+            "label": "Unit 1",
+            "title": "Notes",
+            "text": "The 12 notes, one fret per step, and where each note lives on the two lowest strings."
+          },
+          {
+            "label": "Unit 2",
+            "title": "Reading music",
+            "text": "The staff, the treble clef, every written note on the guitar, and how long notes last."
+          },
+          {
+            "label": "Unit 3",
+            "title": "Play songs",
+            "text": "Four well-known melodies read from notation, checked note by note."
+          },
+          {
+            "label": "Unit 4",
+            "title": "Scales",
+            "text": "Whole and half steps, then the major scale in C and in G."
+          },
+          {
+            "label": "Unit 5",
+            "title": "Chords",
+            "text": "What is inside the chords you already play, and why major and minor sound different."
+          },
+          {
+            "label": "Unit 6",
+            "title": "Keys",
+            "text": "The seven chords of a key, and how to find the key of a song you play by ear."
+          }
+        ]
+      },
+      {
+        "id": "listening",
+        "toc": "Listening",
+        "kicker": "Listening",
+        "title": "An app that hears your guitar",
+        "body": [
+          "Checking real playing is the feature that made the course work, and it took the most care to get right."
+        ],
+        "points": [
+          {
+            "title": "Pitch detection in the browser",
+            "text": "The microphone signal runs through the YIN pitch-detection algorithm in plain JavaScript, covering every string from low E up. No audio leaves the device."
+          },
+          {
+            "title": "Repeated notes",
+            "text": "Songs repeat notes, like E, E, E. Spotting each new pluck by its jump in volume lets the same note count again."
+          },
+          {
+            "title": "Not hearing itself",
+            "text": "When the app plays an example, it ignores the microphone until the sound fades, so it never marks its own note as yours."
+          },
+          {
+            "title": "Always a way forward",
+            "text": "Without a microphone, a ‘tap here after you play it’ link keeps every lesson usable."
+          }
+        ],
+        "figure": {
+          "image": "assets/work/guitary-read-note.webp",
+          "alt": "Guitary lesson step: a written note on the staff with the prompt Read this note and play it, a Show me where on the guitar button, Hear the note, and Turn on listening.",
+          "caption": "A reading step: play the written note, and the app listens."
+        }
+      },
+      {
+        "id": "reading",
+        "toc": "Reading music",
+        "kicker": "Reading music",
+        "title": "From the page to the fretboard",
+        "body": [
+          "The reading unit starts with the five lines and the treble clef, then maps each written note to a fret, with a short reading quiz between steps.",
+          "Songs are drawn as real notation. The next note is blue and played notes turn green. Note names and the fret position appear only when the learner asks for them."
+        ],
+        "figure": {
+          "image": "assets/work/guitary-song.webp",
+          "alt": "Guitary song lesson for Mary Had a Little Lamb in sheet music, with played notes in green, the next note in blue, and the lessons sidebar on the left showing completed units.",
+          "caption": "A song lesson: played notes turn green, and the next one is blue."
+        }
+      },
+      {
+        "id": "visual",
+        "toc": "Visual design",
+        "kicker": "Visual design",
+        "title": "Built on Shopify Polaris",
+        "body": [
+          "I moved the app onto the Shopify Polaris design system, using its published tokens for colour, type, corner radius and shadows, so every screen shares one calm, familiar language.",
+          "One deliberate change: buttons stay 44 pixels or taller, a size from the Polaris scale, so they are easy to tap while holding a guitar."
+        ],
+        "swatches": [
+          {
+            "name": "Text",
+            "hex": "#303030"
+          },
+          {
+            "name": "Page",
+            "hex": "#F1F1F1"
+          },
+          {
+            "name": "Surface",
+            "hex": "#FFFFFF"
+          },
+          {
+            "name": "Interactive",
+            "hex": "#005BD3"
+          },
+          {
+            "name": "Success",
+            "hex": "#047B5D"
+          },
+          {
+            "name": "Critical",
+            "hex": "#C70A24"
+          },
+          {
+            "name": "Brand accent",
+            "hex": "#FFBE0B"
+          }
+        ],
+        "type": [
+          {
+            "name": "Lesson title",
+            "size": 30,
+            "weight": 700,
+            "spec": "Inter 700 · 30/40"
+          },
+          {
+            "name": "Question",
+            "size": 20,
+            "weight": 650,
+            "spec": "Inter 650 · 20/28"
+          },
+          {
+            "name": "Body text",
+            "size": 16,
+            "weight": 450,
+            "spec": "Inter 450 · 16/24"
+          }
+        ]
+      },
+      {
+        "id": "brand",
+        "toc": "Brand",
+        "kicker": "Brand",
+        "title": "Twelve logos, one vibrating string",
+        "body": [
+          "A first logo built around a guitar pick didn’t land, so I explored twelve directions side by side, from picks and headstocks to a round badge, each with its own font and colour.",
+          "The final mark is a vibrating string between two still ones: the moment a note sounds. It holds up as an app icon down to 16 pixels, and the wordmark is set in Sora."
+        ],
+        "figure": {
+          "image": "assets/work/guitary-logo-options.webp",
+          "alt": "Twelve Guitary logo options on one sheet, numbered 1 to 12, including a pick badge, six strings under a serif wordmark, a sound hole, a headstock, a script on a gradient pill, a round badge and a vibrating string icon.",
+          "caption": "The twelve directions explored. Option 8, the vibrating string, became the logo."
+        }
+      },
+      {
+        "id": "navigation",
+        "toc": "Navigation",
+        "kicker": "Navigation and progress",
+        "title": "Always know where you are",
+        "body": [
+          "A left sidebar lists every lesson by unit, with a tick for done, a ring for the current lesson and a count per unit. Inside a lesson, a segmented bar shows the steps, and a ring in the top bar shows the whole course.",
+          "On a phone the sidebar folds into one All lessons button with the progress bar, and the logo shrinks to its icon."
+        ],
+        "figure": {
+          "image": "assets/work/guitary-mobile.webp",
+          "alt": "Three phone screens of Guitary: the sign-in screen with Continue with Google, a lesson step asking to find A on the thickest string, and a song lesson in sheet music.",
+          "caption": "Sign-in, a lesson step and a song lesson on a phone."
+        }
+      },
+      {
+        "id": "accounts",
+        "toc": "Accounts",
+        "kicker": "Accounts",
+        "title": "Sign in with Google, keep your progress",
+        "body": [
+          "Learners sign in with Google, and their progress is saved to their account after every step, so it follows them to any device.",
+          "Firebase Authentication and Cloud Firestore handle it, with security rules that let each person read and write only their own progress."
+        ],
+        "figure": {
+          "image": "assets/work/guitary-sign-in.webp",
+          "alt": "Guitary sign-in screen on a dark background: the logo, Learn guitar theory step by step, three benefits and a Continue with Google button.",
+          "caption": "The welcome screen."
+        }
+      },
+      {
+        "id": "learnings",
+        "toc": "What I learned",
+        "kicker": "What I learned",
+        "title": "What I’d take to the next product",
+        "items": [
+          "Put it in front of the user early. The first version was complete and correct, and it still failed the one person it was built for.",
+          "Feedback is the product. Hearing the guitar and confirming each note did more for learning than any explanation.",
+          "A real design system makes AI-built products better. Polaris tokens gave the AI a clear target and kept every screen consistent.",
+          "AI-first doesn’t remove design judgment. Claude Code wrote and tested the code; deciding what to cut, merge and rename stayed with me."
+        ]
+      }
+    ],
+    "gallery": [
+      {
+        "image": "assets/work/guitary-chords.webp",
+        "alt": "Guitary practice tools: a C major chord shape on the fretboard with degrees, chord type controls and a lesson on how chords work.",
+        "caption": "Practice tools: chord shapes with their degrees."
+      },
+      {
+        "image": "assets/work/guitary-scales.webp",
+        "alt": "Guitary practice tools: the C major scale shown across the whole neck with degrees, step pattern and a play button.",
+        "caption": "Scales across the whole neck."
+      },
+      {
+        "image": "assets/work/guitary-staff-quiz.webp",
+        "alt": "Guitary reading quiz: a note on the staff with the question What note is this and buttons for C to B.",
+        "caption": "Reading quiz: name the note on the staff."
+      },
+      {
+        "image": "assets/work/guitary-logo-final.webp",
+        "alt": "The final Guitary logo: a black rounded square with a yellow vibrating string between two white strings, next to the word Guitary.",
+        "caption": "The final logo."
+      }
+    ]
+  },
+  {
     "id": "space-corp-okr",
     "title": "Space Corp — OKR Dashboard",
     "client": "Space Corp",

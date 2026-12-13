@@ -607,17 +607,19 @@ def cases_index(projects):
             + "</a>"
         )
 
+    words = {14: "Fourteen", 15: "Fifteen", 16: "Sixteen", 17: "Seventeen", 18: "Eighteen", 19: "Nineteen", 20: "Twenty"}
+    count = words.get(len(projects), str(len(projects)))
     return (
         head(
             "Case studies — Abuzer Ditta, Senior Product Designer",
-            "Fifteen product, mobile, web and brand projects: the problem, my role, what I did and the outcome.",
+            f"{count} product, mobile, web and brand projects: the problem, my role, what I did and the outcome.",
             rel,
         )
         + header(rel, "work")
         + f"""<main id="main" class="page-main">
   <section class="cases-hero container">
     <p class="cs-kicker">Case studies</p>
-    <h1>Fifteen projects, from dashboards to brands.</h1>
+    <h1>{count} projects, from dashboards to brands.</h1>
     <p>Each case study covers the problem, my role, what I did and the outcome. Filter by discipline, or start with the dashboards if you're hiring for complex B2B products.</p>
     <div class="chips cases-filters" role="group" aria-label="Filter case studies">{chips}</div>
   </section>
