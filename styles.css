@@ -5415,3 +5415,32 @@ h1 em,
   letter-spacing: 0.04em;
   vertical-align: 2px;
 }
+
+/* ---------- Craft v2: bento grid, logos shown whole ---------- */
+/* Logo images are 4:3, so 4:3 tiles show them uncropped. Two featured tiles give the grid a focal point. */
+.craft__grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-flow: dense;
+}
+.craft__tile { aspect-ratio: 4 / 3; }
+.craft__tile--feature { grid-column: span 2; grid-row: span 2; }
+.craft__tile--a { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.craft__tile--b { grid-column: 5 / span 2; grid-row: 1 / span 2; }
+.craft__tile img { object-fit: cover; transform-origin: center; }
+.craft__tile:hover img { transform: scale(1.03); }
+.craft__tile--feature span { left: 14px; bottom: 14px; font-size: 12.5px; }
+/* Captions can't rely on hover on touch screens */
+@media (hover: none) {
+  .craft__tile--feature span { opacity: 1; transform: none; }
+}
+@media (max-width: 1100px) {
+  .craft__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .craft__tile--a,
+  .craft__tile--b { grid-column: span 2; grid-row: span 2; }
+}
+@media (max-width: 600px) {
+  .craft__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .craft__tile span { left: 8px; bottom: 8px; font-size: 10.5px; padding: 3px 6px; }
+  /* Two featured tiles plus six logos; the full archive is one tap away */
+  .craft__tile:nth-child(n + 9) { display: none; }
+}
