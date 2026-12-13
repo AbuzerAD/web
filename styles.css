@@ -5444,3 +5444,39 @@ h1 em,
   /* Two featured tiles plus six logos; the full archive is one tap away */
   .craft__tile:nth-child(n + 9) { display: none; }
 }
+
+/* ---------- Guitary banner (homepage) ---------- */
+.promo { padding: clamp(28px, 4vw, 56px) 0 0; }
+.promo__card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(120% 140% at 100% 0%, #13203a 0%, var(--ink) 55%, var(--ink-2) 100%);
+  color: var(--on-ink);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(232, 238, 251, 0.08);
+}
+.promo__body { position: relative; z-index: 1; padding: clamp(28px, 4vw, 52px); max-width: 680px; }
+.promo__art { position: absolute; inset: 0 0 0 auto; width: min(48%, 520px); opacity: 0.9; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+.promo__art svg { width: 100%; height: 100%; display: block; }
+.promo__wave { animation: promo-wave 3.2s linear infinite; }
+@keyframes promo-wave { to { transform: translateX(120px); } }
+.promo__kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 13px; font-weight: 500; color: var(--on-ink-muted); }
+.promo__mark { width: 32px; height: 32px; flex: none; }
+.promo__title { margin: 0 0 14px; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 600; color: #fff; text-wrap: balance; }
+.promo__title em { font-style: normal; color: #FFBE0B; }
+.promo__lede { margin: 0 0 24px; max-width: 560px; color: var(--on-ink-muted); font-size: 16px; line-height: 1.6; }
+.promo__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.promo .btn--mint,
+.promo .btn--mint:hover { background: #ffffff; color: #0b0b0c; }
+.promo .btn--mint:hover { opacity: 0.88; }
+.promo .btn--ghost { background: rgba(232, 238, 251, 0.06); border-color: rgba(232, 238, 251, 0.22); color: var(--on-ink); }
+.promo .btn--ghost:hover { background: rgba(232, 238, 251, 0.12); border-color: rgba(232, 238, 251, 0.4); color: #fff; }
+@media (max-width: 760px) {
+  .promo__art { width: 100%; height: 96px; inset: auto 0 0 0; opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
+  .promo__body { padding-bottom: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { .promo__wave { animation: none; } }
