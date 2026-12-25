@@ -1,0 +1,683 @@
+/* =========================================================
+   Demo 1 — the portfolio on the Astryx design system
+   Loaded after styles.css. Every colour, radius, shadow, size
+   and motion value comes from astryx/tokens.css (Astryx default
+   theme), with Figtree, the type of Astryx's Neutral theme.
+   Dark areas (hero, contact, footer, stat panels) switch to
+   Astryx's dark mode with color-scheme, so the same tokens
+   resolve to their dark values there.
+
+   Design-skill pass (unslop + Hallmark), 2026-12-23
+   Product    A senior product designer's portfolio, for hiring managers filling senior and lead roles
+   Character  exact, research-led, quietly confident
+   World      enterprise analytics and shipped product screens: the work itself is the material
+   Visual     the flagship screens and the moving reel of real work carry the colour; chrome stays quiet
+   Accent     Astryx blue, only on the primary action, links and the current place
+   Checked against: unslop signs (surfaces, type, icons, spacing, copy, components,
+   motion) and Hallmark gates 3, 4, 38iii, 54, 63, 67 and 39b.
+   ========================================================= */
+
+/* ---------- 1. Map the site's variables onto Astryx tokens ---------- */
+:root {
+  color-scheme: light;
+
+  --font-family-body: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-heading: var(--font-family-body);
+  --font: var(--font-family-body);
+  --font-display: var(--font-family-heading);
+  --font-serif: var(--font-family-heading);
+
+  --mint: var(--color-accent);
+  --mint-deep: var(--color-text-accent);
+  --mint-soft: var(--color-accent-muted);
+  --accent: var(--color-accent);
+  --brand-fill: var(--color-accent);
+  --brand-fill-2: var(--color-accent);
+  --brand-bright: var(--color-icon-accent);
+
+  --bg: var(--color-background-body);
+  --bg-tint: var(--color-background-body);
+  --surface: var(--color-background-card);
+  --surface-2: var(--color-background-muted);
+  --text: var(--color-text-primary);
+  --muted: var(--color-text-secondary);
+  --line: var(--color-border);
+  --hairline: var(--color-border);
+  --hairline-soft: var(--color-border);
+
+  --ink: #111112;
+  --ink-2: #0a0a0b;
+  --on-ink: #dfe2e5;
+  --on-ink-muted: #b0b5bb;
+
+  --header-bg: var(--color-background-surface);
+  --header-text: var(--color-text-primary);
+  --header-muted: var(--color-text-secondary);
+  --header-line: var(--color-border);
+
+  --radius-sm: var(--radius-element);
+  --radius: var(--radius-container);
+  --radius-lg: var(--radius-container);
+  --radius-xl: var(--radius-page);
+
+  --shadow: var(--shadow-high);
+  --shadow-soft: var(--shadow-low);
+  --shadow-float: var(--shadow-low);
+  --shadow-float-lg: var(--shadow-med);
+  --sheen: none;
+  --glass: var(--color-background-card);
+  --glass-strong: var(--color-background-card);
+
+  --ease: var(--ease-standard);
+  --ease-out: var(--ease-standard);
+  --ease-spring: var(--ease-standard);
+}
+
+[data-theme="dark"] { color-scheme: dark; }
+
+/* Astryx's dark mode inside the dark bands of the page */
+.hero,
+.contact,
+.site-footer,
+.path--dark,
+.flag__media,
+.site-header.is-on-dark { color-scheme: dark; }
+.site-header.is-on-dark { background: var(--color-background-body); }
+
+/* ---------- 2. Base ---------- */
+body {
+  font-family: var(--font-family-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  font-feature-settings: normal;
+  background: var(--color-background-body);
+  color: var(--color-text-primary);
+}
+html { background: var(--color-background-body); }
+
+:focus-visible {
+  outline: var(--focus-outline-width) var(--focus-outline-style) var(--focus-outline-color);
+  outline-offset: var(--focus-outline-offset);
+  border-radius: var(--radius-inner);
+}
+::selection { background: var(--color-accent-muted); color: var(--color-text-primary); }
+
+/* ---------- 3. Type: Astryx heading scale, no serif accents ---------- */
+h1, h2, h3, h4,
+.hero__title,
+.section-head h2,
+.contact h2,
+.cta-band h2 {
+  font-family: var(--font-family-heading);
+  letter-spacing: -0.02em;
+}
+
+.section-head h2,
+.contact h2,
+.cta-band h2 {
+  font-size: clamp(2.25rem, 3.6vw, 2.875rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h1 em,
+h2 em,
+.hero__accent,
+.hero .hero__accent,
+.section-head h2 em,
+.contact h2 em,
+.cta-band h2 em {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  padding-right: 0;
+}
+
+.section-lede {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  line-height: 1.55;
+}
+
+/* ---------- 4. Buttons: Astryx Button (lg) ---------- */
+.btn {
+  min-height: var(--size-element-lg);
+  padding: 0 var(--spacing-4);
+  gap: var(--spacing-2);
+  border: 0;
+  border-radius: var(--radius-element);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+  box-shadow: none;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+              box-shadow var(--duration-fast) var(--ease-standard),
+              transform var(--duration-fast) var(--ease-standard);
+}
+.btn:active { transform: scale(0.98); }
+.btn--sm { min-height: var(--size-element-md); padding: 0 var(--spacing-3); }
+
+/* Primary */
+.btn--mint,
+.btn--mint:hover,
+.hero .btn--mint,
+.contact .btn--mint,
+.pj-form-wrap .btn--mint,
+.path--dark .btn--mint,
+.cta-band .btn--mint,
+.btn--header,
+.site-header .btn--header {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+}
+.btn--mint:hover,
+.hero .btn--mint:hover,
+.contact .btn--mint:hover,
+.btn--header:hover,
+.site-header .btn--header:hover {
+  background-color: var(--color-accent);
+  box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.08);
+}
+.site-header .btn--header .ico,
+[data-theme="dark"] .site-header:not(.is-on-dark) .btn--header .ico { color: var(--color-on-accent); }
+
+/* Secondary */
+.btn--ghost,
+.hero .btn--ghost,
+.contact .btn--ghost {
+  background: var(--color-neutral);
+  color: var(--color-text-primary);
+  border: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.btn--ghost:hover,
+.hero .btn--ghost:hover,
+.contact .btn--ghost:hover {
+  background: var(--color-neutral);
+  box-shadow: var(--shadow-inset-hover);
+}
+
+/* ---------- 5. Header: Astryx TopNav ---------- */
+.site-header,
+.site-header.is-on-dark {
+  --header-text: var(--color-text-primary);
+  --header-muted: var(--color-text-secondary);
+  --hairline: var(--color-border);
+  background: var(--color-background-surface);
+  border-bottom: var(--border-width) solid var(--color-border);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.site-header .progress__bar,
+.site-header.is-on-dark .progress__bar { background: var(--color-accent); }
+
+@media (min-width: 981px) {
+  .site-header .nav {
+    gap: var(--spacing-1);
+    padding: var(--spacing-1);
+    border-radius: var(--radius-element);
+    background: var(--color-neutral);
+  }
+  .site-header .nav__link,
+  .site-header .nav__link:hover,
+  .site-header .nav__link.is-active,
+  .site-header .nav__link.is-current {
+    align-items: center;
+    padding: 0 var(--spacing-3);
+    min-height: var(--size-element-sm);
+    border-radius: var(--radius-inner);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0;
+  }
+  .site-header .nav__link::before { display: none; }
+  .site-header .nav__link::after { display: none; }
+  .site-header .nav__link:hover { color: var(--color-text-primary); background: var(--color-overlay-hover); }
+  .site-header .nav__link.is-active,
+  .site-header .nav__link.is-current {
+    color: var(--color-text-primary);
+    background: var(--color-background-surface);
+    box-shadow: var(--shadow-low);
+  }
+}
+
+/* Header call to action: a plain primary Button */
+.site-header .btn--header,
+.site-header .btn--header:hover {
+  margin-left: var(--spacing-3);
+  padding: 0 var(--spacing-3) 0 var(--spacing-4);
+  gap: var(--spacing-1-5);
+  min-height: var(--size-element-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+.site-header .btn--header .ico,
+.site-header:not(.is-on-dark) .btn--header .ico,
+[data-theme="dark"] .site-header:not(.is-on-dark) .btn--header .ico {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-on-accent);
+  transform: none;
+}
+.site-header .btn--resume,
+.site-header .btn--resume:hover { color: var(--color-text-primary); text-decoration-color: var(--color-border-emphasized); }
+
+/* ---------- 6. Hero: Astryx dark mode surface ---------- */
+.hero__bg { background: var(--color-background-body); }
+.hero { background: var(--color-background-body); color: var(--color-text-primary); }
+.hero .hero__title {
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.hero .hero__lede,
+.hero .hero__kicker { color: var(--color-text-secondary); }
+.hero--ed .hero__title,
+.hero--ed .hero__title em { color: var(--color-text-primary); }
+.hero--ed .hero__title em,
+.hero .hero__accent {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: inherit;
+  color: var(--color-text-accent);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.hero--ed .hero__title {
+  font-size: clamp(2.75rem, 6vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.hero__facts { color: var(--color-text-primary); }
+.flag__brand {
+  font-family: var(--font-family-heading);
+  font-style: normal;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+}
+
+/* ---------- 7. Surfaces: Astryx Card ---------- */
+.exp,
+.how-principle,
+.how-block,
+.how-step,
+.brief,
+.glance,
+.tools-card,
+.path,
+.edu,
+.craft__tile,
+.early,
+.achievement,
+.toolkit__grid > *,
+.pm__shell {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-card);
+  box-shadow: none;
+}
+.exp.is-open,
+.exp:hover,
+.how-principle:hover,
+.path:hover {
+  box-shadow: var(--shadow-low);
+}
+.path--dark { background: var(--color-background-card); }
+
+/* Key achievement callout: Astryx info Banner */
+.achievement,
+[data-theme="dark"] .achievement {
+  background: var(--color-background-blue);
+  border-color: transparent;
+  border-left: 3px solid var(--color-border-info);
+}
+.achievement__icon,
+[data-theme="dark"] .achievement__icon {
+  border-radius: var(--radius-element);
+  background: var(--color-background-card);
+  color: var(--color-icon-accent);
+}
+.achievement__label,
+[data-theme="dark"] .achievement__label { color: var(--color-text-blue); }
+
+.flag__media,
+.flag__media--type {
+  border-radius: var(--radius-container);
+  background-color: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border);
+}
+.flag__stat strong { color: var(--color-text-primary); }
+
+/* ---------- 8. Badges & tokens ---------- */
+.exp__now,
+[data-theme="dark"] .exp__now,
+.how-proof__label,
+[data-theme="dark"] .how-proof__label,
+.skill--ai h3::after,
+#skills .skill--ai h3::after {
+  border-radius: var(--radius-full);
+  background: var(--color-background-blue);
+  color: var(--color-text-blue);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+}
+
+.exp__pills > *,
+.pills > *,
+.flag__note {
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--color-background-gray);
+  color: var(--color-text-gray);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.exp__metric strong,
+[data-theme="dark"] .exp__metric strong,
+.how-principle__num,
+[data-theme="dark"] .how-principle__num,
+.how-step__num,
+[data-theme="dark"] .how-step__num,
+.how-step__out::before,
+.how-ai .ico,
+.pj-step__num { color: var(--color-text-accent); }
+
+.meter__fill,
+[data-theme="dark"] .meter__fill { background: var(--color-accent); }
+#skills .skill--ai { border-top-color: var(--color-accent); }
+
+/* ---------- 9. Sections ---------- */
+.section--tint { background: var(--color-background-surface); }
+.section-head__link,
+a.section-head__link { color: var(--color-text-accent); }
+
+/* ---------- 10. Contact + forms: Astryx TextInput / Selector ---------- */
+.contact { background: var(--color-background-body); }
+.contact::before,
+.contact__glow { opacity: 0.35; }
+.field label { font-size: var(--font-size-base); font-weight: var(--font-weight-medium); color: var(--color-text-primary); }
+.field input,
+.field select,
+.field textarea {
+  min-height: var(--size-element-lg);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-element);
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-base);
+  box-shadow: none;
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover { border-color: var(--color-text-secondary); }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-inset-selected);
+  outline: none;
+}
+.field select option { background: var(--color-background-popover); color: var(--color-text-primary); }
+
+.site-footer { background: var(--color-background-body); color: var(--color-text-secondary); border-top: var(--border-width) solid var(--color-border); }
+
+/* ---------- 11. Overlays ---------- */
+.toast,
+.to-top {
+  border-radius: var(--radius-full);
+  background: var(--color-background-inverted);
+  color: var(--color-background-surface);
+  box-shadow: var(--shadow-high);
+}
+.project-modal::backdrop { background: var(--color-overlay); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active { transform: none; }
+}
+
+/* Over the dark hero the masthead takes the hero's dark body colour */
+.site-header.is-on-dark { background: var(--color-background-body); }
+
+@media (max-width: 640px) {
+  .hero--ed .hero__title { font-size: clamp(2.25rem, 10vw, 2.75rem); }
+  .hero--ed .hero__title em { white-space: normal; }
+}
+
+/* =========================================================
+   12. Design-skill pass (unslop + Hallmark)
+   Overrides the Astryx layer above where the two skills
+   disagree with it. The HTML pass removed the eyebrows, the
+   accented headline words, the middle-dot meta strings, the
+   arrows glued to buttons and the principle ordinals.
+   ========================================================= */
+
+/* Type: no tracked capitals on small labels (Hallmark 67, unslop type) */
+body *:not(svg):not(svg *) { text-transform: none !important; }
+.hero__facts dt,
+.flag__rows dt,
+.glance dt,
+.path__kicker,
+.achievement__label,
+.how-proof__label,
+.how-block__title,
+.education__title,
+.contact__copy-label,
+.exp__now,
+.exp__what,
+.arc__years,
+.timeline__divider span,
+.toolkit__head,
+.tools-card h3,
+.tool__row h4 { letter-spacing: 0 !important; }
+
+/* Headings: weight carries less, size carries hierarchy */
+.hero .hero__title,
+.hero--ed .hero__title {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.flag__brand { font-weight: var(--font-weight-semibold); }
+
+/* Labels read as quiet text, not pills (unslop components, Hallmark 54) */
+.how-proof__label,
+[data-theme="dark"] .how-proof__label {
+  display: inline;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  color: var(--color-text-primary);
+  font-size: inherit;
+  font-weight: var(--font-weight-semibold);
+}
+.exp__now,
+[data-theme="dark"] .exp__now {
+  padding: 1px var(--spacing-1-5);
+  border-radius: var(--radius-inner);
+  background: var(--color-background-gray);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+#skills .skill--ai h3::after,
+.skill--ai h3::after {
+  padding: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+.path__kicker,
+.how-block__title,
+.education__title,
+.achievement__label,
+.exp__what,
+.flag__rows dt,
+.hero__facts dt,
+.glance dt,
+.contact__copy-label {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+.path__kicker,
+.how-block__title { color: var(--color-text-primary); font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); }
+
+/* The key achievement sits inside the role card: no second box (Hallmark 4, 3) */
+.achievement,
+[data-theme="dark"] .achievement {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.achievement__icon,
+[data-theme="dark"] .achievement__icon { background: var(--color-background-blue); }
+.achievement__label,
+[data-theme="dark"] .achievement__label { display: block; margin-bottom: var(--spacing-1); color: var(--color-text-secondary); }
+
+/* An NDA note is a sentence, not a tag */
+.flag__note {
+  padding: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Reel captions: client in weight, project in secondary text */
+.reel__cap b { font-weight: var(--font-weight-semibold); }
+
+/* Actions on the marketing bands are 44px tall (unslop buttons, Hallmark 39b) */
+.hero .btn,
+.contact .btn,
+.pj-form-wrap .btn,
+.flagships .btn,
+.split-head__cta {
+  min-height: 44px;
+  padding: 0 var(--spacing-5);
+  font-size: var(--font-size-lg);
+}
+
+/* Hover only where something is clickable (Hallmark 11) */
+.how-principle:hover,
+.path:hover { box-shadow: none; }
+
+/* Flagship meta now follows its heading */
+.flag__index {
+  margin: var(--spacing-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+}
+.flag__text h3 + .flag__index + * { margin-top: var(--spacing-6); }
+
+/* Labels on dark cards are text, not accent */
+.path--dark .path__kicker,
+.path .path__kicker { color: var(--color-text-primary); }
+
+/* The glance list inside the dark card: rows on hairlines, not a second card */
+.glance,
+.path--dark .glance {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Step outputs: a label, not an arrow glyph (Hallmark 63) */
+.how-step__out::before,
+[data-theme="dark"] .how-step__out::before { content: "Output: "; color: var(--color-text-secondary); }
+
+/* Small section labels inside cards: no tracking */
+.exp__what h3,
+.tools-card h4 { letter-spacing: 0 !important; font-size: var(--font-size-base); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); }
+
+/* Every selector the base stylesheets letter-space at 0.03em or more, reset
+   (Hallmark 67). Generated from styles.css, case.css and ai-first.css. */
+#skills .skill--ai h3::after,
+.achievement__label,
+.af-benefit__kicker,
+.af-cell-label,
+.af-guards__title,
+.af-kicker,
+.af-shape__head,
+.af-shape__head small,
+.af-shift__row span,
+.arc__years,
+.brand__role,
+.case-card__cta,
+.case-card__kicker,
+.case-card__tile,
+.contact__copy-label,
+.cs-aside h2,
+.cs-back,
+.cs-card__meta,
+.cs-cards__label,
+.cs-compare__badge,
+.cs-compare__head span,
+.cs-compare__tag,
+.cs-facts dt,
+.cs-kicker,
+.cs-lane__title,
+.cs-next__label,
+.cs-outcome__label,
+.cs-related h2,
+.cs-section .flow__label,
+.cs-section__kicker,
+.cs-stats dt,
+.cta-band__kicker,
+.education__title,
+.exp__content h3,
+.exp__now,
+.eyebrow,
+.field label,
+.flag__rows dt,
+.flow__exception .flow__path-title span,
+.glance dt,
+.hero__card-title,
+.hero__facts dt,
+.hero__kicker,
+.hero__now small,
+.hero__rotate-label,
+.hero__stat dt,
+.how-block__title,
+.how-principle__num,
+.how-proof__label,
+.marquee__label,
+.marquee__track span,
+.palette__group,
+.path__kicker,
+.pj-title,
+.pm__kicker,
+.pm__meta dt,
+.pm__section h3,
+.process__num,
+.process__panel h4,
+.skill__tag,
+.stage__label,
+.timeline__divider span,
+.tool__pct[data-label],
+.tools-card h4,
+.work-card__client,
+.work-card__tag { letter-spacing: 0 !important; text-transform: none !important; }

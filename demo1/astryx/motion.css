@@ -1,0 +1,99 @@
+/* =========================================================
+   Demo 1 — depth and motion
+   Loaded after astryx-theme.css. One curve for everything
+   (unslop: cubic-bezier(0.22, 1, 0.36, 1)); only transform and
+   opacity move. Depth comes from perspective and shadow, never
+   glow. Nothing moves on scroll after it has arrived, nothing
+   loops except the reel that already did, and every effect stops
+   under prefers-reduced-motion.
+   ========================================================= */
+
+:root {
+  --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-enter: 640ms;
+  --m-hover: 160ms;
+}
+
+/* ---------- Entrances: one short fade and rise ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity var(--m-enter) var(--m-ease), transform var(--m-enter) var(--m-ease);
+  transition-delay: var(--i, 0ms);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* The hero arrives in order: headline, intro, actions, facts */
+.js .hero .reveal { transition-duration: 760ms; }
+.js .hero .hero__title { --i: 60ms; }
+.js .hero .hero__lede { --i: 140ms; }
+.js .hero .hero__cta { --i: 220ms; }
+.js .hero .hero__facts { --i: 320ms; }
+
+/* ---------- The work reel: a table of screens in perspective ---------- */
+.reel-stage {
+  perspective: 1600px;
+  perspective-origin: 50% 0%;
+  overflow: hidden;
+  padding: 8px 0 24px;
+}
+.js .reel-stage .reel.reveal,
+.reel-stage .reel {
+  transform-origin: 50% 0%;
+  transform: rotateX(var(--reel-tilt, 14deg)) scale(1.06);
+  transition: transform 1100ms var(--m-ease), opacity 700ms var(--m-ease);
+  will-change: transform;
+}
+.js .reel-stage .reel.reveal:not(.is-visible) {
+  opacity: 0;
+  transform: rotateX(32deg) translate3d(0, 48px, -120px) scale(1.06);
+}
+.reel-stage .reel__tile {
+  box-shadow: 0 1px 2px rgba(10, 19, 23, 0.06), 0 16px 32px -20px rgba(10, 19, 23, 0.35);
+  transition: transform var(--m-hover) var(--m-ease), box-shadow var(--m-hover) var(--m-ease);
+}
+.reel-stage .reel__tile:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 2px 4px rgba(10, 19, 23, 0.08), 0 22px 40px -20px rgba(10, 19, 23, 0.45);
+}
+
+/* ---------- Flagship screens answer the pointer ---------- */
+.flag__media[data-tilt],
+.cs-cover[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  box-shadow:
+    0 1px 2px rgba(10, 19, 23, 0.06),
+    calc(var(--tilt-y-n, 0) * -14px) calc(18px + var(--tilt-x-n, 0) * 10px) 44px -22px rgba(10, 19, 23, 0.42);
+  will-change: transform;
+}
+.flag__media[data-tilt] > * { transform: translateZ(0.01px); }
+.cs-cover[data-tilt] { box-shadow: none; }
+.cs-cover[data-tilt] img { box-shadow: 0 1px 2px rgba(10, 19, 23, 0.06), calc(var(--tilt-y-n, 0) * -10px) calc(16px + var(--tilt-x-n, 0) * 8px) 40px -24px rgba(10, 19, 23, 0.4); }
+
+/* ---------- Experience cards open smoothly ---------- */
+.exp__panel { transition: grid-template-rows 420ms var(--m-ease); }
+.exp__chev { transition: transform 320ms var(--m-ease); }
+.exp { transition: box-shadow var(--m-hover) var(--m-ease), border-color var(--m-hover) var(--m-ease); }
+
+/* ---------- Controls ---------- */
+.btn,
+.nav__link,
+.icon-btn { transition: background-color var(--m-hover) var(--m-ease), color var(--m-hover) var(--m-ease), box-shadow var(--m-hover) var(--m-ease), transform 120ms var(--m-ease); }
+.btn:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .js .reel-stage .reel.reveal:not(.is-visible) { opacity: 1; transform: none; transition: none; }
+  .reel-stage .reel,
+  .js .reel-stage .reel.reveal { transition: none; }
+  .reel-stage .reel__tile:hover { transform: none; }
+  .flag__media[data-tilt],
+  .cs-cover[data-tilt] { transform: none; }
+  .btn:active { transform: none; }
+}
+
+/* Phones: a gentler plane, no pointer tilt */
+@media (max-width: 760px), (hover: none) {
+  .reel-stage { --reel-tilt: 10deg; }
+}

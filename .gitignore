@@ -2,3 +2,6 @@ server.log
 .preview/
 .DS_Store
 _backup-*/
+
+# Local reference copies of third-party design systems
+design-systems/

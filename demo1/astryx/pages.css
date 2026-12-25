@@ -1,0 +1,168 @@
+/* =========================================================
+   Demo 1 — inner pages on Astryx
+   Case studies, the case-study index, the logo archive, the
+   AI-first process page and the project brief page. Loaded after
+   astryx-theme.css, which already maps the shared variables these
+   pages use (--text, --muted, --mint, --surface ...) onto Astryx
+   tokens. This file fixes what case.css and ai-first.css style on
+   their own: tracked caps labels, side stripes, serif accents.
+   Same design-skill rules as the homepage (unslop + Hallmark).
+   ========================================================= */
+
+/* ---------- Small labels: sentence case, no tracking (Hallmark 67) ---------- */
+.cs-back,
+.cs-facts dt,
+.cs-stats dt,
+.cs-outcome__label,
+.cs-aside h2,
+.cs-next__label,
+.cs-cards__label,
+.cs-related h2,
+.cs-card__meta,
+.cs-compare__tag,
+.cs-compare__badge,
+.cs-compare__head span,
+.cs-lane__title,
+.case-card__cta,
+.case-card__tile,
+.af-kicker,
+.af-benefit__kicker,
+.af-cell-label,
+.af-guards__title,
+.af-shape__head,
+.af-shape__head small,
+.af-shift__row span,
+.rmc__date,
+.rmc__by,
+.rmc__headline {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.cs-facts dt,
+.cs-stats dt,
+.cs-aside h2,
+.cs-next__label,
+.cs-cards__label,
+.cs-related h2,
+.af-kicker,
+.af-benefit__kicker,
+.af-cell-label,
+.af-guards__title {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+.cs-card__meta { font-size: var(--font-size-base); color: var(--color-text-secondary); }
+
+/* ---------- Case-study hero ---------- */
+.cs-hero { background: var(--color-background-body); }
+.cs-back {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-accent);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--m-hover, 160ms) var(--m-ease, ease);
+}
+.cs-back:hover { color: var(--color-text-accent); text-decoration-color: currentColor; }
+.cs-title {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+}
+.cs-lede { color: var(--color-text-secondary); }
+
+/* Outcome: an info banner, no side stripe (Hallmark 3) */
+.cs-outcome {
+  border: 0;
+  border-radius: var(--radius-container);
+  background: var(--color-background-blue);
+}
+.cs-outcome__label {
+  display: block;
+  margin-bottom: var(--spacing-1);
+  color: var(--color-text-blue);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+.cs-outcome .achievement__icon { background: var(--color-background-card); color: var(--color-icon-accent); }
+
+.cs-facts {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-card);
+}
+.cs-facts dd { color: var(--color-text-primary); }
+
+/* Cover image: the one large visual, framed like the flagships */
+.cs-cover img {
+  border-radius: var(--radius-container);
+  border: var(--border-width) solid var(--color-border);
+}
+
+/* ---------- Reading column ---------- */
+.cs-section h2,
+.cs-body h2 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.02em;
+}
+.cs-section h2 em,
+.cs-body h2 em,
+.cs-title em { font-family: inherit; font-style: normal; color: inherit; }
+.cs-section a,
+.cs-body p a { color: var(--color-text-accent); }
+
+.cs-toc a { border-radius: var(--radius-inner); }
+.cs-toc a.is-active,
+.cs-toc a[aria-current="true"] { color: var(--color-text-primary); background: var(--color-background-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
+
+.cs-figure img,
+.cs-figure video { border-radius: var(--radius-container); border: var(--border-width) solid var(--color-border); }
+.cs-figure figcaption { color: var(--color-text-secondary); font-size: var(--font-size-base); }
+
+/* ---------- Next case study ---------- */
+.cs-next { background: var(--color-background-surface); border-top: var(--border-width) solid var(--color-border); border-bottom: var(--border-width) solid var(--color-border); }
+.cs-next__label { margin-bottom: var(--spacing-1); }
+.cs-next__link { font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--color-text-primary); }
+.cs-next__link:hover { color: var(--color-text-accent); }
+
+/* ---------- Cards (related work, case-study index, logo archive) ---------- */
+.cs-card,
+.case-card,
+.logo-tile {
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-card);
+  box-shadow: none;
+  transition: box-shadow var(--m-hover, 160ms) var(--m-ease, ease), border-color var(--m-hover, 160ms) var(--m-ease, ease);
+}
+.cs-card:hover,
+.case-card:hover,
+.logo-tile:hover { border-color: var(--color-border-emphasized); box-shadow: var(--shadow-low); }
+.cs-card img,
+.case-card img { border-radius: var(--radius-element); }
+
+/* ---------- Comparison and AI-first page ---------- */
+.cs-compare,
+.af-stage,
+.af-shift { border-radius: var(--radius-container); }
+.cs-compare__badge,
+.cs-compare__tag {
+  padding: 1px var(--spacing-1-5);
+  border-radius: var(--radius-inner);
+  background: var(--color-background-gray);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- Closing band ---------- */
+.cta-band { color-scheme: dark; background: var(--color-background-body); }
+.cta-band h2 { font-weight: var(--font-weight-semibold); }
+.cta-band h2 em { font-family: inherit; font-style: normal; color: inherit; }
