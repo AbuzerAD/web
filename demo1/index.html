@@ -37,7 +37,16 @@
 <link rel="stylesheet" href="astryx/tokens.css" />
 <link rel="stylesheet" href="astryx/astryx-theme.css" />
 <link rel="stylesheet" href="astryx/motion.css" />
+<link rel="stylesheet" href="astryx/topics.css" />
 <script>document.documentElement.classList.replace("no-js", "js");</script>
+<script>
+/* Old one-page links (index.html#contact and so on) land on the new topic page */
+(function () {
+  var map = {"work": "work.html", "hire": "about.html", "skills": "about.html#skills", "craft": "craft.html", "experience": "experience.html", "process": "approach.html", "contact": "contact.html"};
+  var id = location.hash.slice(1);
+  if (map[id]) location.replace(map[id]);
+})();
+</script>
 </head>
 <body>
 
@@ -83,7 +92,7 @@
 <header class="site-header">
   <div class="container header__inner">
     <div class="progress" aria-hidden="true"><span class="progress__bar" id="progress-bar"></span></div>
-    <a class="brand" href="#home" aria-label="Abuzer Ditta Product Designer — home">
+    <a class="brand" href="index.html" aria-label="Abuzer Ditta Product Designer — home">
       <svg class="brand__mark" viewBox="0 0 65.46 18.6" aria-hidden="true" role="img" aria-label="Abuzer">
         <path class="cls-1" d="M18.52,4.06h2.34l1.99,10.35h-1.94l-.38-2.28h-1.64l-.4,2.28h-1.98l2.01-10.35ZM20.32,10.84l-.63-4.17-.61,4.17h1.24Z" fill="#003049"/>
         <path class="cls-1" d="M25.71,13.87v.55h-1.93V4.06h1.93v3.52c.47-.43,1.02-.68,1.57-.68,1.2,0,1.6,1.18,1.6,2.31v2.89c0,1.41-.52,2.44-1.66,2.44-.54,0-1.06-.28-1.51-.68ZM26.95,12.18v-3.09c0-.54-.13-.97-.56-.97-.26,0-.49.13-.68.28v4.63c.19.14.42.23.67.23.46,0,.58-.47.58-1.07Z" fill="#003049"/>
@@ -100,19 +109,19 @@
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="#work" class="nav__link">Work</a>
-      <a href="#hire" class="nav__link">About</a>
-      <a href="#craft" class="nav__link">Craft</a>
-      <a href="#experience" class="nav__link">Experience</a>
-      <a href="#process" class="nav__link">Approach</a>
-      <a href="#contact" class="nav__link">Contact</a>
+      <a href="work.html" class="nav__link">Work</a>
+      <a href="about.html" class="nav__link">About</a>
+      <a href="craft.html" class="nav__link">Craft</a>
+      <a href="experience.html" class="nav__link">Experience</a>
+      <a href="approach.html" class="nav__link">Approach</a>
+      <a href="contact.html" class="nav__link">Contact</a>
     </nav>
 
     <div class="header__actions">
       <a class="btn btn--sm btn--ghost btn--resume" href="../assets/Abuzer-Ditta-Resume.pdf" download>
         <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume
       </a>
-      <a class="btn btn--sm btn--header" href="#contact">Get in touch</a>
+      <a class="btn btn--sm btn--header" href="contact.html">Get in touch</a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -121,8 +130,6 @@
 </header>
 
 <main id="main">
-
-  <!-- ============ HERO ============ -->
   <section class="hero hero--ed" id="home">
     <div class="hero__bg" aria-hidden="true">
       <span class="hero__glow" id="hero-glow"></span>
@@ -137,7 +144,7 @@
           analytics at Ford, and I build AI into how I research, prototype and design.
         </p>
         <div class="hero__cta reveal">
-          <a class="btn btn--mint" href="#work">View flagship work</a>
+          <a class="btn btn--mint" href="work.html">View flagship work</a>
           <a class="btn btn--ghost" href="../assets/Abuzer-Ditta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg><span>Resume</span></a>
         </div>
       </div>
@@ -151,126 +158,10 @@
     </div>
   </section>
 
-  <!-- ============ WORK ============ -->
-  <section class="section flagships" id="work">
+  <section class="section home-intro" id="intro" aria-labelledby="intro-title">
     <div class="container">
       <header class="section-head reveal">
-        <h2>Three products. Three very different problems.</h2>
-        <p class="section-lede">
-          Enterprise decision tools at Ford, a delivery platform that Careem built on, and a data-dense B2B dashboard.
-        </p>
-      </header>
-
-      <article class="flag reveal">
-        <div class="flag__text">
-          <h3>Supply-chain decision tools for Material Planning &amp; Logistics</h3>
-          <p class="flag__index">Ford Motor Company, 2022 to now</p>
-          <dl class="flag__rows">
-            <div><dt>Research</dt><dd>Worked alongside analysts to map how pricing, freight and compliance decisions really get made, before designing a single screen.</dd></div>
-            <div><dt>Design</dt><dd>Redesigned the Supplier Price Texturing app with stronger filtering, sorting and bulk edits, and shaped USMCA trade-study tools.</dd></div>
-            <div><dt>Outcome</dt><dd>Task completion 200% faster. A manual catalog migration plan became an automated strategy platform in four months.</dd></div>
-          </dl>
-          <p class="flag__note">Work under NDA. A walkthrough is available on request.</p>
-        </div>
-        <div class="flag__media flag__media--type" aria-hidden="true">
-          <span class="flag__brand">Ford</span>
-          <div class="flag__stats">
-            <div class="flag__stat"><strong>200%</strong><span>faster task completion</span></div>
-            <div class="flag__stat"><strong>4 mo</strong><span>from manual plan to automated platform</span></div>
-          </div>
-        </div>
-      </article>
-
-      <article class="flag flag--rev reveal">
-        <div class="flag__text">
-          <h3>A restaurant platform that became Careem NOW</h3>
-          <p class="flag__index">Careem, from RoundMenu to Careem NOW</p>
-          <dl class="flag__rows">
-            <div><dt>Built</dt><dd>Designed RoundMenu end to end: the iOS and Android apps, booking, ordering and the web platform.</dd></div>
-            <div><dt>Milestone</dt><dd>Careem, the Middle East's first tech unicorn, acquired the business and carried the experience into Careem NOW.</dd></div>
-            <div><dt>Scale</dt><dd>Designed the Careem NOW merchant dashboard and account management. Uber acquired Careem in 2020.</dd></div>
-          </dl>
-          <div class="flag__links">
-            <a class="flag__link" href="work/careem-now-merchant.html">Merchant dashboard</a>
-            <a class="flag__link" href="work/roundmenu-ios.html">RoundMenu delivery &amp; dine out</a>
-          </div>
-        </div>
-        <a class="flag__media" href="work/careem-now-merchant.html" tabindex="-1" aria-hidden="true">
-          <img src="../assets/work/careem-now-merchant.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async" />
-        </a>
-      </article>
-
-      <article class="flag reveal">
-        <div class="flag__text">
-          <h3>Turning scattered spreadsheets into one decision dashboard</h3>
-          <p class="flag__index">HYKE, distributor platform</p>
-          <dl class="flag__rows">
-            <div><dt>Problem</dt><dd>Distributors tracked brand share, incentives and pre-booking across scattered spreadsheet views.</dd></div>
-            <div><dt>Design</dt><dd>Information architecture, a KPI and chart system, tabular reporting with filters and exports, and a component library for handoff.</dd></div>
-            <div><dt>Outcome</dt><dd>One calm, scannable dashboard distributors could read and act on.</dd></div>
-          </dl>
-          <div class="flag__links">
-            <a class="flag__link" href="work/hyke-distributor.html">Read the case study</a>
-          </div>
-        </div>
-        <a class="flag__media" href="work/hyke-distributor.html" tabindex="-1" aria-hidden="true">
-          <img src="../assets/work/hyke-distributor.jpg" alt="" width="808" height="632" loading="lazy" decoding="async" />
-        </a>
-      </article>
-
-      <div class="more-work__head reveal">
-        <h3>More work</h3>
-        <a class="section-head__link" href="work/index.html">All 16 case studies</a>
-      </div>
-    </div>
-    <div class="reel reveal" aria-label="More projects">
-      <div class="reel__row reel__row--a">
-        <div class="reel__track">
-          <a class="reel__tile" href="work/hyke-distributor.html" style="--ar:613/480"><img src="../assets/hero/hyke-distributor.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>HYKE</b> Distributor dashboard</span></a>
-          <a class="reel__tile" href="work/roundmenu-ios.html" style="--ar:613/480"><img src="../assets/hero/roundmenu-ios.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> iOS app</span></a>
-          <a class="reel__tile" href="work/careem-now-merchant.html" style="--ar:768/480"><img src="../assets/hero/careem-now-merchant.jpg" alt="" width="768" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Careem NOW</b> Merchant dashboard</span></a>
-          <a class="reel__tile" href="work/ptmode.html" style="--ar:613/480"><img src="../assets/hero/ptmode.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>PT Mode</b> Trainer platform</span></a>
-          <a class="reel__tile" href="work/elgrocer.html" style="--ar:613/480"><img src="../assets/hero/elgrocer.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>elGrocer</b> Grocery app</span></a>
-          <a class="reel__tile" href="work/laimoon.html" style="--ar:827/480"><img src="../assets/hero/laimoon.jpg" alt="" width="827" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Laimoon</b> Jobs platform</span></a>
-          <a class="reel__tile" href="work/you-got-a-gift.html" style="--ar:613/480"><img src="../assets/hero/you-got-a-gift.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>You Got a Gift</b> eGift cards</span></a>
-          <a class="reel__tile" href="work/hyke-distributor.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/hyke-distributor.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>HYKE</b> Distributor dashboard</span></a>
-          <a class="reel__tile" href="work/roundmenu-ios.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/roundmenu-ios.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> iOS app</span></a>
-          <a class="reel__tile" href="work/careem-now-merchant.html" aria-hidden="true" tabindex="-1" style="--ar:768/480"><img src="../assets/hero/careem-now-merchant.jpg" alt="" width="768" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Careem NOW</b> Merchant dashboard</span></a>
-          <a class="reel__tile" href="work/ptmode.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/ptmode.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>PT Mode</b> Trainer platform</span></a>
-          <a class="reel__tile" href="work/elgrocer.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/elgrocer.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>elGrocer</b> Grocery app</span></a>
-          <a class="reel__tile" href="work/laimoon.html" aria-hidden="true" tabindex="-1" style="--ar:827/480"><img src="../assets/hero/laimoon.jpg" alt="" width="827" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Laimoon</b> Jobs platform</span></a>
-          <a class="reel__tile" href="work/you-got-a-gift.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/you-got-a-gift.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>You Got a Gift</b> eGift cards</span></a>
-        </div>
-      </div>
-      <div class="reel__row reel__row--b">
-        <div class="reel__track">
-          <a class="reel__tile" href="work/space-corp-okr.html" style="--ar:613/480"><img src="../assets/hero/space-corp-okr.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Space Corp</b> OKR dashboard</span></a>
-          <a class="reel__tile" href="work/roundmenu-ios.html" style="--ar:812/480"><img src="../assets/hero/roundmenu-ios-gallery-3.jpg" alt="" width="812" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> iOS app</span></a>
-          <a class="reel__tile" href="work/hyke-rewards.html" style="--ar:613/480"><img src="../assets/hero/hyke-rewards.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>HYKE Rewards</b> Identity</span></a>
-          <a class="reel__tile" href="work/careem-now-account.html" style="--ar:531/480"><img src="../assets/hero/careem-now-account.jpg" alt="" width="531" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Careem NOW</b> Account management</span></a>
-          <a class="reel__tile" href="work/roundmenu-order.html" style="--ar:613/480"><img src="../assets/hero/roundmenu-order.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> Order online</span></a>
-          <a class="reel__tile" href="work/silicon.html" style="--ar:640/480"><img src="../assets/hero/silicon.jpg" alt="" width="640" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Silicon</b> Logo design</span></a>
-          <a class="reel__tile" href="work/wyndy.html" style="--ar:539/480"><img src="../assets/hero/wyndy.jpg" alt="" width="539" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Wyndy</b> Service platform</span></a>
-          <a class="reel__tile" href="work/roundmenu-green.html" style="--ar:613/480"><img src="../assets/hero/roundmenu-green.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> Visual refresh</span></a>
-          <a class="reel__tile" href="work/space-corp-okr.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/space-corp-okr.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Space Corp</b> OKR dashboard</span></a>
-          <a class="reel__tile" href="work/roundmenu-ios.html" aria-hidden="true" tabindex="-1" style="--ar:812/480"><img src="../assets/hero/roundmenu-ios-gallery-3.jpg" alt="" width="812" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> iOS app</span></a>
-          <a class="reel__tile" href="work/hyke-rewards.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/hyke-rewards.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>HYKE Rewards</b> Identity</span></a>
-          <a class="reel__tile" href="work/careem-now-account.html" aria-hidden="true" tabindex="-1" style="--ar:531/480"><img src="../assets/hero/careem-now-account.jpg" alt="" width="531" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Careem NOW</b> Account management</span></a>
-          <a class="reel__tile" href="work/roundmenu-order.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/roundmenu-order.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> Order online</span></a>
-          <a class="reel__tile" href="work/silicon.html" aria-hidden="true" tabindex="-1" style="--ar:640/480"><img src="../assets/hero/silicon.jpg" alt="" width="640" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Silicon</b> Logo design</span></a>
-          <a class="reel__tile" href="work/wyndy.html" aria-hidden="true" tabindex="-1" style="--ar:539/480"><img src="../assets/hero/wyndy.jpg" alt="" width="539" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>Wyndy</b> Service platform</span></a>
-          <a class="reel__tile" href="work/roundmenu-green.html" aria-hidden="true" tabindex="-1" style="--ar:613/480"><img src="../assets/hero/roundmenu-green.jpg" alt="" width="613" height="480" loading="lazy" decoding="async" /><span class="reel__cap"><b>RoundMenu</b> Visual refresh</span></a>
-        </div>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- ============ WHY HIRE ME ============ -->
-  <section class="section section--tint" id="hire">
-    <div class="container">
-      <header class="section-head reveal">
-        <h2>From the first logo to research-led product design.</h2>
+        <h2 id="intro-title">From the first logo to research-led product design.</h2>
         <p class="section-lede">
           Twenty years across Karachi, Dubai and Detroit. Each chapter added a layer, and none of them was left behind.
         </p>
@@ -285,471 +176,46 @@
         <li class="arc__item arc__item--now"><span class="arc__years">Today</span><h3>AI-native</h3><p>AI in research synthesis and prototyping. Judgement decides what ships.</p></li>
       </ol>
 
-      <div class="paths">
-        <article class="path reveal">
-          <p class="path__kicker">What I bring</p>
-          <h3>From first question to shipped product</h3>
-          <ul class="path__list">
-            <li><strong>End-to-end ownership.</strong> Discovery, flows, high-fidelity UI, prototyping and build quality.</li>
-            <li><strong>Enterprise and data products.</strong> Analytics, supply-chain, pricing and operations tools at Ford.</li>
-            <li><strong>Consumer scale.</strong> Careem NOW and RoundMenu across iOS, Android and web.</li>
-            <li><strong>Design systems.</strong> Components and standards that let teams ship consistently, faster.</li>
-            <li><strong>Brand craft.</strong> Twenty years of identity and visual design behind every interface.</li>
-            <li><strong>AI-native workflow.</strong> AI widens the options early; research and judgement decide what ships.</li>
-          </ul>
-        </article>
-
-        <article class="path path--dark reveal">
-          <p class="path__kicker">At a glance</p>
-          <h3>Open to Senior &amp; Lead roles</h3>
-          <dl class="glance">
-            <div><dt>Roles</dt><dd>Senior or Lead Product Designer</dd></div>
-            <div><dt>Type</dt><dd>Full-time, contract or contract-to-hire</dd></div>
-            <div><dt>Location</dt><dd>Dearborn, MI, remote or hybrid</dd></div>
-            <div><dt>Strongest in</dt><dd>Enterprise &amp; B2B SaaS, data-heavy products, mobile apps</dd></div>
-            <div><dt>Currently</dt><dd>Senior Product Designer, Ford Motor Company</dd></div>
-          </dl>
-          <div class="path__cta">
-            <a class="btn btn--mint" href="../assets/Abuzer-Ditta-Resume.pdf" download>
-              <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Download resume
-            </a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">
-              <svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
-            </a>
-          </div>
-        </article>
-      </div>
+      <p class="home-more reveal"><a class="section-head__link" href="about.html">More about me</a></p>
     </div>
   </section>
 
-  <!-- ============ CRAFT ============ -->
-  <section class="section craft" id="craft">
-    <div class="container">
-      <div class="split-head">
-        <header class="section-head reveal">
-          <h2>Where it started: identity work.</h2>
-          <p class="section-lede">
-            Logos and identity systems for brands across the Gulf and South Asia. That eye for type, form and detail
-            is still in every interface I design.
-          </p>
-        </header>
-        <a class="btn btn--ghost split-head__cta reveal" href="logos.html">See the full archive</a>
-      </div>
-      <ul class="craft__grid reveal">
-        <li class="craft__tile craft__tile--feature craft__tile--a"><img src="../assets/logos/26823614-Careem-Now-Scooter-icon.webp" alt="Careem NOW · Scooter icon logo" loading="lazy" decoding="async" /><span>Careem NOW scooter icon</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2199600-elGrocer.webp" alt="elGrocer logo" loading="lazy" decoding="async" /><span>elGrocer</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2030333-Graduate-Finland.webp" alt="Graduate Finland logo" loading="lazy" decoding="async" /><span>Graduate Finland</span></li>
-        <li class="craft__tile craft__tile--feature craft__tile--b"><img src="../assets/logos/991053-Emirates-NBD-50-Year-Logo.webp" alt="Emirates NBD · 50 years logo" loading="lazy" decoding="async" /><span>Emirates NBD, 50 years</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2030335-Car-Guide.webp" alt="Car Guide logo" loading="lazy" decoding="async" /><span>Car Guide</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2030332-Dramay.webp" alt="Dramay logo" loading="lazy" decoding="async" /><span>Dramay</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2011999-Avia-Prima.webp" alt="Avia Prima logo" loading="lazy" decoding="async" /><span>Avia Prima</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2011888-Keralyss.webp" alt="Keralyss logo" loading="lazy" decoding="async" /><span>Keralyss</span></li>
-        <li class="craft__tile"><img src="../assets/logos/2016404-Corbo.webp" alt="Corbo logo" loading="lazy" decoding="async" /><span>Corbo</span></li>
-        <li class="craft__tile"><img src="../assets/logos/6636795-Goldline.webp" alt="Goldline logo" loading="lazy" decoding="async" /><span>Goldline</span></li>
-        <li class="craft__tile"><img src="../assets/logos/24231975-Silicon-Logo-Design.webp" alt="Silicon logo" loading="lazy" decoding="async" /><span>Silicon</span></li>
-        <li class="craft__tile"><img src="../assets/logos/14942343-ICSCC.webp" alt="ICSCC logo" loading="lazy" decoding="async" /><span>ICSCC</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="section" id="experience">
+  <section class="section section--tint home-now" id="now" aria-labelledby="now-title">
     <div class="container">
       <header class="section-head reveal">
-        <h2>Twenty years of shipping real products.</h2>
-        <p class="section-lede">
-          Twelve roles across the US, the UAE and Pakistan. Most recent first; open a role for the detail.
-          <a class="section-head__link" href="../assets/Abuzer-Ditta-Resume.pdf" download>Download the full resume (PDF) <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg></a>
-        </p>
+        <h2 id="now-title">Senior Product Designer at Ford Motor Company</h2>
+        <p class="section-lede">Lead designer on freight analytics and supply-chain decision tools for Material Planning & Logistics.</p>
       </header>
 
-      <ol class="timeline">
-        <li class="exp exp--current is-open reveal">
-          <button class="exp__head" type="button" aria-expanded="true" aria-controls="exp-1">
-            <span class="exp__when">
-              <span class="exp__dates">Nov 2022 – Present</span>
-              <span class="exp__dur" data-start="2022-11">4 yrs</span>
-            </span>
-            <span class="exp__title">
-              <span class="exp__role">Senior Product Designer <span class="exp__now">Current</span></span>
-              <span class="exp__org">Ford Motor Company <span class="exp__via">via Dechen Consulting</span>, Dearborn, MI, hybrid</span>
-              <span class="exp__summary">Lead designer on freight analytics and supply-chain decision tools for Material Planning &amp; Logistics.</span>
-            </span>
-            <span class="exp__metric"><strong>200%</strong> faster task completion</span>
-            <svg class="ico exp__chev" aria-hidden="true"><use href="#i-down"/></svg>
-          </button>
-          <div class="exp__panel" id="exp-1">
-            <div class="exp__inner">
-              <div class="exp__content">
-                <div class="achievement exp__achievement">
-                  <span class="achievement__icon" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                  <p>
-                    <span class="achievement__label">Key achievement</span>
-                    Turned a manual modular catalog migration plan into an automated vehicle engineering strategy
-                    platform in four months. Stakeholders now align in one place, and reports run on demand as soon as
-                    data lands, instead of after weeks of requirement-gathering and slide-building.
-                  </p>
-                </div>
-                <div class="exp__what">
-                  <h3>What I do</h3>
-                  <ul>
-                    <li>Design decision-support tools for container management, parts follow-up, inventory and packaging optimization.</li>
-                    <li>Redesigned the Supplier Price Texturing app with better filtering, sorting and single or bulk edits, making task completion 200% faster.</li>
-                    <li>Shape USMCA study tools that help teams model trade and compliance scenarios.</li>
-                    <li>Run discovery with analysts to map how pricing, freight and compliance decisions really get made, then own the work through UI and engineering handoff.</li>
-                  </ul>
-                </div>
-                <ul class="pills exp__pills" aria-label="Focus areas"><li>Freight analytics</li><li>Supply chain data</li><li>Inventory optimization</li><li>USMCA studies</li><li>Enterprise tools</li></ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <li class="exp reveal">
-          <button class="exp__head" type="button" aria-expanded="false" aria-controls="exp-3">
-            <span class="exp__when">
-              <span class="exp__dates">Apr 2021 – Sep 2022</span>
-              <span class="exp__dur">1 yr 6 mos</span>
-            </span>
-            <span class="exp__title">
-              <span class="exp__role">Senior UI/UX Designer</span>
-              <span class="exp__org">Upstack.co <span class="exp__via">for Wyndy.com</span>, distributed team</span>
-              <span class="exp__summary">Designed the Wyndy.com product family: the platform portal and the customer and service-provider apps.</span>
-            </span>
-            <svg class="ico exp__chev" aria-hidden="true"><use href="#i-down"/></svg>
-          </button>
-          <div class="exp__panel" id="exp-3">
-            <div class="exp__inner">
-              <div class="exp__content">
-                <div class="achievement exp__achievement">
-                  <span class="achievement__icon" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                  <p>
-                    <span class="achievement__label">Key achievement</span>
-                    Kept design quality steady across concurrent workstreams on a fully distributed team, documenting
-                    decisions so remote engineers could keep building without waiting on a review.
-                  </p>
-                </div>
-                <div class="exp__what">
-                  <h3>What I did</h3>
-                  <ul>
-                    <li>Designed the Wyndy.com platform portal alongside the customer and service-provider apps, aligning flows, components and tone across all three.</li>
-                    <li>Ran the design process from problem framing and research through final UI, specs and handoff.</li>
-                    <li>Balanced product strategy with day-to-day delivery.</li>
-                    <li>Held a consistent bar through critiques, reviews and reusable patterns.</li>
-                  </ul>
-                </div>
-                <ul class="pills exp__pills" aria-label="Focus areas"><li>Product design</li><li>Design process</li><li>Design management</li><li>Responsive platforms</li></ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <li class="exp reveal">
-          <button class="exp__head" type="button" aria-expanded="false" aria-controls="exp-2">
-            <span class="exp__when">
-              <span class="exp__dates">Jul 2019 – Feb 2021</span>
-              <span class="exp__dur">1 yr 8 mos</span>
-            </span>
-            <span class="exp__title">
-              <span class="exp__role">Senior UI/UX Designer</span>
-              <span class="exp__org">Axiom Telecom, Dubai, UAE</span>
-              <span class="exp__summary">One UI language across the sales, service and account portals of a major regional mobile retailer.</span>
-            </span>
-            <span class="exp__metric"><strong>3</strong> journeys, one UI</span>
-            <svg class="ico exp__chev" aria-hidden="true"><use href="#i-down"/></svg>
-          </button>
-          <div class="exp__panel" id="exp-2">
-            <div class="exp__inner">
-              <div class="exp__content">
-                <div class="achievement exp__achievement">
-                  <span class="achievement__icon" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                  <p>
-                    <span class="achievement__label">Key achievement</span>
-                    Replaced a patchwork of web touchpoints with one UI language across sales, service and account
-                    journeys, so customers used a single product instead of a set of disconnected portals.
-                  </p>
-                </div>
-                <div class="exp__what">
-                  <h3>What I did</h3>
-                  <ul>
-                    <li>Mapped customer journeys across sales, service and account management to find where handoffs broke.</li>
-                    <li>Introduced reusable UI patterns across responsive web touchpoints.</li>
-                    <li>Ran design reviews with stakeholders and supported engineering through handoff and build.</li>
-                    <li>Balanced retail campaign deadlines with longer-term product improvements.</li>
-                  </ul>
-                </div>
-                <ul class="pills exp__pills" aria-label="Focus areas"><li>UX research</li><li>Product design</li><li>Design systems</li><li>Responsive portals</li></ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-
-        <li class="exp reveal">
-          <button class="exp__head" type="button" aria-expanded="false" aria-controls="exp-careem">
-            <span class="exp__when">
-              <span class="exp__dates">Sep 2017 – Feb 2019</span>
-              <span class="exp__dur">1 yr 6 mos</span>
-            </span>
-            <span class="exp__title">
-              <span class="exp__role">UI Designer</span>
-              <span class="exp__org">Careem, Dubai, UAE</span>
-              <span class="exp__summary">Joined Careem when it acquired RoundMenu, and designed the merchant side of Careem NOW.</span>
-            </span>
-            <span class="exp__metric"><strong>Careem NOW</strong> merchant tools</span>
-            <svg class="ico exp__chev" aria-hidden="true"><use href="#i-down"/></svg>
-          </button>
-          <div class="exp__panel" id="exp-careem">
-            <div class="exp__inner">
-              <div class="exp__content">
-                <div class="achievement exp__achievement">
-                  <span class="achievement__icon" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                  <p>
-                    <span class="achievement__label">Key achievement</span>
-                    Designed the screens where Careem NOW orders become kitchen work, on web, tablet and in Arabic, and
-                    the account management tool Careem's operations team used to run thousands of merchants.
-                  </p>
-                </div>
-                <div class="exp__what">
-                  <h3>What I did</h3>
-                  <ul>
-                    <li>Moved from RoundMenu to Careem through the acquisition in September 2017, as the platform was rebranded Careem NOW.</li>
-                    <li>Designed the merchant dashboard: order intake, self delivery, active orders with captain status and outlet controls.</li>
-                    <li>Designed the tablet, call-centre and full Arabic right-to-left versions, with training videos built into the product.</li>
-                    <li>Designed the operations dashboard for finding, managing and switching merchants on and off.</li>
-                  </ul>
-                </div>
-                <ul class="pills exp__pills" aria-label="Focus areas"><li>Careem NOW</li><li>Merchant tools</li><li>Arabic RTL</li><li>Tablet app</li></ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <li class="exp reveal">
-          <button class="exp__head" type="button" aria-expanded="false" aria-controls="exp-4">
-            <span class="exp__when">
-              <span class="exp__dates">Sep 2014 – Sep 2017</span>
-              <span class="exp__dur">3 yrs 1 mo</span>
-            </span>
-            <span class="exp__title">
-              <span class="exp__role">Lead UX/UI Designer</span>
-              <span class="exp__org">RoundMenu, Dubai Media City, UAE</span>
-              <span class="exp__summary">Designed the iOS and Android apps and the reservation website for 1,500+ restaurants.</span>
-            </span>
-            <span class="exp__metric"><strong>Acquired</strong> by Careem</span>
-            <svg class="ico exp__chev" aria-hidden="true"><use href="#i-down"/></svg>
-          </button>
-          <div class="exp__panel" id="exp-4">
-            <div class="exp__inner">
-              <div class="exp__content">
-                <div class="achievement exp__achievement">
-                  <span class="achievement__icon" aria-hidden="true"><svg class="ico"><use href="#i-trophy"/></svg></span>
-                  <p>
-                    <span class="achievement__label">Key achievement</span>
-                    Designed the apps and reservation platform end to end. Careem acquired the business in September 2017,
-                    and I moved to Careem with it as the platform became Careem NOW.
-                  </p>
-                </div>
-                <div class="exp__what">
-                  <h3>What I did</h3>
-                  <ul>
-                    <li>Shaped discovery, restaurant pages, menus, booking and ordering flows.</li>
-                    <li>Worked with the founding team on product direction and design process.</li>
-                    <li>Built the early pattern library the team reused as new features shipped.</li>
-                  </ul>
-                </div>
-                <ul class="pills exp__pills" aria-label="Focus areas"><li>Mobile apps</li><li>Web platform</li><li>Product design</li><li>Pattern library</li></ul>
-              </div>
-            </div>
-          </div>
-        </li>
-
-        <li class="timeline__divider reveal"><span>Earlier career, 2006 to 2014</span></li>
-        <li class="early reveal">
-          <ul class="early__list">
-            <li class="early__row">
-              <span class="early__when">2013 – 2014</span>
-              <span class="early__who"><strong>Creative UI/UX Designer</strong> at Lateston LLC, UAE</span>
-              <span class="early__what">Creative direction for the UAE Green Festival across digital and print.</span>
-            </li>
-            <li class="early__row">
-              <span class="early__when">2011 – 2013</span>
-              <span class="early__who"><strong>Web / Graphic Designer</strong> at XYZ Communication, Sharjah</span>
-              <span class="early__what">Company website plus online ordering and account flows, handed off in HTML/CSS.</span>
-            </li>
-            <li class="early__row">
-              <span class="early__when">2010 – 2011</span>
-              <span class="early__who"><strong>Senior Designer</strong> at Centric Source, Karachi</span>
-              <span class="early__what">Client website UI and WordPress themes; mentored and reviewed junior designers.</span>
-            </li>
-            <li class="early__row">
-              <span class="early__when">2010</span>
-              <span class="early__who"><strong>Senior Web Designer</strong> at Moneyping, Karachi</span>
-              <span class="early__what">Portal UI for a money transfer product: transaction flows, status and trust signals.</span>
-            </li>
-            <li class="early__row">
-              <span class="early__when">2008 – 2010</span>
-              <span class="early__who"><strong>Creative Designer</strong> at ITSec Pvt Ltd, Karachi</span>
-              <span class="early__what">Website, logo and marketing collateral for a security services firm.</span>
-            </li>
-            <li class="early__row">
-              <span class="early__when">2006 – 2008</span>
-              <span class="early__who"><strong>Web / Graphic Designer</strong> at Centric Source, Karachi</span>
-              <span class="early__what">Designed website templates and built them into CMS platforms.</span>
-            </li>
-            <li class="early__row">
-              <span class="early__when">Start</span>
-              <span class="early__who"><strong>Internship &amp; freelance</strong>, Karachi</span>
-              <span class="early__what">HTML/CSS sites and Flash animation for local businesses.</span>
-            </li>
+      <article class="now-card reveal">
+        <div class="now-card__main">
+          <p class="now-card__meta"><span>Nov 2022 – Present</span><span>Ford Motor Company via Dechen Consulting, Dearborn, MI, hybrid</span></p>
+          <p class="now-card__achievement"><strong>Key achievement:</strong> Turned a manual modular catalog migration plan into an automated vehicle engineering strategy platform in four months. Stakeholders now align in one place, and reports run on demand as soon as data lands, instead of after weeks of requirement-gathering and slide-building.</p>
+          <ul class="now-card__list">
+            <li>Design decision-support tools for container management, parts follow-up, inventory and packaging optimization.</li>
+            <li>Redesigned the Supplier Price Texturing app with better filtering, sorting and single or bulk edits, making task completion 200% faster.</li>
+            <li>Shape USMCA study tools that help teams model trade and compliance scenarios.</li>
           </ul>
-        </li>
-      </ol>
-
-      <div class="education reveal">
-        <h3 class="education__title">Education &amp; certifications</h3>
-        <div class="education__grid">
-          <article class="edu">
-            <h4>Bachelor of Commerce</h4>
-            <p>University of Karachi</p>
-            <span>2005</span>
-          </article>
-          <article class="edu">
-            <h4>Figma Advanced UI/UX Essentials</h4>
-            <p>Udemy</p>
-            <span>2018</span>
-          </article>
-          <article class="edu">
-            <h4>Figma Essential Training</h4>
-            <p>LinkedIn Learning</p>
-            <span>2017</span>
-          </article>
-          <article class="edu">
-            <h4>Sketch Essential &amp; Advanced</h4>
-            <p>Sketch</p>
-            <span>2014</span>
-          </article>
+          <div class="now-card__actions">
+            <a class="btn btn--mint" href="experience.html">Full experience</a>
+            <a class="btn btn--ghost" href="work.html">See the Ford work</a>
+          </div>
         </div>
-      </div>
+        <p class="now-card__stat"><strong>200%</strong><span>faster task completion</span></p>
+      </article>
     </div>
   </section>
 
-  <!-- ============ PROCESS ============ -->
-  <section class="section section--tint" id="process">
-    <div class="container">
-      <div class="split-head">
-        <header class="section-head reveal">
-          <h2>How I work.</h2>
-          <p class="section-lede">
-            Four principles, one flexible process, and how I partner with product and engineering.
-          </p>
-        </header>
-        <a class="btn btn--ghost split-head__cta reveal" href="ai-first-design.html">
-          Traditional vs AI-first process
-        </a>
-      </div>
-
-      <!-- Principles, each backed by real work -->
-      <ol class="how-principles">
-        <li class="how-principle reveal">
-          <h3>Start with the decision, not the screen</h3>
-          <p>Before any UI, I map who decides what, with which data, and where it breaks. Most "design problems" turn out to be decision problems.</p>
-          <p class="how-proof"><span class="how-proof__label">In practice:</span> At Ford, I worked with analysts to map how pricing, freight and compliance decisions really get made.</p>
-        </li>
-        <li class="how-principle reveal">
-          <h3>Measure what changes</h3>
-          <p>We agree on a success measure up front, such as time on task, errors or adoption, so we judge the design by outcome rather than taste.</p>
-          <p class="how-proof"><span class="how-proof__label">In practice:</span> The Supplier Price Texturing redesign made task completion 200% faster.</p>
-        </li>
-        <li class="how-principle reveal">
-          <h3>Design with engineering, not for it</h3>
-          <p>Engineers see the work early, feasibility shapes the design, and I stay on through build and QA rather than handing off and walking away.</p>
-          <p class="how-proof"><span class="how-proof__label">In practice:</span> At Upstack, written decision records let a remote team keep building without waiting on reviews.</p>
-        </li>
-        <li class="how-principle reveal">
-          <h3>Leave a system behind</h3>
-          <p>Every project should make the next one faster: reusable patterns, documented components and one consistent UI language.</p>
-          <p class="how-proof"><span class="how-proof__label">In practice:</span> At RoundMenu, the team reused the early pattern library I built for every new feature it shipped.</p>
-        </li>
-      </ol>
-
-      <!-- Compact process -->
-      <div class="how-block reveal">
-        <div class="how-block__head">
-          <h3 class="how-block__title">The process</h3>
-          <p class="how-block__note">Scaled to the problem: a small fix may take a day, while a new platform runs every step.</p>
-        </div>
-        <ol class="how-steps">
-          <li class="how-step">
-            <span class="how-step__num">01</span>
-            <h4>Discover</h4>
-            <p>Interviews, analytics and support tickets show what is actually broken.</p>
-            <p class="how-step__out">Problem statement</p>
-          </li>
-          <li class="how-step">
-            <span class="how-step__num">02</span>
-            <h4>Define</h4>
-            <p>Journeys, flows and IA. Agree on what's in, what's out, and how we'll measure it.</p>
-            <p class="how-step__out">Scope &amp; success measures</p>
-          </li>
-          <li class="how-step">
-            <span class="how-step__num">03</span>
-            <h4>Design</h4>
-            <p>Flow first in wireframes, then high-fidelity UI built from reusable components.</p>
-            <p class="how-step__out">UI &amp; components</p>
-          </li>
-          <li class="how-step">
-            <span class="how-step__num">04</span>
-            <h4>Validate</h4>
-            <p>Prototypes in front of real users early enough to change the design.</p>
-            <p class="how-step__out">Tested prototype</p>
-          </li>
-          <li class="how-step">
-            <span class="how-step__num">05</span>
-            <h4>Deliver</h4>
-            <p>Dev-ready specs, pairing, implementation QA, then iteration from real usage.</p>
-            <p class="how-step__out">Shipped &amp; measured</p>
-          </li>
-        </ol>
-        <p class="how-ai">
-          <span><strong>Where AI helps:</strong> clustering research notes, drafting edge cases, widening layout options and summarising test sessions. People still make the decisions.</span>
-        </p>
-      </div>
-
-      <!-- Collaboration -->
-      <div class="how-block how-block--plain reveal">
-        <div class="how-block__head">
-          <h3 class="how-block__title">Working with me</h3>
-        </div>
-        <div class="how-collab">
-          <div class="how-collab__item">
-            <h4>Product managers</h4>
-            <p>We share one problem statement and success measure before design starts, and I make tradeoffs visible instead of hiding them in the mockups.</p>
-          </div>
-          <div class="how-collab__item">
-            <h4>Engineers</h4>
-            <p>Early feasibility checks, specs that cover edge and error states, and QA against the build, not just the Figma file.</p>
-          </div>
-          <div class="how-collab__item">
-            <h4>Stakeholders &amp; analysts</h4>
-            <p>Reviews focus on goals and evidence. Decisions are written down, so nobody has to re-argue them next week.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="section" id="skills">
+  <section class="section home-skills" id="skills-home" aria-labelledby="skills-title">
     <div class="container">
       <header class="section-head reveal">
-        <h2>Range across the whole product.</h2>
+        <h2 id="skills-title">Range across the whole product.</h2>
         <p class="section-lede">
           Research, interaction design, systems and AI, held together by one person who keeps the whole product in mind.
         </p>
       </header>
 
-      <div class="skill-grid" id="skill-grid">
+      <div class="skill-grid">
         <article class="skill reveal" data-skill-cat="research">
           <svg class="skill__ico" aria-hidden="true"><use href="#s-research"/></svg>
           <h3>User research</h3>
@@ -824,166 +290,25 @@
         </article>
       </div>
 
-      <div class="toolkit reveal">
-        <div class="toolkit__head">
-          <div>
-            <h3>Everyday toolkit.</h3>
-          </div>
-          <p class="toolkit__note">The tools behind the shipped work.</p>
-        </div>
-
-        <div class="toolkit__grid">
-          <article class="tools-card">
-            <h4>Design &amp; prototyping</h4>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#f24e1e" d="M8 2h4v6H8a3 3 0 1 1 0-6Z"/><path fill="#ff7262" d="M12 2h4a3 3 0 1 1 0 6h-4Z"/><path fill="#a259ff" d="M8 8h4v6H8a3 3 0 1 1 0-6Z"/><path fill="#1abcfe" d="M12 14a3 3 0 1 1 3-3 3 3 0 0 1-3 3Z"/><path fill="#0acf83" d="M8 14h4v3a3 3 0 1 1-4-3Z"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Figma</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fdb300" d="m5 9 7-6 7 6-7 12Z"/><path fill="#ea6c00" d="M5 9h14l-7 12Z" opacity=".85"/><path fill="#fff" d="m8.6 9 3.4-4.6L15.4 9l-3.4 7.4Z" opacity=".35"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Sketch</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="9" fill="#FDBD39" transform="rotate(38 12 12)"/><path d="M9 8.5 12.6 15l2.2-3.6 1.6 1-1-4.4-4.6 1.4Z" fill="#fff" opacity=".9"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Zeplin</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#fff"/><path d="M8 19V5h5.2a4.6 4.6 0 0 1 0 9.2H11V19Z" fill="#7B61FF"/><circle cx="15.6" cy="16.4" r="2.4" fill="#B9ACFF"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Principle</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#330000"/><text x="12" y="16.4" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" font-weight="500" fill="#FF9A00">Ai</text></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Illustrator</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#001E36"/><text x="12" y="16.4" text-anchor="middle" font-family="'IBM Plex Sans', sans-serif" font-size="10.5" font-weight="500" fill="#31A8FF">Ps</text></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Photoshop</h5></div>
-              </div>
-            </div>
-          </article>
-
-          <article class="tools-card">
-            <h4>Collaboration &amp; delivery</h4>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#FFD02F"/><path d="m6 17 2-9 2.2 9L12.6 7l1.6 10L18 9" fill="none" stroke="#050038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Miro</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#2684FF" d="M12 3 3 12h5.2l3.8-3.8L15.8 12H21Z"/><path fill="#0052CC" d="M12 10.4 6.6 15.8H12l2.8-2.8 2.8 2.8H21Z" opacity=".85"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Jira</h5></div>
-              </div>
-            </div>
-            <div class="tool">
-              <span class="tool__logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#0B0B0F"/><path d="M7 16.5 12 7l5 9.5" fill="none" stroke="#8ab4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              <div class="tool__body">
-                <div class="tool__row"><h5>Claude &amp; AI tools</h5></div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
+      <p class="home-more reveal"><a class="section-head__link" href="about.html#skills">Skills and toolkit</a></p>
     </div>
   </section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="section contact" id="contact">
-    <span class="contact__glow" aria-hidden="true"></span>
-    <div class="container contact__grid">
-      <div class="contact__intro reveal">
-        <h2>Let's build what's next.</h2>
-        <p class="contact__lede">
-          Open to Senior and Lead Product Designer roles: full-time, contract or contract-to-hire. Share the
-          role and a little about the team, and I'll reply personally.
-        </p>
-
-        <div class="contact__direct">
-          <button class="contact__copy" type="button" data-copy-email>
-            <span class="contact__copy-label">Email</span>
-            <span class="contact__copy-value">abuzer@me.com</span>
-            <svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>
-          </button>
-          <a class="contact__copy" href="tel:+12486196880">
-            <span class="contact__copy-label">Phone</span>
-            <span class="contact__copy-value">+1 248 619 6880</span>
-            <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>
-          </a>
-        </div>
-
-        <ul class="socials" aria-label="Profiles">
-          <li><a href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
-          <li><a href="https://www.behance.net/abuzerad" target="_blank" rel="noopener" aria-label="Behance"><svg class="ico" aria-hidden="true"><use href="#i-behance"/></svg></a></li>
-          <li><a href="https://dribbble.com/abuzerad" target="_blank" rel="noopener" aria-label="Dribbble"><svg class="ico" aria-hidden="true"><use href="#i-dribbble"/></svg></a></li>
-          <li><a href="mailto:abuzer@me.com" aria-label="Send an email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a></li>
-        </ul>
-
-        <div class="contact__paths">
-          <a class="btn btn--ghost" href="../assets/Abuzer-Ditta-Resume.pdf" download>
-            <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)
-          </a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">
-            <svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn
-          </a>
-        </div>
-
-        <p class="contact__meta">
-          <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-          <span id="local-time">—</span> in Dearborn, MI
-        </p>
-      </div>
-
-      <form class="brief reveal" id="brief" action="https://formsubmit.co/abuzer.ad@gmail.com" method="POST" data-ajax-form>
-        <input type="hidden" name="_subject" value="New role enquiry from portfolio" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
-        <h3>Send a message</h3>
-        <p class="brief__lede">A few details about the role help me reply with something useful.</p>
-
-        <div class="field">
-          <label for="brief-name">Your name</label>
-          <input id="brief-name" name="name" type="text" autocomplete="name" required placeholder="First and last name" />
-        </div>
-        <div class="field">
-          <label for="brief-email">Email</label>
-          <input id="brief-email" name="email" type="email" autocomplete="email" required placeholder="name@company.com" />
-        </div>
-        <div class="field">
-          <label for="brief-type">What is this about?</label>
-          <select id="brief-type" name="type">
-            <option>Full-time role</option>
-            <option>Contract role</option>
-            <option>Contract-to-hire</option>
-            <option>Something else</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="brief-message">Details</label>
-          <textarea id="brief-message" name="message" rows="4" required placeholder="The role, the team and the product you're building."></textarea>
-        </div>
-
-        <div class="field field--trap" aria-hidden="true">
-          <label for="brief-website">Leave this empty</label>
-          <input id="brief-website" name="_honey" type="text" tabindex="-1" autocomplete="off" />
-        </div>
-        <button class="btn btn--mint btn--full" type="submit">
-          Send message
-        </button>
-        <p class="brief__note">Sent straight to my inbox.</p>
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
+  <section class="section section--tint home-hobbies" id="hobbies" aria-labelledby="hobbies-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <h2 id="hobbies-title">Off the clock</h2>
+      </header>
+      <ul class="hobbies">
+        <li class="hobby reveal">Guitar</li>
+        <li class="hobby reveal">Badminton</li>
+        <li class="hobby reveal">Films</li>
+        <li class="hobby reveal">Sketching</li>
+        <li class="hobby reveal">Swimming</li>
+        <li class="hobby reveal">Motion</li>
+        <li class="hobby reveal">Photography</li>
+        <li class="hobby reveal">Travel</li>
+      </ul>
     </div>
   </section>
 </main>
@@ -1013,14 +338,17 @@
     <p class="footer__hobbies">Off the clock: guitar, badminton, films, sketching, swimming, motion, photography, travel.</p>
 
     <div class="footer__links">
-      <a href="#work">Work</a>
+      <a href="work.html">Work</a>
       <a href="work/index.html">Case studies</a>
-      <a href="ai-first-design.html">AI-first process</a>
+      <a href="about.html">About</a>
+      <a href="craft.html">Craft</a>
       <a href="logos.html">Logos</a>
-      <a href="#experience">Experience</a>
-      <a href="../assets/Abuzer-Ditta-Resume.pdf" download>Resume</a>
-      <a href="#contact">Contact</a>
+      <a href="experience.html">Experience</a>
+      <a href="approach.html">Approach</a>
+      <a href="ai-first-design.html">AI-first process</a>
       <a href="project.html">Freelance projects</a>
+      <a href="contact.html">Contact</a>
+      <a href="../assets/Abuzer-Ditta-Resume.pdf" download>Resume</a>
       <a href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </div>

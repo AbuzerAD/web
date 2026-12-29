@@ -135,19 +135,19 @@ def header(rel="../", current="", cta_href=None):
     </a>
 
     <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="{rel}work/index.html" class="{cls('work')}">Work</a>
-      <a href="{rel}index.html#hire" class="{cls('hire')}">About</a>
-      <a href="{rel}logos.html" class="{cls('logos')}">Craft</a>
-      <a href="{rel}index.html#experience" class="{cls('experience')}">Experience</a>
-      <a href="{rel}ai-first-design.html" class="{cls('process')}">Approach</a>
-      <a href="{rel}index.html#contact" class="{cls('contact')}">Contact</a>
+      <a href="{rel}work.html" class="{cls('work')}">Work</a>
+      <a href="{rel}about.html" class="{cls('hire')}">About</a>
+      <a href="{rel}craft.html" class="{cls('logos')}">Craft</a>
+      <a href="{rel}experience.html" class="{cls('experience')}">Experience</a>
+      <a href="{rel}approach.html" class="{cls('process')}">Approach</a>
+      <a href="{rel}contact.html" class="{cls('contact')}">Contact</a>
     </nav>
 
     <div class="header__actions">
       <a class="btn btn--sm btn--ghost btn--resume" href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>
         <svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume
       </a>
-      <a class="btn btn--sm btn--header" href="{cta_href or rel + 'index.html#contact'}">Get in touch <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--sm btn--header" href="{cta_href or rel + 'contact.html'}">Get in touch <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -167,7 +167,7 @@ def cta_band(rel="../"):
       <p class="cta-band__lede">Open to Senior and Lead Product Designer roles: full-time, contract or contract-to-hire.</p>
     </div>
     <div class="cta-band__actions">
-      <a class="btn btn--mint" href="{rel}index.html#contact">Start a conversation <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--mint" href="{rel}contact.html">Start a conversation <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="btn btn--ghost" href="{rel}assets/Abuzer-Ditta-Resume.pdf" download><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg> Resume (PDF)</a>
       <a class="btn btn--ghost" href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
     </div>
@@ -191,13 +191,17 @@ def footer(rel="../", band=True):
     <p class="footer__hobbies">Off the clock: guitar, badminton, films, sketching, swimming, motion, photography, travel.</p>
 
     <div class="footer__links">
+      <a href="{rel}work.html">Work</a>
       <a href="{rel}work/index.html">Case studies</a>
+      <a href="{rel}about.html">About</a>
+      <a href="{rel}craft.html">Craft</a>
       <a href="{rel}logos.html">Logos</a>
+      <a href="{rel}experience.html">Experience</a>
+      <a href="{rel}approach.html">Approach</a>
       <a href="{rel}ai-first-design.html">AI-first process</a>
-      <a href="{rel}index.html#experience">Experience</a>
-      <a href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>Resume</a>
-      <a href="{rel}index.html#contact">Contact</a>
       <a href="{rel}project.html">Freelance projects</a>
+      <a href="{rel}contact.html">Contact</a>
+      <a href="{rel}assets/Abuzer-Ditta-Resume.pdf" download>Resume</a>
       <a href="https://www.linkedin.com/in/abuzerad" target="_blank" rel="noopener">LinkedIn <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
     </div>
   </div>
@@ -665,7 +669,7 @@ def logos_page():
             "Logo, icon and calligraphy work from the Dribbble archive.",
             "",
         )
-        + header("", "work")
+        + header("", "logos")
         + f"""<main id="main" class="page-main">
   <section class="logos-hero container">
     <p class="cs-kicker">Logos &amp; marks</p>

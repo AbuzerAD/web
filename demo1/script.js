@@ -408,7 +408,11 @@
 
     if (item.type === "section") {
       const target = document.querySelector(item.target);
+      // Each topic has its own page now: jump within the page if the section is here, else open its page
+      const pages = { "#work": "work.html", "#hire": "about.html", "#skills": "about.html#skills", "#craft": "craft.html",
+        "#experience": "experience.html", "#process": "approach.html", "#contact": "contact.html" };
       if (target) target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      else if (pages[item.target]) window.location.href = pages[item.target];
     } else if (item.type === "project") {
       openProject(item.id);
     } else if (item.type === "copy") {
@@ -825,6 +829,7 @@
      --------------------------------------------------------- */
   const navLinks = $$(".nav__link");
   const navSections = navLinks
+    .filter((link) => (link.getAttribute("href") || "").startsWith("#"))
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
 

@@ -9,6 +9,7 @@ project.html into demo1/, then for each page:
     (no eyebrows, no accented headline words, no middle-dot meta strings,
     no arrows glued to links, no placeholder names)
 
+Links to the one-page anchors (index.html#contact) are repointed at demo1's topic pages.
 Re-run after changing any live page:  python3 -I demo1/tools/sync_pages.py
 demo1/index.html is edited by hand and is not touched here.
 """
@@ -88,6 +89,27 @@ def skill_fixes(html):
     return html
 
 
+# demo1 has a page per topic; the live site is one long page with anchors.
+TOPIC_PAGES = {"work": "work.html", "hire": "about.html", "skills": "about.html#skills", "craft": "craft.html",
+               "experience": "experience.html", "process": "approach.html", "contact": "contact.html"}
+
+
+def relink(html, depth, rel):
+    pre = "../" * depth
+    # index.html#section -> the topic's own page
+    for anchor, page in TOPIC_PAGES.items():
+        html = html.replace(f'href="{pre}index.html#{anchor}"', f'href="{pre}{page}"')
+    # Masthead: Work, Craft and Approach open their topic pages, like on the demo home
+    html = re.sub(r'href="(?:\.\./)?work/index\.html"(\s+class="nav__link)', rf'href="{pre}work.html"\1', html)
+    html = re.sub(r'href="(?:\.\./)?logos\.html"(\s+class="nav__link)', rf'href="{pre}craft.html"\1', html)
+    html = re.sub(r'href="(?:\.\./)?ai-first-design\.html"(\s+class="nav__link)', rf'href="{pre}approach.html"\1', html)
+    # Highlight the topic this page belongs to
+    current = {"logos.html": "craft.html", "ai-first-design.html": "approach.html"}.get(rel, "work.html")
+    html = re.sub(r'class="nav__link is-current"( aria-current="[^"]*")?', 'class="nav__link"', html)
+    html = re.sub(r'(<a href="(?:\.\./)?%s") class="nav__link"' % re.escape(current), r'\1 class="nav__link is-current" aria-current="page"', html, count=1)
+    return html
+
+
 def main():
     os.makedirs(os.path.join(DEMO, "work"), exist_ok=True)
     for src in PAGES:
@@ -98,6 +120,7 @@ def main():
         html = fix_paths(html, depth)
         html = add_theme(html, depth)
         html = skill_fixes(html)
+        html = relink(html, depth, rel)
         dst = os.path.join(DEMO, rel)
         with open(dst, "w", encoding="utf-8") as f:
             f.write(html)
