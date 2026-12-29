@@ -157,3 +157,14 @@ body.topic-page > main > .section:last-child { flex: 1 0 auto; }
 .six__role { margin-top: auto; padding-top: 14px; font-size: 13px; font-weight: 600; color: var(--text); }
 @media (max-width: 900px) { .six__grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .six__grid { grid-template-columns: 1fr; } }
+/* Confidential (NDA) cards: a type panel instead of a screenshot */
+.six__media--nda { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 20px; background: var(--ink); color: var(--on-ink); }
+.six__nda-brand { position: absolute; top: 18px; left: 20px; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 26px; color: var(--on-ink-muted); }
+.six__nda-name { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+.six__nda-chip { align-self: flex-start; margin-top: 6px; padding: 4px 10px; border: 1px solid rgba(232, 238, 251, .25); border-radius: 8px; font-size: 12px; color: var(--on-ink-muted); }
+.six__card--nda:hover { transform: none; box-shadow: none; }
+/* Ford logo (supplied artwork) on dark panels */
+.six__media img.six__nda-brand { width: auto; height: 34px; object-fit: contain; }
+.flag__media img.flag__brand--logo { position: static; display: block; width: clamp(120px, 14vw, 180px); height: auto; object-fit: contain; }
+/* Confidential cards: abstract photo with a dark shade on top */
+.six__media.six__media--nda { background: linear-gradient(180deg, rgba(5, 12, 24, .55) 0%, rgba(5, 12, 24, .7) 45%, rgba(5, 12, 24, .92) 100%), url("../assets/brand/project-placeholder.webp") center / cover no-repeat, var(--ink); }
