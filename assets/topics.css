@@ -168,3 +168,29 @@ body.topic-page > main > .section:last-child { flex: 1 0 auto; }
 .flag__media img.flag__brand--logo { position: static; display: block; width: clamp(120px, 14vw, 180px); height: auto; object-fit: contain; }
 /* Confidential cards: abstract photo with a dark shade on top */
 .six__media.six__media--nda { background: linear-gradient(180deg, rgba(5, 12, 24, .55) 0%, rgba(5, 12, 24, .7) 45%, rgba(5, 12, 24, .92) 100%), url("../assets/brand/project-placeholder.webp") center / cover no-repeat, var(--ink); }
+
+/* ---------- Craft page: logo wall ---------- */
+.craft-wall { list-style: none; margin: clamp(32px, 4vw, 52px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; gap: 12px; }
+.craft-wall__tile { position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.craft-wall__tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; padding: 2%; box-sizing: border-box; transition: transform .5s var(--ease); }
+.craft-wall__tile--feature { grid-column: span 2; grid-row: span 2; }
+.craft-wall__tile--a { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.craft-wall__tile--b { grid-column: 5 / span 2; grid-row: 1 / span 2; }
+.craft-wall__tile--feature img { flex: 1; min-height: 0; aspect-ratio: auto; object-fit: cover; padding: 0; }
+.craft-wall__tile:hover img { transform: scale(1.04); }
+.craft-wall__cap { padding: 8px 12px 10px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fff; position: relative; }
+.craft-wall__cap strong { color: var(--text); font-weight: 600; }
+.craft-wall__tile--feature .craft-wall__cap { padding: 12px 16px; font-size: 14px; }
+.craft-wall__more { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+.craft-wall__more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text); text-decoration: none; }
+.craft-wall__more a:hover { color: var(--mint); }
+@media (max-width: 1100px) {
+  .craft-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .craft-wall__tile--a, .craft-wall__tile--b { grid-column: span 2; grid-row: span 2; }
+}
+@media (max-width: 600px) {
+  .craft-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .craft-wall__tile--a, .craft-wall__tile--b { grid-column: span 2; grid-row: auto; }
+  .craft-wall__tile--feature img { aspect-ratio: 4 / 3; flex: none; }
+  .craft-wall__cap { font-size: 12px; padding: 6px 10px 8px; }
+}
